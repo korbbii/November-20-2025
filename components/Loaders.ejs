@@ -1,0 +1,229 @@
+<!-- Loader with Backdrop -->
+<div id="loader-overlay" class="hidden fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm">
+  <div class="flex flex-col items-center gap-4">
+    <div class="loader-bars">
+      <span class="loader-bar"></span>
+      <span class="loader-bar"></span>
+      <span class="loader-bar"></span>
+      <span class="loader-bar"></span>
+    </div>
+    <p id="loader-text" class="text-white text-sm font-medium tracking-wide uppercase">Loading...</p>
+  </div>
+</div>
+
+<style>
+  .loader-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+
+  .loader-bar {
+    width: 0.45rem;
+    height: 2.6rem;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.35));
+    animation: loaderBar 0.9s ease-in-out infinite;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+
+  .loader-bar:nth-child(2) { animation-delay: 0.1s; }
+  .loader-bar:nth-child(3) { animation-delay: 0.2s; }
+  .loader-bar:nth-child(4) { animation-delay: 0.3s; }
+
+  @keyframes loaderBar {
+    0% { transform: scaleY(0.4); opacity: 0.6; }
+    50% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(0.4); opacity: 0.6; }
+  }
+</style>
+
+<script>
+  let loaderStartTime = null;
+  const MIN_LOADER_DURATION = 800; // Minimum 800ms (0.8 seconds) to ensure visibility
+
+  // Show loader
+  function showLoader(text = 'Loading...') {
+    const loader = document.getElementById('loader-overlay');
+    const loaderText = document.getElementById('loader-text');
+    
+    if (loader) {
+      if (loaderText && text) {
+        loaderText.textContent = text;
+      }
+      loader.classList.remove('hidden');
+      // Prevent body scroll when loader is shown
+      document.body.style.overflow = 'hidden';
+      // Record start time
+      loaderStartTime = Date.now();
+    }
+  }
+
+  // Hide loader (with minimum duration check)
+  function hideLoader() {
+    const loader = document.getElementById('loader-overlay');
+    
+    if (loader) {
+      const elapsed = loaderStartTime ? Date.now() - loaderStartTime : 0;
+      const remainingTime = Math.max(0, MIN_LOADER_DURATION - elapsed);
+      
+      // If minimum duration hasn't passed, wait before hiding
+      if (remainingTime > 0) {
+        setTimeout(() => {
+          loader.classList.add('hidden');
+          document.body.style.overflow = '';
+          loaderStartTime = null;
+        }, remainingTime);
+      } else {
+        // Minimum duration has passed, hide immediately
+        loader.classList.add('hidden');
+        document.body.style.overflow = '';
+        loaderStartTime = null;
+      }
+    }
+  }
+
+  // Show skeleton loaders on dashboard cards
+  function showDashboardSkeletons() {
+    const skeletonLoaders = document.querySelectorAll('.skeleton-loader');
+    skeletonLoaders.forEach(skeleton => {
+      if (skeleton) {
+        skeleton.classList.remove('hidden');
+        skeleton.style.display = 'flex';
+      }
+    });
+    
+    const cardContent = document.querySelectorAll('.card-content');
+    cardContent.forEach(content => {
+      if (content) {
+        content.classList.add('hidden');
+        content.style.display = 'none';
+      }
+    });
+  }
+
+  // Hide skeleton loaders and show card content
+  function hideDashboardSkeletons() {
+    const skeletonLoaders = document.querySelectorAll('.skeleton-loader');
+    skeletonLoaders.forEach(skeleton => {
+      if (skeleton) {
+        skeleton.classList.add('hidden');
+        skeleton.style.display = 'none';
+      }
+    });
+    
+    const cardContent = document.querySelectorAll('.card-content');
+    cardContent.forEach(content => {
+      if (content) {
+        content.classList.remove('hidden');
+        content.style.display = '';
+      }
+    });
+  }
+
+  // Generic table skeleton helpers (used across admin tables)
+  function showTableSkeleton(tableBodyId, columnCount = 4, rows = 5) {
+    const tbody = document.getElementById(tableBodyId);
+    if (!tbody) return;
+
+    tbody.dataset.skeletonActive = 'true';
+    tbody.innerHTML = '';
+
+    for (let i = 0; i < rows; i++) {
+      const tr = document.createElement('tr');
+      tr.className = 'table-skeleton-row';
+      let cells = '';
+      for (let j = 0; j < columnCount; j++) {
+        cells += `
+          <td class="px-4 py-3">
+            <div class="table-skeleton-line"></div>
+          </td>
+        `;
+      }
+      tr.innerHTML = cells;
+      tbody.appendChild(tr);
+    }
+  }
+
+  function hideTableSkeleton(tableBodyId) {
+    const tbody = document.getElementById(tableBodyId);
+    if (!tbody || !tbody.dataset.skeletonActive) return;
+    tbody.innerHTML = '';
+    delete tbody.dataset.skeletonActive;
+  }
+</script>
+
+<!-- Skeleton Loader Component (From Uiverse.io by Deri-Kurniawan) -->
+<style>
+  .skeleton-loader {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+  
+  .skeleton-loader.hidden {
+    display: none !important;
+  }
+  
+  .skeleton-loader .skeleton-circle {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    background-color: #d1d5db;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+  }
+  
+  .skeleton-loader .skeleton-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .skeleton-loader .skeleton-line {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    background-color: #d1d5db;
+    border-radius: 9999px;
+  }
+  
+  .skeleton-loader .skeleton-line-short {
+    width: 7rem;
+    height: 1.25rem;
+  }
+  
+  .skeleton-loader .skeleton-line-long {
+    width: 9rem;
+    height: 1.25rem;
+  }
+  
+  .card-content.hidden {
+    display: none !important;
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: .5;
+    }
+  }
+
+  .table-skeleton-row .table-skeleton-line {
+    height: 14px;
+    width: 100%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: tableSkeleton 1.6s ease-in-out infinite;
+  }
+
+  @keyframes tableSkeleton {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+</style>
+

@@ -6,6 +6,36 @@
   #admin-sidebar nav {
     scrollbar-width: none;
   }
+
+  /* Inventory Tree Structure */
+  .inventory-tree {
+    position: relative;
+  }
+
+  /* Main vertical line - runs from top to middle of last item */
+  /* For 2 items: goes to ~75% (middle of second item) */
+  .inventory-tree::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: 75%;
+    background-color: rgb(226, 232, 240);
+  }
+
+  /* Horizontal connecting line for each item */
+  .inventory-tree li::before {
+    content: '';
+    position: absolute;
+    left: -16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 2px;
+    background-color: rgb(226, 232, 240);
+    z-index: 1;
+  }
 </style>
 <script>
   // Set active state for sidebar links based on current URL
@@ -34,10 +64,9 @@
 </script>
 <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-30 flex w-72 -translate-x-full flex-col border-r border-slate-100 bg-white text-slate-800 shadow-card transition-transform duration-300 ease-out lg:translate-x-0">
   <div class="flex h-20 items-center gap-3 border-b border-slate-100 px-6">
-    <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-2xl font-semibold text-primary">MT</span>
+    <img src="/Mailimage.png" alt="MotorTrade Logo" class="h-12 w-12 rounded-full object-cover" />
     <div>
       <p class="text-lg font-semibold tracking-wide text-slate-900">MotorTrade</p>
-      <p class="text-xs text-slate-400">Admin Console</p>
     </div>
   </div>
 
@@ -52,6 +81,7 @@
           Dashboard
         </a>
       </li>
+      <% if (typeof user !== 'undefined' && user && user.role === 'admin') { %>
       <li>
         <button onclick="toggleInventoryDropdown()" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900">
           <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -62,8 +92,8 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
-        <ul id="inventory-dropdown" class="ml-6 mt-1 hidden space-y-1">
-          <li>
+        <ul id="inventory-dropdown" class="inventory-tree relative ml-6 mt-1 hidden space-y-1 pl-4">
+          <li class="relative">
             <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900" href="/admin/motorcycles">
               <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
@@ -71,23 +101,24 @@
               Motorcycles
             </a>
           </li>
-          <li>
-            <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900" href="/admin/parts">
+          <li class="relative last-item">
+            <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900" href="/admin/items">
               <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
               </svg>
-              Parts
+              Items
             </a>
           </li>
         </ul>
       </li>
+      <% } %>
       <li>
-        <a class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900" href="/admin/repairs">
+        <a class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900" href="/admin/services">
           <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
-          Repairs
+          Services
         </a>
       </li>
       <li>
@@ -130,6 +161,16 @@
           Archive
         </a>
       </li>
+      <% if (typeof user !== 'undefined' && user && user.role === 'admin') { %>
+      <li>
+        <a class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900" href="/admin/logs">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 4h14a2 2 0 012 2v9a2 2 0 01-2 2H5l-3 3V6a2 2 0 012-2z" />
+          </svg>
+          Logs
+        </a>
+      </li>
       <li>
         <a class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900" href="/admin/users">
           <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -138,24 +179,30 @@
           Users
         </a>
       </li>
+      <% } %>
     </ul>
   </nav>
 
   <!-- User Session Card -->
   <div class="border-t border-slate-100 px-4 py-4">
-    <div class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
-      <div class="flex items-center gap-3 mb-3">
+    <div class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm space-y-3">
+      <button
+        type="button"
+        data-profile-user-id="<%= typeof user !== 'undefined' && user ? user.id : '' %>"
+        onclick="openProfileModal()"
+        class="flex w-full items-center gap-3 rounded-2xl border border-transparent px-2 py-2 text-left transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-primary/20"
+      >
         <div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-600">
           <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
           </svg>
         </div>
         <div class="flex-1 min-w-0">
-          <p class="text-sm font-semibold text-slate-900 truncate">Caduyac</p>
-          <p class="text-xs text-slate-500 truncate">Admin</p>
+          <p class="text-sm font-semibold text-slate-900 truncate"><%= typeof user !== 'undefined' && user ? user.name : 'User' %></p>
+          <p class="text-xs text-slate-500 truncate"><%= typeof user !== 'undefined' && user ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : 'Admin' %></p>
         </div>
-      </div>
-      <button class="flex w-full items-center justify-center gap-2 rounded-xl bg-danger px-3 py-2 text-sm font-semibold text-white hover:bg-danger/90 transition-colors">
+      </button>
+      <button onclick="logout()" class="flex w-full items-center justify-center gap-2 rounded-xl bg-danger px-3 py-2 text-sm font-semibold text-white hover:bg-danger/90 transition-colors">
         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
         </svg>
@@ -163,6 +210,235 @@
       </button>
     </div>
   </div>
-
 </aside>
+
+<!-- Loader Component -->
+<%- include('../Loaders'); %>
+
+<!-- Side Modals Component -->
+<%- include('../Sidemodals'); %>
+
+<!-- Profile Modal -->
+<div id="profile-modal" class="hidden fixed inset-0 z-[110] flex items-center justify-center bg-black/50 p-4">
+  <div class="relative w-full max-w-md rounded-3xl bg-white shadow-2xl">
+    <form id="profile-form" class="space-y-5 p-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Profile</h2>
+          <p class="text-sm text-slate-500">Update your account details</p>
+        </div>
+        <button type="button" onclick="closeProfileModal()" class="rounded-full border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="space-y-1">
+        <label for="profile-name" class="text-xs font-semibold uppercase tracking-widest text-slate-400">Name</label>
+        <input
+          id="profile-name"
+          name="name"
+          type="text"
+          class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
+          placeholder="Enter your name"
+          required
+        />
+      </div>
+      <div class="space-y-1">
+        <label for="profile-username" class="text-xs font-semibold uppercase tracking-widest text-slate-400">Username</label>
+        <input
+          id="profile-username"
+          name="username"
+          type="text"
+          class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
+          placeholder="Enter your username"
+          required
+        />
+      </div>
+      <div class="space-y-1">
+        <label for="profile-password" class="text-xs font-semibold uppercase tracking-widest text-slate-400">Password</label>
+        <input
+          id="profile-password"
+          name="password"
+          type="password"
+          class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
+          placeholder="Leave blank to keep current"
+        />
+      </div>
+      <div class="flex items-center gap-3 pt-2">
+        <button type="button" onclick="closeProfileModal()" class="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors">Cancel</button>
+        <button type="submit" class="flex-1 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary/90 transition-colors">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Logout Confirmation Modal - Outside sidebar for full screen display -->
+<div id="logout-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4">
+  <div class="relative w-full max-w-md rounded-3xl bg-white shadow-2xl">
+    <!-- Modal Content -->
+    <div class="p-6">
+      <!-- Icon -->
+      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-100 mb-4">
+        <svg class="h-8 w-8 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+        </svg>
+      </div>
+
+      <!-- Title and Message -->
+      <div class="text-center mb-6">
+        <h2 class="text-2xl font-bold text-slate-900 mb-2">Confirm Logout</h2>
+        <p class="text-sm text-slate-600">Are you sure you want to logout? You will need to login again to access your account.</p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-3">
+        <button
+          onclick="closeLogoutModal()"
+          class="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+        >
+          Cancel
+        </button>
+        <button
+          onclick="confirmLogout()"
+          class="flex-1 rounded-xl bg-danger px-4 py-2.5 text-sm font-semibold text-white hover:bg-danger/90 transition-colors flex items-center justify-center gap-2"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          Logout
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentProfileUserId = null;
+
+  async function openProfileModal() {
+    const trigger = document.querySelector('[data-profile-user-id]');
+    if (!trigger) return;
+    const userId = trigger.dataset.profileUserId;
+    if (!userId) return;
+    currentProfileUserId = userId;
+    try {
+      if (typeof showLoader === 'function') {
+        showLoader('Loading profile...');
+      }
+      const response = await fetch(`/api/users/${userId}`);
+      const result = await response.json();
+      if (!result.success) {
+        throw new Error(result.message || 'Failed to load profile');
+      }
+      const data = result.data;
+      document.getElementById('profile-name').value = data.name || '';
+      document.getElementById('profile-username').value = data.username || '';
+      document.getElementById('profile-password').value = '';
+      document.getElementById('profile-modal').classList.remove('hidden');
+    } catch (error) {
+      console.error('Profile load error:', error);
+      if (typeof showErrorModal === 'function') {
+        showErrorModal(error.message || 'Failed to load profile');
+      }
+    } finally {
+      if (typeof hideLoader === 'function') {
+        hideLoader();
+      }
+    }
+  }
+
+  function closeProfileModal() {
+    document.getElementById('profile-modal').classList.add('hidden');
+    document.getElementById('profile-form').reset();
+  }
+
+  document.getElementById('profile-form')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!currentProfileUserId) return;
+    const name = document.getElementById('profile-name').value.trim();
+    const username = document.getElementById('profile-username').value.trim();
+    const password = document.getElementById('profile-password').value.trim();
+    const payload = { name, username };
+    if (password) {
+      payload.password = password;
+    }
+    try {
+      if (typeof showLoader === 'function') {
+        showLoader('Saving changes...');
+      }
+      const response = await fetch(`/api/users/${currentProfileUserId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+      if (!result.success) {
+        throw new Error(result.message || 'Failed to update profile');
+      }
+      if (typeof showSuccessModal === 'function') {
+        showSuccessModal('Profile updated successfully');
+      }
+      closeProfileModal();
+      setTimeout(() => window.location.reload(), 800);
+    } catch (error) {
+      console.error('Profile update error:', error);
+      if (typeof showErrorModal === 'function') {
+        showErrorModal(error.message || 'Failed to update profile');
+      }
+    } finally {
+      if (typeof hideLoader === 'function') {
+        hideLoader();
+      }
+    }
+  });
+
+  function logout() {
+    // Show logout confirmation modal
+    const modal = document.getElementById('logout-modal');
+    if (modal) {
+      modal.classList.remove('hidden');
+    }
+  }
+
+  function closeLogoutModal() {
+    const modal = document.getElementById('logout-modal');
+    if (modal) {
+      modal.classList.add('hidden');
+    }
+  }
+
+  function confirmLogout() {
+    // Close logout confirmation modal
+    closeLogoutModal();
+    
+    // Show loader with backdrop
+    if (typeof showLoader === 'function') {
+      showLoader('Logging out...');
+    }
+    
+    // Redirect to logout after a short delay
+    setTimeout(() => {
+      window.location.href = '/logout';
+    }, 500);
+  }
+
+  // Close modal when clicking outside
+  document.addEventListener('click', function(event) {
+    const modal = document.getElementById('logout-modal');
+    if (modal && event.target === modal) {
+      closeLogoutModal();
+    }
+  });
+
+  // Close modal on Escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      const modal = document.getElementById('logout-modal');
+      if (modal && !modal.classList.contains('hidden')) {
+        closeLogoutModal();
+      }
+    }
+  });
+</script>
 

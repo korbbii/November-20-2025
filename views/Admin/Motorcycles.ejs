@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MotorTrade | Motorcycles Management</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -132,120 +133,156 @@
         <section class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <!-- Most Sold Card -->
           <article class="rounded-3xl bg-white p-6 shadow-card">
-            <div class="mb-3 flex items-center justify-end">
-              <select
-                id="period-most-sold"
-                data-card="most-sold"
-                class="period-filter-dropdown rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
-                style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.25rem center; background-repeat: no-repeat; background-size: 1em 1em; padding-right: 1.5rem;"
-                onchange="changeCardPeriod('most-sold', this.value)"
-              >
-                <option value="day">Day</option>
-                <option value="week">Week</option>
-                <option value="month" selected>Month</option>
-                <option value="year">Year</option>
-              </select>
-            </div>
-            <div class="flex items-center justify-between">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Most Sold</p>
-                <p class="mt-2 text-2xl font-bold text-slate-900" id="most-sold-motorcycle-name">Yamaha R15</p>
-                <p class="mt-1 text-xs text-slate-500" id="most-sold-motorcycle-count">25 units sold</p>
+            <div class="skeleton-loader">
+              <div class="skeleton-circle"></div>
+              <div class="skeleton-content">
+                <div class="skeleton-line skeleton-line-short"></div>
+                <div class="skeleton-line skeleton-line-long"></div>
               </div>
-              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-success/10">
-                <svg class="h-7 w-7 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                </svg>
+            </div>
+            <div class="card-content hidden">
+              <div class="mb-3 flex items-center justify-end">
+                <select
+                  id="period-most-sold"
+                  data-card="most-sold"
+                  class="period-filter-dropdown rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
+                  style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.25rem center; background-repeat: no-repeat; background-size: 1em 1em; padding-right: 1.5rem;"
+                  onchange="changeCardPeriod('most-sold', this.value)"
+                >
+                  <option value="day">Day</option>
+                  <option value="week">Week</option>
+                  <option value="month" selected>Month</option>
+                  <option value="year">Year</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Most Sold</p>
+                  <p class="mt-2 text-2xl font-bold text-slate-900" id="most-sold-motorcycle-name">Yamaha R15</p>
+                  <p class="mt-1 text-xs text-slate-500" id="most-sold-motorcycle-count">25 units sold</p>
+                </div>
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-success/10">
+                  <svg class="h-7 w-7 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                  </svg>
+                </div>
               </div>
             </div>
           </article>
 
           <!-- Low Stock Card -->
           <article class="rounded-3xl bg-white p-6 shadow-card">
-            <div class="mb-3 flex items-center justify-end">
-              <select
-                id="period-low-stock"
-                data-card="low-stock"
-                class="period-filter-dropdown rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
-                style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.25rem center; background-repeat: no-repeat; background-size: 1em 1em; padding-right: 1.5rem;"
-                onchange="changeCardPeriod('low-stock', this.value)"
-              >
-                <option value="day">Day</option>
-                <option value="week">Week</option>
-                <option value="month" selected>Month</option>
-                <option value="year">Year</option>
-              </select>
-            </div>
-            <div class="flex items-center justify-between">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Low Stock</p>
-                <p class="mt-2 text-2xl font-bold text-slate-900" id="low-stock-motorcycle-name">Honda Click</p>
-                <p class="mt-1 text-xs text-slate-500" id="low-stock-motorcycle-count">Only 3 units left</p>
+            <div class="skeleton-loader">
+              <div class="skeleton-circle"></div>
+              <div class="skeleton-content">
+                <div class="skeleton-line skeleton-line-short"></div>
+                <div class="skeleton-line skeleton-line-long"></div>
               </div>
-              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-danger/10">
-                <svg class="h-7 w-7 text-danger" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                </svg>
+            </div>
+            <div class="card-content hidden">
+              <div class="mb-3 flex items-center justify-end">
+                <select
+                  id="period-low-stock"
+                  data-card="low-stock"
+                  class="period-filter-dropdown rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
+                  style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.25rem center; background-repeat: no-repeat; background-size: 1em 1em; padding-right: 1.5rem;"
+                  onchange="changeCardPeriod('low-stock', this.value)"
+                >
+                  <option value="day">Day</option>
+                  <option value="week">Week</option>
+                  <option value="month" selected>Month</option>
+                  <option value="year">Year</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Low Stock</p>
+                  <p class="mt-2 text-2xl font-bold text-slate-900" id="low-stock-motorcycle-name">Honda Click</p>
+                  <p class="mt-1 text-xs text-slate-500" id="low-stock-motorcycle-count">Only 3 units left</p>
+                </div>
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-danger/10">
+                  <svg class="h-7 w-7 text-danger" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                </div>
               </div>
             </div>
           </article>
 
           <!-- Less Sold Card -->
           <article class="rounded-3xl bg-white p-6 shadow-card">
-            <div class="mb-3 flex items-center justify-end">
-              <select
-                id="period-less-sold"
-                data-card="less-sold"
-                class="period-filter-dropdown rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
-                style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.25rem center; background-repeat: no-repeat; background-size: 1em 1em; padding-right: 1.5rem;"
-                onchange="changeCardPeriod('less-sold', this.value)"
-              >
-                <option value="day">Day</option>
-                <option value="week">Week</option>
-                <option value="month" selected>Month</option>
-                <option value="year">Year</option>
-              </select>
-            </div>
-            <div class="flex items-center justify-between">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Less Sold</p>
-                <p class="mt-2 text-2xl font-bold text-slate-900" id="less-sold-motorcycle-name">Suzuki Burgman</p>
-                <p class="mt-1 text-xs text-slate-500" id="less-sold-motorcycle-count">2 units sold</p>
+            <div class="skeleton-loader">
+              <div class="skeleton-circle"></div>
+              <div class="skeleton-content">
+                <div class="skeleton-line skeleton-line-short"></div>
+                <div class="skeleton-line skeleton-line-long"></div>
               </div>
-              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-100">
-                <svg class="h-7 w-7 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
-                </svg>
+            </div>
+            <div class="card-content hidden">
+              <div class="mb-3 flex items-center justify-end">
+                <select
+                  id="period-less-sold"
+                  data-card="less-sold"
+                  class="period-filter-dropdown rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
+                  style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.25rem center; background-repeat: no-repeat; background-size: 1em 1em; padding-right: 1.5rem;"
+                  onchange="changeCardPeriod('less-sold', this.value)"
+                >
+                  <option value="day">Day</option>
+                  <option value="week">Week</option>
+                  <option value="month" selected>Month</option>
+                  <option value="year">Year</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Less Sold</p>
+                  <p class="mt-2 text-2xl font-bold text-slate-900" id="less-sold-motorcycle-name">Suzuki Burgman</p>
+                  <p class="mt-1 text-xs text-slate-500" id="less-sold-motorcycle-count">2 units sold</p>
+                </div>
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-100">
+                  <svg class="h-7 w-7 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
+                  </svg>
+                </div>
               </div>
             </div>
           </article>
 
           <!-- Total Sold Card -->
           <article class="rounded-3xl bg-white p-6 shadow-card">
-            <div class="mb-3 flex items-center justify-end">
-              <select
-                id="period-total-sold"
-                data-card="total-sold"
-                class="period-filter-dropdown rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
-                style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.25rem center; background-repeat: no-repeat; background-size: 1em 1em; padding-right: 1.5rem;"
-                onchange="changeCardPeriod('total-sold', this.value)"
-              >
-                <option value="day">Day</option>
-                <option value="week">Week</option>
-                <option value="month" selected>Month</option>
-                <option value="year">Year</option>
-              </select>
-            </div>
-            <div class="flex items-center justify-between">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Total Sold</p>
-                <p class="mt-2 text-3xl font-bold text-slate-900" id="total-sold-motorcycles">342</p>
-                <p class="mt-1 text-xs text-slate-500" id="total-sold-period">This month</p>
+            <div class="skeleton-loader">
+              <div class="skeleton-circle"></div>
+              <div class="skeleton-content">
+                <div class="skeleton-line skeleton-line-short"></div>
+                <div class="skeleton-line skeleton-line-long"></div>
               </div>
-              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
-                <svg class="h-7 w-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-                </svg>
+            </div>
+            <div class="card-content hidden">
+              <div class="mb-3 flex items-center justify-end">
+                <select
+                  id="period-total-sold"
+                  data-card="total-sold"
+                  class="period-filter-dropdown rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
+                  style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.25rem center; background-repeat: no-repeat; background-size: 1em 1em; padding-right: 1.5rem;"
+                  onchange="changeCardPeriod('total-sold', this.value)"
+                >
+                  <option value="day">Day</option>
+                  <option value="week">Week</option>
+                  <option value="month" selected>Month</option>
+                  <option value="year">Year</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Total Sold</p>
+                  <p class="mt-2 text-3xl font-bold text-slate-900" id="total-sold-motorcycles">342</p>
+                  <p class="mt-1 text-xs text-slate-500" id="total-sold-period">This month</p>
+                </div>
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
+                  <svg class="h-7 w-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                  </svg>
+                </div>
               </div>
             </div>
           </article>
@@ -259,210 +296,14 @@
                   <tr class="border-b border-slate-200">
                     <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Brand</th>
                     <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Model</th>
+                    <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Status</th>
                     <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Quantity</th>
                     <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Price</th>
                     <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Date Added</th>
                     <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Actions</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-600">
-                          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-                          </svg>
-                        </div>
-                        <div>
-                          <p class="text-sm font-semibold text-slate-900">Yamaha</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="py-3 px-4">
-                      <span class="text-sm font-semibold text-slate-900">R15 V3</span>
-                    </td>
-                    <td class="py-3 px-4">
-                      <span class="text-sm font-semibold text-slate-900">15</span>
-                    </td>
-                    <td class="py-3 px-4">
-                      <span class="text-sm font-semibold text-slate-900">₱175,000.00</span>
-                    </td>
-                    <td class="py-3 px-4">
-                      <span class="text-sm text-slate-600">January 15, 2024</span>
-                    </td>
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-2">
-                        <button onclick="openViewModal(1)" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
-                        </button>
-                        <button onclick="openUpdateModal(1)" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Update">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Update</span>
-                        </button>
-                        <button onclick="openDeleteModal(1)" class="group relative rounded-xl border border-danger/20 bg-danger/10 p-2 text-danger hover:bg-danger/20 transition-colors" title="Delete">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Delete</span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-600">
-                          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-                          </svg>
-                        </div>
-                        <div>
-                          <p class="text-sm font-semibold text-slate-900">Honda</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="py-3 px-4">
-                      <span class="text-sm font-semibold text-slate-900">Click 160i</span>
-                    </td>
-                    <td class="py-3 px-4">
-                      <span class="text-sm font-semibold text-slate-900">8</span>
-                    </td>
-                    <td class="py-3 px-4">
-                      <span class="text-sm font-semibold text-slate-900">₱95,000.00</span>
-                    </td>
-                    <td class="py-3 px-4">
-                      <span class="text-sm text-slate-600">January 20, 2024</span>
-                    </td>
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-2">
-                        <button onclick="openViewModal(2)" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
-                        </button>
-                        <button onclick="openUpdateModal(2)" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Update">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Update</span>
-                        </button>
-                        <button onclick="openDeleteModal(2)" class="group relative rounded-xl border border-danger/20 bg-danger/10 p-2 text-danger hover:bg-danger/20 transition-colors" title="Delete">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Delete</span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-600">
-                          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-                          </svg>
-                        </div>
-                        <div>
-                          <p class="text-sm font-semibold text-slate-900">Suzuki</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="py-3 px-4">
-                      <span class="text-sm font-semibold text-slate-900">Burgman Street 125</span>
-                    </td>
-                    <td class="py-3 px-4">
-                      <span class="text-sm font-semibold text-slate-900">12</span>
-                    </td>
-                    <td class="py-3 px-4">
-                      <span class="text-sm font-semibold text-slate-900">₱82,500.00</span>
-                    </td>
-                    <td class="py-3 px-4">
-                      <span class="text-sm text-slate-600">February 1, 2024</span>
-                    </td>
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-2">
-                        <button onclick="openViewModal(3)" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
-                        </button>
-                        <button onclick="openUpdateModal(3)" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Update">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Update</span>
-                        </button>
-                        <button onclick="openDeleteModal(3)" class="group relative rounded-xl border border-danger/20 bg-danger/10 p-2 text-danger hover:bg-danger/20 transition-colors" title="Delete">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Delete</span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-600">
-                          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-                          </svg>
-                        </div>
-                        <div>
-                          <p class="text-sm font-semibold text-slate-900">Kawasaki</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="py-3 px-4">
-                      <span class="text-sm font-semibold text-slate-900">Rouser RS200</span>
-                    </td>
-                    <td class="py-3 px-4">
-                      <span class="text-sm font-semibold text-slate-900">20</span>
-                    </td>
-                    <td class="py-3 px-4">
-                      <span class="text-sm font-semibold text-slate-900">₱145,000.00</span>
-                    </td>
-                    <td class="py-3 px-4">
-                      <span class="text-sm text-slate-600">February 10, 2024</span>
-                    </td>
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-2">
-                        <button onclick="openViewModal(4)" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
-                        </button>
-                        <button onclick="openUpdateModal(4)" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Update">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Update</span>
-                        </button>
-                        <button onclick="openDeleteModal(4)" class="group relative rounded-xl border border-danger/20 bg-danger/10 p-2 text-danger hover:bg-danger/20 transition-colors" title="Delete">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Delete</span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
+                <tbody id="motorcycle-table-body"></tbody>
               </table>
             </div>
           </article>
@@ -471,6 +312,7 @@
     </div>
 
     <div id="sidebar-overlay" class="fixed inset-0 z-20 bg-slate-900/40 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden"></div>
+    <%- include('../../components/Sidemodals'); %>
     <script src="/js/main.js"></script>
     <script>
       function openAddMotorcycleModal() {
@@ -487,18 +329,36 @@
       }
 
       let currentMotorcycleId = null;
+      let confirmationCallback = null;
+      let motorcyclesData = [];
 
-      function openViewModal(id) {
+      async function openViewModal(id) {
         currentMotorcycleId = id;
         const modal = document.getElementById('view-motorcycle-modal');
         modal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
-        const motorcycleData = getMotorcycleData(id);
-        document.getElementById('view-motorcycle-brand').textContent = motorcycleData.brand;
-        document.getElementById('view-motorcycle-model').textContent = motorcycleData.model;
-        document.getElementById('view-motorcycle-quantity').textContent = motorcycleData.quantity;
-        document.getElementById('view-motorcycle-price').textContent = motorcycleData.price;
-        document.getElementById('view-motorcycle-date').textContent = motorcycleData.dateAdded;
+        
+        try {
+          const response = await fetch(`/api/motorcycles/${id}`);
+          const result = await response.json();
+          
+          if (result.success) {
+            const data = result.data;
+            document.getElementById('view-motorcycle-brand').textContent = data.brand || '-';
+            document.getElementById('view-motorcycle-model').textContent = data.model || '-';
+            document.getElementById('view-motorcycle-status').textContent = formatStatusLabel(data.motorcycle_status);
+            document.getElementById('view-motorcycle-quantity').textContent = data.stock || '0';
+            document.getElementById('view-motorcycle-price').textContent = `₱${parseFloat(data.price || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('view-motorcycle-color').textContent = data.color || '-';
+            document.getElementById('view-motorcycle-chasis-num').textContent = data.chasis_num || '-';
+            document.getElementById('view-motorcycle-plate-num').textContent = data.plate_num || '-';
+            const dateAdded = data.createdAt ? new Date(data.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '-';
+            document.getElementById('view-motorcycle-date').textContent = dateAdded;
+          }
+        } catch (error) {
+          console.error('Error fetching motorcycle:', error);
+          showErrorModal('Failed to load motorcycle details');
+        }
       }
 
       function closeViewModal() {
@@ -508,16 +368,40 @@
         currentMotorcycleId = null;
       }
 
-      function openUpdateModal(id) {
+      async function openUpdateModal(id) {
         currentMotorcycleId = id;
         const modal = document.getElementById('update-motorcycle-modal');
         modal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
-        const motorcycleData = getMotorcycleData(id);
-        document.getElementById('update-motorcycle-brand').value = motorcycleData.brand;
-        document.getElementById('update-motorcycle-model').value = motorcycleData.model;
-        document.getElementById('update-motorcycle-quantity').value = motorcycleData.quantity;
-        document.getElementById('update-motorcycle-price').value = motorcycleData.price.replace('₱', '').replace(',', '');
+        
+        try {
+          const response = await fetch(`/api/motorcycles/${id}`);
+          const result = await response.json();
+          
+          if (result.success) {
+            const data = result.data;
+            document.getElementById('update-motorcycle-brand').value = data.brand || '';
+            document.getElementById('update-motorcycle-model').value = data.model || '';
+            document.getElementById('update-motorcycle-type').value = data.type || '';
+            document.getElementById('update-motorcycle-status').value = data.motorcycle_status || 'brandnew';
+            document.getElementById('update-motorcycle-stock').value = data.stock || '';
+            document.getElementById('update-motorcycle-price').value = data.price || '';
+            document.getElementById('update-motorcycle-color').value = data.color || '';
+            document.getElementById('update-motorcycle-chasis-num').value = data.chasis_num || '';
+            document.getElementById('update-motorcycle-plate-num').value = data.plate_num || '';
+            
+            // Show existing image if available
+            if (data.image) {
+              const updatePreviewContainer = document.getElementById('update-image-preview-container');
+              const updateImagePreview = document.getElementById('update-image-preview');
+              updateImagePreview.src = data.image;
+              updatePreviewContainer.classList.remove('hidden');
+            }
+          }
+        } catch (error) {
+          console.error('Error fetching motorcycle:', error);
+          showErrorModal('Failed to load motorcycle details');
+        }
       }
 
       function closeUpdateModal() {
@@ -528,13 +412,24 @@
         currentMotorcycleId = null;
       }
 
-      function openDeleteModal(id) {
+      async function openDeleteModal(id) {
         currentMotorcycleId = id;
         const modal = document.getElementById('delete-motorcycle-modal');
         modal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
-        const motorcycleData = getMotorcycleData(id);
-        document.getElementById('delete-motorcycle-name').textContent = `${motorcycleData.brand} ${motorcycleData.model}`;
+        
+        try {
+          const response = await fetch(`/api/motorcycles/${id}`);
+          const result = await response.json();
+          
+          if (result.success) {
+            const data = result.data;
+            document.getElementById('delete-motorcycle-name').textContent = `${data.brand} ${data.model}`;
+          }
+        } catch (error) {
+          console.error('Error fetching motorcycle:', error);
+          document.getElementById('delete-motorcycle-name').textContent = 'this motorcycle';
+        }
       }
 
       function closeDeleteModal() {
@@ -544,14 +439,134 @@
         currentMotorcycleId = null;
       }
 
-      function getMotorcycleData(id) {
-        const motorcycles = {
-          1: { brand: 'Yamaha', model: 'R15 V3', quantity: '15', price: '₱175,000.00', dateAdded: 'January 15, 2024' },
-          2: { brand: 'Honda', model: 'Click 160i', quantity: '8', price: '₱95,000.00', dateAdded: 'January 20, 2024' },
-          3: { brand: 'Suzuki', model: 'Burgman Street 125', quantity: '12', price: '₱82,500.00', dateAdded: 'February 1, 2024' },
-          4: { brand: 'Kawasaki', model: 'Rouser RS200', quantity: '20', price: '₱145,000.00', dateAdded: 'February 10, 2024' }
-        };
-        return motorcycles[id] || { brand: 'Unknown', model: 'Unknown', quantity: '0', price: '₱0.00', dateAdded: 'N/A' };
+      function formatPrice(price) {
+        return `₱${parseFloat(price || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      }
+
+      function formatDate(dateString) {
+        if (!dateString) return '-';
+        return new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      }
+
+    function formatStatusLabel(status) {
+      if (status === 'secondhand') {
+        return 'Second Hand';
+      }
+      return 'Brand New';
+    }
+
+      async function loadMotorcycles() {
+        try {
+          const response = await fetch('/api/motorcycles');
+          const result = await response.json();
+          
+          console.log('Motorcycles API response:', result);
+          
+          // Hide skeleton before rendering
+          if (typeof hideTableSkeleton === 'function') {
+            hideTableSkeleton('motorcycle-table-body');
+          }
+          
+          if (result.success && result.data) {
+            motorcyclesData = result.data;
+            console.log('Loaded motorcycles:', motorcyclesData.length, motorcyclesData);
+            renderMotorcyclesTable(motorcyclesData);
+          } else {
+            console.log('No motorcycles found or API error:', result);
+            renderMotorcyclesTable([]);
+          }
+        } catch (error) {
+          console.error('Error loading motorcycles:', error);
+          if (typeof hideTableSkeleton === 'function') {
+            hideTableSkeleton('motorcycle-table-body');
+          }
+          renderMotorcyclesTable([]);
+        } finally {
+          if (typeof hideDashboardSkeletons === 'function') {
+            hideDashboardSkeletons();
+          }
+        }
+      }
+
+      function renderMotorcyclesTable(motorcycles) {
+        const tableBody = document.getElementById('motorcycle-table-body');
+        if (!tableBody) {
+          console.error('Table body element not found!');
+          return;
+        }
+
+        console.log('Rendering motorcycles table with', motorcycles?.length || 0, 'items');
+
+        // Clear any skeleton data attribute
+        if (tableBody.dataset.skeletonActive) {
+          delete tableBody.dataset.skeletonActive;
+        }
+
+        if (!motorcycles || motorcycles.length === 0) {
+          tableBody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-500">No motorcycles found</td></tr>';
+          console.log('Rendered empty state');
+          return;
+        }
+
+        const html = motorcycles.map(motorcycle => `
+          <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-600">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900">${motorcycle.brand || '-'}</p>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-4">
+              <span class="text-sm font-semibold text-slate-900">${motorcycle.model || '-'}</span>
+            </td>
+            <td class="py-3 px-4">
+              <span class="inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-semibold ${motorcycle.motorcycle_status === 'secondhand' ? 'bg-amber-100 text-amber-700' : 'bg-success/10 text-success'}">
+                ${formatStatusLabel(motorcycle.motorcycle_status)}
+              </span>
+            </td>
+            <td class="py-3 px-4">
+              <span class="text-sm font-semibold text-slate-900">${motorcycle.stock || 0}</span>
+            </td>
+            <td class="py-3 px-4">
+              <span class="text-sm font-semibold text-slate-900">${formatPrice(motorcycle.price)}</span>
+            </td>
+            <td class="py-3 px-4">
+              <span class="text-sm text-slate-600">${formatDate(motorcycle.createdAt)}</span>
+            </td>
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-2">
+                <button onclick="openViewModal(${motorcycle.id})" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
+                </button>
+                <button onclick="openUpdateModal(${motorcycle.id})" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Update">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  </svg>
+                  <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Update</span>
+                </button>
+                <button onclick="openDeleteModal(${motorcycle.id})" class="group relative rounded-xl border border-danger/20 bg-danger/10 p-2 text-danger hover:bg-danger/20 transition-colors" title="Delete">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                  <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Delete</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+        
+        tableBody.innerHTML = html;
+        console.log('Table rendered with', motorcycles.length, 'rows');
       }
 
       const cardPeriods = {
@@ -568,29 +583,121 @@
         'year': 'This year'
       };
 
-      function changeCardPeriod(cardType, period) {
+      async function changeCardPeriod(cardType, period) {
         cardPeriods[cardType] = period;
-        const periodLabel = periodLabels[period] || period;
-        console.log(`Updating ${cardType} card for period: ${period}`);
-        
-        if (cardType === 'total-sold') {
-          document.getElementById('total-sold-period').textContent = periodLabel;
+        await loadDashboardStats();
+      }
+
+      async function loadDashboardStats() {
+        try {
+          const params = new URLSearchParams({
+            mostSoldPeriod: cardPeriods['most-sold'],
+            lowStockPeriod: cardPeriods['low-stock'],
+            lessSoldPeriod: cardPeriods['less-sold'],
+            totalSoldPeriod: cardPeriods['total-sold']
+          });
+
+          const response = await fetch(`/api/motorcycles/dashboard?${params}`);
+          const result = await response.json();
+
+          if (result.success) {
+            const data = result.data;
+
+            // Update Most Sold
+            const mostSoldNameEl = document.getElementById('most-sold-motorcycle-name');
+            const mostSoldCountEl = document.getElementById('most-sold-motorcycle-count');
+            if (data.mostSold) {
+              mostSoldNameEl.textContent = `${data.mostSold.brand} ${data.mostSold.model}`;
+              mostSoldCountEl.textContent = `${data.mostSold.quantity} units sold`;
+            } else {
+              mostSoldNameEl.textContent = 'No data';
+              mostSoldCountEl.textContent = '0 units sold';
+            }
+
+            // Update Low Stock
+            const lowStockNameEl = document.getElementById('low-stock-motorcycle-name');
+            const lowStockCountEl = document.getElementById('low-stock-motorcycle-count');
+            if (data.lowStock) {
+              lowStockNameEl.textContent = `${data.lowStock.brand} ${data.lowStock.model}`;
+              lowStockCountEl.textContent = `Only ${data.lowStock.quantity} units left`;
+            } else {
+              lowStockNameEl.textContent = 'No data';
+              lowStockCountEl.textContent = 'No low stock items';
+            }
+
+            // Update Less Sold
+            const lessSoldNameEl = document.getElementById('less-sold-motorcycle-name');
+            const lessSoldCountEl = document.getElementById('less-sold-motorcycle-count');
+            if (data.lessSold) {
+              lessSoldNameEl.textContent = `${data.lessSold.brand} ${data.lessSold.model}`;
+              lessSoldCountEl.textContent = `${data.lessSold.quantity} units sold`;
+            } else {
+              lessSoldNameEl.textContent = 'No data';
+              lessSoldCountEl.textContent = '0 units sold';
+            }
+
+            // Update Total Sold
+            const totalSoldValueEl = document.getElementById('total-sold-motorcycles');
+            const totalSoldPeriodEl = document.getElementById('total-sold-period');
+            if (data.totalSold) {
+              totalSoldValueEl.textContent = data.totalSold.value || 0;
+              totalSoldPeriodEl.textContent = data.totalSold.label || 'This month';
+            } else {
+              totalSoldValueEl.textContent = '0';
+              totalSoldPeriodEl.textContent = 'This month';
+            }
+          }
+        } catch (error) {
+          console.error('Error loading dashboard stats:', error);
+        } finally {
+          if (typeof hideDashboardSkeletons === 'function') {
+            hideDashboardSkeletons();
+          }
         }
       }
 
-      function handleAddMotorcycle(event) {
+      async function handleAddMotorcycle(event) {
         event.preventDefault();
-        const formData = new FormData(event.target);
-        const motorcycleData = {
-          brand: formData.get('brand'),
-          model: formData.get('model'),
-          type: formData.get('type'),
-          price: formData.get('price'),
-          stock: formData.get('stock'),
-          image: formData.get('image'),
-        };
-        console.log('Adding motorcycle:', motorcycleData);
-        closeAddMotorcycleModal();
+        const form = event.target;
+        openConfirmationModal({
+          title: 'Add Motorcycle',
+          message: 'Are you sure you want to add this motorcycle?',
+          confirmText: 'Add Motorcycle',
+          onConfirm: () => submitAddMotorcycle(form)
+        });
+      }
+
+      async function submitAddMotorcycle(form) {
+        const submitButton = form.querySelector('button[type="submit"]');
+        const originalText = submitButton.textContent;
+
+        try {
+          submitButton.disabled = true;
+          submitButton.textContent = 'Adding...';
+
+          const formData = new FormData(form);
+          const response = await fetch('/api/motorcycles', {
+            method: 'POST',
+            body: formData
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            closeAddMotorcycleModal();
+            await loadMotorcycles();
+            await loadDashboardStats();
+            showSuccessModal('Motorcycle added successfully!');
+          } else {
+            showErrorModal(result.message || 'Failed to add motorcycle');
+          }
+        } catch (error) {
+          console.error('Error adding motorcycle:', error);
+          showErrorModal('Failed to add motorcycle. Please try again.');
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = originalText;
+        }
       }
 
       // Image preview functionality
@@ -636,29 +743,78 @@
         }
       });
 
-      function handleUpdateMotorcycle(event) {
+      async function handleUpdateMotorcycle(event) {
         event.preventDefault();
-        const formData = new FormData(event.target);
-        const motorcycleData = {
-          id: currentMotorcycleId,
-          brand: formData.get('brand'),
-          model: formData.get('model'),
-          type: formData.get('type'),
-          price: formData.get('price'),
-          stock: formData.get('stock'),
-          image: formData.get('image'),
-        };
-        console.log('Updating motorcycle:', motorcycleData);
-        closeUpdateModal();
+        const form = event.target;
+        openConfirmationModal({
+          title: 'Update Motorcycle',
+          message: 'Apply these changes to the motorcycle?',
+          confirmText: 'Update Motorcycle',
+          onConfirm: () => submitUpdateMotorcycle(form)
+        });
       }
 
-      function handleDeleteMotorcycle() {
-        console.log('Deleting motorcycle:', currentMotorcycleId);
-        closeDeleteModal();
+      async function submitUpdateMotorcycle(form) {
+        if (!currentMotorcycleId) return;
+
+        const submitButton = form.querySelector('button[type="submit"]');
+        const originalText = submitButton.textContent;
+
+        try {
+          submitButton.disabled = true;
+          submitButton.textContent = 'Updating...';
+
+          const formData = new FormData(form);
+          const response = await fetch(`/api/motorcycles/${currentMotorcycleId}`, {
+            method: 'PUT',
+            body: formData
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            closeUpdateModal();
+            await loadMotorcycles();
+            await loadDashboardStats();
+            showSuccessModal('Motorcycle updated successfully!');
+          } else {
+            showErrorModal(result.message || 'Failed to update motorcycle');
+          }
+        } catch (error) {
+          console.error('Error updating motorcycle:', error);
+          showErrorModal('Failed to update motorcycle. Please try again.');
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = originalText;
+        }
+      }
+
+      async function handleDeleteMotorcycle() {
+        if (!currentMotorcycleId) return;
+
+        try {
+          const response = await fetch(`/api/motorcycles/${currentMotorcycleId}`, {
+            method: 'DELETE'
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            closeDeleteModal();
+            await loadMotorcycles();
+            await loadDashboardStats();
+            showSuccessModal('Motorcycle deleted successfully!');
+          } else {
+            showErrorModal(result.message || 'Failed to delete motorcycle');
+          }
+        } catch (error) {
+          console.error('Error deleting motorcycle:', error);
+          showErrorModal('Failed to delete motorcycle. Please try again.');
+        }
       }
 
       document.addEventListener('click', function(event) {
-        const modals = ['add-motorcycle-modal', 'view-motorcycle-modal', 'update-motorcycle-modal', 'delete-motorcycle-modal'];
+        const modals = ['add-motorcycle-modal', 'view-motorcycle-modal', 'update-motorcycle-modal', 'delete-motorcycle-modal', 'confirmation-modal'];
         modals.forEach(modalId => {
           const modal = document.getElementById(modalId);
           if (modal && event.target === modal) {
@@ -666,9 +822,37 @@
             if (modalId === 'view-motorcycle-modal') closeViewModal();
             if (modalId === 'update-motorcycle-modal') closeUpdateModal();
             if (modalId === 'delete-motorcycle-modal') closeDeleteModal();
+            if (modalId === 'confirmation-modal') closeConfirmationModal();
           }
         });
       });
+
+      function openConfirmationModal({ title, message, confirmText = 'Confirm', onConfirm }) {
+        confirmationCallback = onConfirm;
+        document.getElementById('confirmation-title').textContent = title || 'Confirm Action';
+        document.getElementById('confirmation-message').textContent = message || 'Are you sure you want to proceed?';
+        document.getElementById('confirmation-confirm-btn').textContent = confirmText || 'Confirm';
+
+        const modal = document.getElementById('confirmation-modal');
+        modal.classList.remove('hidden');
+      }
+
+      function closeConfirmationModal() {
+        const modal = document.getElementById('confirmation-modal');
+        modal.classList.add('hidden');
+        confirmationCallback = null;
+      }
+
+      function handleConfirmationConfirm() {
+        if (typeof confirmationCallback === 'function') {
+          const callback = confirmationCallback;
+          confirmationCallback = null;
+          closeConfirmationModal();
+          callback();
+        } else {
+          closeConfirmationModal();
+        }
+      }
     </script>
 
     <!-- Add Motorcycle Modal -->
@@ -727,34 +911,26 @@
 
             <div class="relative">
               <select 
-                id="motorcycle-model" 
-                name="model" 
+                id="motorcycle-status" 
+                name="motorcycle_status" 
                 class="custom-select w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors" 
                 required
               >
-                <option value="">Select Model</option>
-                <option value="CBR150R">CBR150R</option>
-                <option value="CBR250R">CBR250R</option>
-                <option value="PCX160">PCX160</option>
-                <option value="Click 125i">Click 125i</option>
-                <option value="Wave 110">Wave 110</option>
-                <option value="R15 V3">R15 V3</option>
-                <option value="R15 V4">R15 V4</option>
-                <option value="MT-15">MT-15</option>
-                <option value="NMAX">NMAX</option>
-                <option value="Mio i 125">Mio i 125</option>
-                <option value="Rouser RS200">Rouser RS200</option>
-                <option value="Rouser NS200">Rouser NS200</option>
-                <option value="Dominar 400">Dominar 400</option>
-                <option value="Burgman Street 125">Burgman Street 125</option>
-                <option value="Gixxer 150">Gixxer 150</option>
-                <option value="Raider 150">Raider 150</option>
-                <option value="RC 200">RC 200</option>
-                <option value="Duke 200">Duke 200</option>
-                <option value="Duke 390">Duke 390</option>
-                <option value="Like 150i">Like 150i</option>
-                <option value="Agility 125">Agility 125</option>
+                <option value="brandnew" selected>Brand New</option>
+                <option value="secondhand">Second Hand</option>
               </select>
+            </div>
+
+            <div class="relative">
+              <input 
+                type="text" 
+                id="motorcycle-model" 
+                name="model" 
+                class="floating-input w-full rounded-xl border border-slate-200 bg-white px-4 pt-5 pb-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors" 
+                placeholder=" "
+                required
+              />
+              <label for="motorcycle-model" class="floating-label absolute left-4 top-3 text-sm text-slate-500 pointer-events-none transition-all duration-200">Model</label>
             </div>
 
             <div class="relative">
@@ -782,6 +958,39 @@
                 required
               />
               <label for="motorcycle-stock" class="floating-label absolute left-4 top-3 text-sm text-slate-500 pointer-events-none transition-all duration-200">Stock</label>
+            </div>
+
+            <div class="relative">
+              <input 
+                type="text" 
+                id="motorcycle-color" 
+                name="color" 
+                class="floating-input w-full rounded-xl border border-slate-200 bg-white px-4 pt-5 pb-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors" 
+                placeholder=" "
+              />
+              <label for="motorcycle-color" class="floating-label absolute left-4 top-3 text-sm text-slate-500 pointer-events-none transition-all duration-200">Color</label>
+            </div>
+
+            <div class="relative">
+              <input 
+                type="text" 
+                id="motorcycle-chasis-num" 
+                name="chasis_num" 
+                class="floating-input w-full rounded-xl border border-slate-200 bg-white px-4 pt-5 pb-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors" 
+                placeholder=" "
+              />
+              <label for="motorcycle-chasis-num" class="floating-label absolute left-4 top-3 text-sm text-slate-500 pointer-events-none transition-all duration-200">Chasis Number</label>
+            </div>
+
+            <div class="relative">
+              <input 
+                type="text" 
+                id="motorcycle-plate-num" 
+                name="plate_num" 
+                class="floating-input w-full rounded-xl border border-slate-200 bg-white px-4 pt-5 pb-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors" 
+                placeholder=" "
+              />
+              <label for="motorcycle-plate-num" class="floating-label absolute left-4 top-3 text-sm text-slate-500 pointer-events-none transition-all duration-200">Plate Number</label>
             </div>
           </div>
 
@@ -856,12 +1065,28 @@
               <p class="text-sm font-semibold text-slate-900" id="view-motorcycle-model">-</p>
             </div>
             <div class="rounded-xl border border-slate-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Status</p>
+              <p class="text-sm font-semibold text-slate-900" id="view-motorcycle-status">-</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 p-3">
               <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Quantity</p>
               <p class="text-sm font-semibold text-slate-900" id="view-motorcycle-quantity">-</p>
             </div>
             <div class="rounded-xl border border-slate-200 p-3">
               <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Price</p>
               <p class="text-sm font-semibold text-slate-900" id="view-motorcycle-price">-</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Color</p>
+              <p class="text-sm font-semibold text-slate-900" id="view-motorcycle-color">-</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Chasis Number</p>
+              <p class="text-sm font-semibold text-slate-900" id="view-motorcycle-chasis-num">-</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Plate Number</p>
+              <p class="text-sm font-semibold text-slate-900" id="view-motorcycle-plate-num">-</p>
             </div>
             <div class="rounded-xl border border-slate-200 p-3">
               <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Date Added</p>
@@ -928,34 +1153,26 @@
 
             <div class="relative">
               <select 
-                id="update-motorcycle-model" 
-                name="model" 
+                id="update-motorcycle-status" 
+                name="motorcycle_status" 
                 class="custom-select w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors" 
                 required
               >
-                <option value="">Select Model</option>
-                <option value="CBR150R">CBR150R</option>
-                <option value="CBR250R">CBR250R</option>
-                <option value="PCX160">PCX160</option>
-                <option value="Click 125i">Click 125i</option>
-                <option value="Wave 110">Wave 110</option>
-                <option value="R15 V3">R15 V3</option>
-                <option value="R15 V4">R15 V4</option>
-                <option value="MT-15">MT-15</option>
-                <option value="NMAX">NMAX</option>
-                <option value="Mio i 125">Mio i 125</option>
-                <option value="Rouser RS200">Rouser RS200</option>
-                <option value="Rouser NS200">Rouser NS200</option>
-                <option value="Dominar 400">Dominar 400</option>
-                <option value="Burgman Street 125">Burgman Street 125</option>
-                <option value="Gixxer 150">Gixxer 150</option>
-                <option value="Raider 150">Raider 150</option>
-                <option value="RC 200">RC 200</option>
-                <option value="Duke 200">Duke 200</option>
-                <option value="Duke 390">Duke 390</option>
-                <option value="Like 150i">Like 150i</option>
-                <option value="Agility 125">Agility 125</option>
+                <option value="brandnew">Brand New</option>
+                <option value="secondhand">Second Hand</option>
               </select>
+            </div>
+
+            <div class="relative">
+              <input 
+                type="text" 
+                id="update-motorcycle-model" 
+                name="model" 
+                class="floating-input w-full rounded-xl border border-slate-200 bg-white px-4 pt-5 pb-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors" 
+                placeholder=" "
+                required
+              />
+              <label for="update-motorcycle-model" class="floating-label absolute left-4 top-3 text-sm text-slate-500 pointer-events-none transition-all duration-200">Model</label>
             </div>
 
             <div class="relative">
@@ -983,6 +1200,39 @@
                 required
               />
               <label for="update-motorcycle-stock" class="floating-label absolute left-4 top-3 text-sm text-slate-500 pointer-events-none transition-all duration-200">Stock</label>
+            </div>
+
+            <div class="relative">
+              <input 
+                type="text" 
+                id="update-motorcycle-color" 
+                name="color" 
+                class="floating-input w-full rounded-xl border border-slate-200 bg-white px-4 pt-5 pb-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors" 
+                placeholder=" "
+              />
+              <label for="update-motorcycle-color" class="floating-label absolute left-4 top-3 text-sm text-slate-500 pointer-events-none transition-all duration-200">Color</label>
+            </div>
+
+            <div class="relative">
+              <input 
+                type="text" 
+                id="update-motorcycle-chasis-num" 
+                name="chasis_num" 
+                class="floating-input w-full rounded-xl border border-slate-200 bg-white px-4 pt-5 pb-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors" 
+                placeholder=" "
+              />
+              <label for="update-motorcycle-chasis-num" class="floating-label absolute left-4 top-3 text-sm text-slate-500 pointer-events-none transition-all duration-200">Chasis Number</label>
+            </div>
+
+            <div class="relative">
+              <input 
+                type="text" 
+                id="update-motorcycle-plate-num" 
+                name="plate_num" 
+                class="floating-input w-full rounded-xl border border-slate-200 bg-white px-4 pt-5 pb-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors" 
+                placeholder=" "
+              />
+              <label for="update-motorcycle-plate-num" class="floating-label absolute left-4 top-3 text-sm text-slate-500 pointer-events-none transition-all duration-200">Plate Number</label>
             </div>
           </div>
 
@@ -1055,6 +1305,59 @@
         </div>
       </div>
     </div>
-</body>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmation-modal" class="hidden fixed inset-0 z-[6000] flex items-center justify-center bg-black/50 p-4">
+      <div class="relative w-full max-w-md rounded-3xl bg-white shadow-2xl">
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 id="confirmation-title" class="text-2xl font-bold text-slate-900">Confirm Action</h2>
+              <p id="confirmation-message" class="text-sm text-slate-500 mt-1">Are you sure you want to proceed?</p>
+            </div>
+            <button onclick="closeConfirmationModal()" class="rounded-full border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="flex items-center gap-3">
+            <button
+              type="button"
+              onclick="closeConfirmationModal()"
+              class="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              id="confirmation-confirm-btn"
+              type="button"
+              onclick="handleConfirmationConfirm()"
+              class="flex-1 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary/90 transition-colors"
+            >
+              Confirm
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', async function() {
+        // Show skeletons initially if functions exist
+        if (typeof showDashboardSkeletons === 'function') {
+          showDashboardSkeletons();
+        }
+
+        const tableBody = document.getElementById('motorcycle-table-body');
+        if (tableBody && typeof showTableSkeleton === 'function') {
+          showTableSkeleton('motorcycle-table-body', 6, 6);
+        }
+
+        // Load data on page load
+        await Promise.all([loadMotorcycles(), loadDashboardStats()]);
+      });
+    </script>
+  </body>
 </html>
 

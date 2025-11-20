@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle || 'Service Invoice' %></title>
+    <style>
+        @media print {
+            @page {
+                size: A4;
+                margin: 15mm;
+            }
+            body {
+                margin: 0;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: #1e293b;
+            background: #f8fafc;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .print-container {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .print-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+        
+        .company-info h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+        
+        .company-info p {
+            font-size: 14px;
+            color: #64748b;
+        }
+        
+        .invoice-info {
+            text-align: right;
+        }
+        
+        .invoice-info h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #3056D3;
+            margin-bottom: 10px;
+        }
+        
+        .invoice-info p {
+            font-size: 13px;
+            color: #64748b;
+            margin: 3px 0;
+        }
+        
+        .invoice-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .detail-section {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .detail-section h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .detail-label {
+            color: #64748b;
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            color: #0f172a;
+            font-weight: 600;
+            text-align: right;
+        }
+        
+        .items-section {
+            margin-bottom: 40px;
+        }
+        
+        .items-section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .items-list {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #0f172a;
+        }
+        
+        .billing-section {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .billing-section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .billing-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        
+        .billing-label {
+            color: #64748b;
+            font-weight: 500;
+        }
+        
+        .billing-value {
+            color: #0f172a;
+            font-weight: 600;
+        }
+        
+        .billing-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #3056D3;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        .billing-total-label {
+            color: #0f172a;
+        }
+        
+        .billing-total-value {
+            color: #3056D3;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status-done {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status-released {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .footer {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #e2e8f0;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+        }
+        
+        .print-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #3056D3;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(48, 86, 211, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .print-button:hover {
+            background: #2541b8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(48, 86, 211, 0.4);
+        }
+        
+        .print-button:active {
+            transform: translateY(0);
+        }
+        
+        @media print {
+            .print-button {
+                display: none;
+            }
+            body {
+                background: white;
+            }
+            .print-container {
+                box-shadow: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button onclick="window.print()" class="print-button no-print">Print Invoice</button>
+    
+    <div class="print-container">
+        <!-- Header -->
+        <div class="print-header">
+            <div class="logo-section">
+                <img src="/Mailimage.png" alt="Motortrade Logo" class="logo" onerror="this.style.display='none'">
+                <div class="company-info">
+                    <h1>Motortrade</h1>
+                    <p>MINDANAO</p>
+                </div>
+            </div>
+            <div class="invoice-info">
+                <h2>Service Invoice</h2>
+                <p><strong>Invoice #:</strong> SVC-<%= service.id.toString().padStart(6, '0') %></p>
+                <p><strong>Date:</strong> <%= new Date(service.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></p>
+                <p><strong>Status:</strong> <span class="status-badge status-<%= service.status %>"><%= service.status.charAt(0).toUpperCase() + service.status.slice(1) %></span></p>
+            </div>
+        </div>
+        
+        <!-- Customer and Motorcycle Details -->
+        <div class="invoice-details">
+            <div class="detail-section">
+                <h3>Customer Information</h3>
+                <div class="detail-row">
+                    <span class="detail-label">Name:</span>
+                    <span class="detail-value"><%= service.customer.name %></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Contact:</span>
+                    <span class="detail-value"><%= service.customer.contact %></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Address:</span>
+                    <span class="detail-value"><%= service.customer.address %></span>
+                </div>
+            </div>
+            
+            <div class="detail-section">
+                <h3>Motorcycle Information</h3>
+                <div class="detail-row">
+                    <span class="detail-label">Brand:</span>
+                    <span class="detail-value"><%= service.motorcycle.brand %></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Type:</span>
+                    <span class="detail-value"><%= service.motorcycle.type %></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Model:</span>
+                    <span class="detail-value"><%= service.motorcycle.model %></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Service Details -->
+        <div class="detail-section" style="margin-bottom: 30px;">
+            <h3>Service Details</h3>
+            <div class="detail-row">
+                <span class="detail-label">Part Repaired:</span>
+                <span class="detail-value"><%= service.part_repaired %></span>
+            </div>
+        </div>
+        
+        <!-- Items Used -->
+        <div class="items-section">
+            <h3>Items Used</h3>
+            <div class="items-list">
+                <%= service.items.split(',').map(item => item.trim()).join(', ') %>
+            </div>
+        </div>
+        
+        <!-- Billing Summary -->
+        <div class="billing-section">
+            <h3>Billing Summary</h3>
+            <div class="billing-row">
+                <span class="billing-label">Service Fee:</span>
+                <span class="billing-value">₱<%= service.service_fee.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></span>
+            </div>
+            <div class="billing-total">
+                <span class="billing-total-label">Total Amount:</span>
+                <span class="billing-total-value">₱<%= service.amount.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></span>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Thank you for choosing Motortrade MINDANAO</p>
+            <p style="margin-top: 5px;">This is a computer-generated invoice. No signature required.</p>
+        </div>
+    </div>
+    
+    <script>
+        // Auto-print when page loads (optional - can be removed if you want manual print)
+        // window.addEventListener('load', () => {
+        //     window.print();
+        // });
+    </script>
+</body>
+</html>
+

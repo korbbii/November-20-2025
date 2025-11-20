@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MotorTrade | Customers</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -11,6 +12,15 @@
       rel="stylesheet"
     />
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .modal-scroll::-webkit-scrollbar {
+        display: none;
+      }
+      .modal-scroll {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
     <script>
       tailwind.config = {
         theme: {
@@ -23,6 +33,7 @@
               accent: '#80CAEE',
               success: '#10B981',
               danger: '#F87171',
+              warning: '#F59E0B',
               slate: {
                 950: '#0B1445',
               },
@@ -79,278 +90,13 @@
                 <thead>
                   <tr class="border-b border-slate-200">
                     <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Name</th>
-                    <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Email</th>
                     <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Address</th>
                     <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Date Added</th>
+                    <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Availment</th>
                     <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Actions</th>
                   </tr>
                 </thead>
-                <tbody id="customers-table-body">
-                  <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
-                          <span class="text-sm font-semibold">JA</span>
-                        </div>
-                        <div>
-                          <p class="text-sm font-semibold text-slate-900">John Anderson</p>
-                          <p class="text-xs text-slate-500 mt-0.5">+63 912 345 6789</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="py-3 px-4 text-sm text-slate-600">john.anderson@email.com</td>
-                    <td class="py-3 px-4 text-sm text-slate-600">123 Main Street, Quezon City</td>
-                    <td class="py-3 px-4 text-sm text-slate-600">Jan 15, 2024</td>
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-2">
-                        <button onclick="viewCustomer('C001')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
-                        </button>
-                        <button onclick="archiveCustomer('C001')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-primary">
-                          <span class="text-sm font-semibold">SM</span>
-                        </div>
-                        <div>
-                          <p class="text-sm font-semibold text-slate-900">Sarah Martinez</p>
-                          <p class="text-xs text-slate-500 mt-0.5">+63 923 456 7890</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="py-3 px-4 text-sm text-slate-600">sarah.martinez@email.com</td>
-                    <td class="py-3 px-4 text-sm text-slate-600">456 Oak Avenue, Makati City</td>
-                    <td class="py-3 px-4 text-sm text-slate-600">Jan 18, 2024</td>
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-2">
-                        <button onclick="viewCustomer('C002')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
-                        </button>
-                        <button onclick="archiveCustomer('C002')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-success/10 text-success">
-                          <span class="text-sm font-semibold">MR</span>
-                        </div>
-                        <div>
-                          <p class="text-sm font-semibold text-slate-900">Michael Reyes</p>
-                          <p class="text-xs text-slate-500 mt-0.5">+63 934 567 8901</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="py-3 px-4 text-sm text-slate-600">michael.reyes@email.com</td>
-                    <td class="py-3 px-4 text-sm text-slate-600">789 Pine Road, Manila</td>
-                    <td class="py-3 px-4 text-sm text-slate-600">Jan 22, 2024</td>
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-2">
-                        <button onclick="viewCustomer('C003')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
-                        </button>
-                        <button onclick="archiveCustomer('C003')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
-                          <span class="text-sm font-semibold">EG</span>
-                        </div>
-                        <div>
-                          <p class="text-sm font-semibold text-slate-900">Emily Garcia</p>
-                          <p class="text-xs text-slate-500 mt-0.5">+63 945 678 9012</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="py-3 px-4 text-sm text-slate-600">emily.garcia@email.com</td>
-                    <td class="py-3 px-4 text-sm text-slate-600">321 Elm Street, Pasig City</td>
-                    <td class="py-3 px-4 text-sm text-slate-600">Jan 25, 2024</td>
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-2">
-                        <button onclick="viewCustomer('C004')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
-                        </button>
-                        <button onclick="archiveCustomer('C004')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-primary">
-                          <span class="text-sm font-semibold">DL</span>
-                        </div>
-                        <div>
-                          <p class="text-sm font-semibold text-slate-900">David Lopez</p>
-                          <p class="text-xs text-slate-500 mt-0.5">+63 956 789 0123</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="py-3 px-4 text-sm text-slate-600">david.lopez@email.com</td>
-                    <td class="py-3 px-4 text-sm text-slate-600">654 Maple Drive, Taguig City</td>
-                    <td class="py-3 px-4 text-sm text-slate-600">Jan 28, 2024</td>
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-2">
-                        <button onclick="viewCustomer('C005')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
-                        </button>
-                        <button onclick="archiveCustomer('C005')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-success/10 text-success">
-                          <span class="text-sm font-semibold">JT</span>
-                        </div>
-                        <div>
-                          <p class="text-sm font-semibold text-slate-900">Jessica Torres</p>
-                          <p class="text-xs text-slate-500 mt-0.5">+63 967 890 1234</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="py-3 px-4 text-sm text-slate-600">jessica.torres@email.com</td>
-                    <td class="py-3 px-4 text-sm text-slate-600">987 Cedar Lane, Mandaluyong</td>
-                    <td class="py-3 px-4 text-sm text-slate-600">Feb 1, 2024</td>
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-2">
-                        <button onclick="viewCustomer('C006')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
-                        </button>
-                        <button onclick="archiveCustomer('C006')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
-                          <span class="text-sm font-semibold">RC</span>
-                        </div>
-                        <div>
-                          <p class="text-sm font-semibold text-slate-900">Robert Cruz</p>
-                          <p class="text-xs text-slate-500 mt-0.5">+63 978 901 2345</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="py-3 px-4 text-sm text-slate-600">robert.cruz@email.com</td>
-                    <td class="py-3 px-4 text-sm text-slate-600">147 Birch Boulevard, San Juan</td>
-                    <td class="py-3 px-4 text-sm text-slate-600">Feb 5, 2024</td>
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-2">
-                        <button onclick="viewCustomer('C007')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
-                        </button>
-                        <button onclick="archiveCustomer('C007')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-primary">
-                          <span class="text-sm font-semibold">LW</span>
-                        </div>
-                        <div>
-                          <p class="text-sm font-semibold text-slate-900">Lisa White</p>
-                          <p class="text-xs text-slate-500 mt-0.5">+63 989 012 3456</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="py-3 px-4 text-sm text-slate-600">lisa.white@email.com</td>
-                    <td class="py-3 px-4 text-sm text-slate-600">258 Spruce Street, Pasay City</td>
-                    <td class="py-3 px-4 text-sm text-slate-600">Feb 8, 2024</td>
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-2">
-                        <button onclick="viewCustomer('C008')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
-                        </button>
-                        <button onclick="archiveCustomer('C008')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
+                <tbody id="customers-table-body"></tbody>
               </table>
             </div>
           </article>
@@ -358,9 +104,586 @@
       </main>
     </div>
 
+    <template id="customers-table-template">
+      <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+        <td class="py-3 px-4">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <span class="text-sm font-semibold">JA</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">John Anderson</p>
+              <p class="text-xs text-slate-500 mt-0.5">+63 912 345 6789</p>
+            </div>
+          </div>
+        </td>
+        <td class="py-3 px-4 text-sm text-slate-600">john.anderson@email.com</td>
+        <td class="py-3 px-4 text-sm text-slate-600">123 Main Street, Quezon City</td>
+        <td class="py-3 px-4 text-sm text-slate-600">Jan 15, 2024</td>
+        <td class="py-3 px-4">
+          <div class="flex items-center gap-2">
+            <button onclick="viewCustomer('C001')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
+            </button>
+            <button onclick="archiveCustomer('C001')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+              </svg>
+              <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
+            </button>
+          </div>
+        </td>
+      </tr>
+      <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+        <td class="py-3 px-4">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-primary">
+              <span class="text-sm font-semibold">SM</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Sarah Martinez</p>
+              <p class="text-xs text-slate-500 mt-0.5">+63 923 456 7890</p>
+            </div>
+          </div>
+        </td>
+        <td class="py-3 px-4 text-sm text-slate-600">sarah.martinez@email.com</td>
+        <td class="py-3 px-4 text-sm text-slate-600">456 Oak Avenue, Makati City</td>
+        <td class="py-3 px-4 text-sm text-slate-600">Jan 18, 2024</td>
+        <td class="py-3 px-4">
+          <div class="flex items-center gap-2">
+            <button onclick="viewCustomer('C002')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
+            </button>
+            <button onclick="archiveCustomer('C002')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+              </svg>
+              <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
+            </button>
+          </div>
+        </td>
+      </tr>
+      <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+        <td class="py-3 px-4">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-success/10 text-success">
+              <span class="text-sm font-semibold">MR</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Michael Reyes</p>
+              <p class="text-xs text-slate-500 mt-0.5">+63 934 567 8901</p>
+            </div>
+          </div>
+        </td>
+        <td class="py-3 px-4 text-sm text-slate-600">michael.reyes@email.com</td>
+        <td class="py-3 px-4 text-sm text-slate-600">789 Pine Road, Manila</td>
+        <td class="py-3 px-4 text-sm text-slate-600">Jan 22, 2024</td>
+        <td class="py-3 px-4">
+          <div class="flex items-center gap-2">
+            <button onclick="viewCustomer('C003')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
+            </button>
+            <button onclick="archiveCustomer('C003')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+              </svg>
+              <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
+            </button>
+          </div>
+        </td>
+      </tr>
+      <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+        <td class="py-3 px-4">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <span class="text-sm font-semibold">EG</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Emily Garcia</p>
+              <p class="text-xs text-slate-500 mt-0.5">+63 945 678 9012</p>
+            </div>
+          </div>
+        </td>
+        <td class="py-3 px-4 text-sm text-slate-600">emily.garcia@email.com</td>
+        <td class="py-3 px-4 text-sm text-slate-600">321 Elm Street, Pasig City</td>
+        <td class="py-3 px-4 text-sm text-slate-600">Jan 25, 2024</td>
+        <td class="py-3 px-4">
+          <div class="flex items-center gap-2">
+            <button onclick="viewCustomer('C004')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
+            </button>
+            <button onclick="archiveCustomer('C004')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+              </svg>
+              <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
+            </button>
+          </div>
+        </td>
+      </tr>
+      <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+        <td class="py-3 px-4">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-primary">
+              <span class="text-sm font-semibold">DL</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">David Lopez</p>
+              <p class="text-xs text-slate-500 mt-0.5">+63 956 789 0123</p>
+            </div>
+          </div>
+        </td>
+        <td class="py-3 px-4 text-sm text-slate-600">david.lopez@email.com</td>
+        <td class="py-3 px-4 text-sm text-slate-600">654 Maple Drive, Taguig City</td>
+        <td class="py-3 px-4 text-sm text-slate-600">Jan 28, 2024</td>
+        <td class="py-3 px-4">
+          <div class="flex items-center gap-2">
+            <button onclick="viewCustomer('C005')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
+            </button>
+            <button onclick="archiveCustomer('C005')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+              </svg>
+              <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
+            </button>
+          </div>
+        </td>
+      </tr>
+      <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+        <td class="py-3 px-4">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-success/10 text-success">
+              <span class="text-sm font-semibold">JT</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Jessica Torres</p>
+              <p class="text-xs text-slate-500 mt-0.5">+63 967 890 1234</p>
+            </div>
+          </div>
+        </td>
+        <td class="py-3 px-4 text-sm text-slate-600">jessica.torres@email.com</td>
+        <td class="py-3 px-4 text-sm text-slate-600">987 Cedar Lane, Mandaluyong</td>
+        <td class="py-3 px-4 text-sm text-slate-600">Feb 1, 2024</td>
+        <td class="py-3 px-4">
+          <div class="flex items-center gap-2">
+            <button onclick="viewCustomer('C006')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
+            </button>
+            <button onclick="archiveCustomer('C006')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+              </svg>
+              <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
+            </button>
+          </div>
+        </td>
+      </tr>
+      <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+        <td class="py-3 px-4">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <span class="text-sm font-semibold">RC</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Robert Cruz</p>
+              <p class="text-xs text-slate-500 mt-0.5">+63 978 901 2345</p>
+            </div>
+          </div>
+        </td>
+        <td class="py-3 px-4 text-sm text-slate-600">robert.cruz@email.com</td>
+        <td class="py-3 px-4 text-sm text-slate-600">147 Birch Boulevard, San Juan</td>
+        <td class="py-3 px-4 text-sm text-slate-600">Feb 5, 2024</td>
+        <td class="py-3 px-4">
+          <div class="flex items-center gap-2">
+            <button onclick="viewCustomer('C007')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
+            </button>
+            <button onclick="archiveCustomer('C007')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+              </svg>
+              <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
+            </button>
+          </div>
+        </td>
+      </tr>
+      <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+        <td class="py-3 px-4">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-primary">
+              <span class="text-sm font-semibold">LW</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Lisa White</p>
+              <p class="text-xs text-slate-500 mt-0.5">+63 989 012 3456</p>
+            </div>
+          </div>
+        </td>
+        <td class="py-3 px-4 text-sm text-slate-600">lisa.white@email.com</td>
+        <td class="py-3 px-4 text-sm text-slate-600">258 Spruce Street, Pasay City</td>
+        <td class="py-3 px-4 text-sm text-slate-600">Feb 8, 2024</td>
+        <td class="py-3 px-4">
+          <div class="flex items-center gap-2">
+            <button onclick="viewCustomer('C008')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
+            </button>
+            <button onclick="archiveCustomer('C008')" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+              </svg>
+              <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
+            </button>
+          </div>
+        </td>
+      </tr>
+    </template>
+
     <div id="sidebar-overlay" class="fixed inset-0 z-20 bg-slate-900/40 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden"></div>
     <script src="/js/main.js"></script>
+    <%- include('../../components/Loaders'); %>
     <script>
+      // Constants
+      const serviceBaseEndpoint = "<%= sidebarType === 'staff' ? '/api/staff/services' : '/api/admin/services' %>";
+      const dateFormatter = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      
+      // State
+      let customersCache = [];
+      let servicesCache = [];
+      let applicationsCache = [];
+      
+      const customersTableBody = document.getElementById('customers-table-body');
+      const customersTableTemplate = document.getElementById('customers-table-template');
+
+      // Utility Functions
+      function formatDate(value) {
+        if (!value) return '—';
+        const date = new Date(value);
+        return Number.isNaN(date.getTime()) ? '—' : dateFormatter.format(date);
+      }
+
+      function escapeHtml(value = '') {
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/\"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getInitials(name = '') {
+        return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2) || '??';
+      }
+
+      async function fetchJSON(url, options = {}) {
+        const config = { credentials: 'same-origin', ...options };
+        if (config.body && !(config.body instanceof FormData)) {
+          config.body = JSON.stringify(config.body);
+          config.headers = { 'Content-Type': 'application/json', ...(config.headers || {}) };
+        }
+        const response = await fetch(url, config);
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || data.success === false) {
+          throw new Error(data.message || 'Request failed');
+        }
+        return data;
+      }
+
+      function showCustomersSkeleton() {
+        if (typeof showTableSkeleton === 'function') {
+          showTableSkeleton('customers-table-body', 5, 6);
+        }
+      }
+
+      function hideCustomersSkeleton() {
+        if (typeof hideTableSkeleton === 'function') {
+          hideTableSkeleton('customers-table-body');
+        }
+      }
+
+      // Extract unique customers from services and applications
+      function extractUniqueCustomers(services = [], applications = []) {
+        const customerMap = new Map();
+        
+        // Process services
+        services.forEach(service => {
+          if (service.customer && service.customer.name) {
+            const name = service.customer.name.trim();
+            const contact = (service.customer.contact || '').trim();
+            const address = (service.customer.address || '').trim();
+            const email = ''; // Services don't have email
+            const date = service.createdAt || service.date;
+            
+            // Use name + contact as unique key (or just name if contact is empty)
+            const key = contact ? `${name}|${contact}` : name;
+            
+            if (!customerMap.has(key)) {
+              customerMap.set(key, {
+                name: name,
+                contact: contact || '—',
+                email: email || '—',
+                address: address || '—',
+                dateAdded: date,
+                source: 'Service'
+              });
+            } else {
+              // If customer exists, use the earliest date and merge sources
+              const existing = customerMap.get(key);
+              if (date && (!existing.dateAdded || new Date(date) < new Date(existing.dateAdded))) {
+                existing.dateAdded = date;
+              }
+              // If customer appears in both, mark as both
+              if (existing.source !== 'Both' && existing.source !== 'Service') {
+                existing.source = 'Both';
+              }
+            }
+          }
+        });
+        
+        // Process applications (if API is available)
+        applications.forEach(application => {
+          // Extract customer data from application using formatted fields from formatApplicationSummary
+          // The API returns formatted data with: applicantName, mobilePhone, emailAddress, address, etc.
+          let name = application.applicantName || '';
+          let contact = application.mobilePhone || application.contactNumber || '';
+          let email = application.emailAddress || application.contactEmail || '';
+          let address = application.address || ''; // Address is now included in the formatted summary
+          
+          // Skip entries with invalid names (like 'N/A' or empty)
+          if (!name || name.trim() === '' || name.trim() === 'N/A') {
+            return; // Skip this application
+          }
+          
+          // Normalize name and contact
+          name = name.trim();
+          contact = contact && contact !== '-' ? contact.trim() : '';
+          email = email && email !== '-' ? email.trim() : '';
+          address = address ? address.trim() : '';
+          
+          // Only add customer if we have a valid name
+          if (name) {
+            const date = application.dateTime || application.createdAt || application.date;
+            const key = contact ? `${name}|${contact}` : name;
+            
+            if (!customerMap.has(key)) {
+              customerMap.set(key, {
+                name: name,
+                contact: contact || '—',
+                email: email || '—',
+                address: address || '—',
+                dateAdded: date,
+                source: 'Application'
+              });
+            } else {
+              // If customer exists, use the earliest date and merge sources
+              const existing = customerMap.get(key);
+              if (date && (!existing.dateAdded || new Date(date) < new Date(existing.dateAdded))) {
+                existing.dateAdded = date;
+              }
+              // If customer appears in both, mark as both
+              if (existing.source !== 'Both') {
+                if (existing.source === 'Service') {
+                  existing.source = 'Both';
+                } else {
+                  existing.source = 'Application';
+                }
+              }
+            }
+          }
+        });
+        
+        // Convert map to array and sort by date (newest first)
+        return Array.from(customerMap.values()).sort((a, b) => {
+          const dateA = a.dateAdded ? new Date(a.dateAdded) : new Date(0);
+          const dateB = b.dateAdded ? new Date(b.dateAdded) : new Date(0);
+          return dateB - dateA;
+        });
+      }
+
+      async function loadCustomers() {
+        showCustomersSkeleton();
+        try {
+          // Fetch services
+          const servicesResult = await fetchJSON(serviceBaseEndpoint);
+          const services = Array.isArray(servicesResult.data) ? servicesResult.data : [];
+          servicesCache = services;
+          console.log('Loaded services:', services.length);
+          
+          // Fetch applications (if API endpoint exists)
+          // For now, we'll try to fetch, but handle gracefully if it doesn't exist
+          let applications = [];
+          try {
+            // Admin uses /api/applications, staff uses /api/staff/applications
+            const applicationsEndpoint = "<%= sidebarType === 'staff' ? '/api/staff/applications' : '/api/applications' %>";
+            console.log('Fetching applications from:', applicationsEndpoint);
+            const applicationsResult = await fetchJSON(applicationsEndpoint);
+            applications = Array.isArray(applicationsResult.data) ? applicationsResult.data : [];
+            applicationsCache = applications;
+            console.log('Loaded applications:', applications.length);
+            if (applications.length > 0) {
+              console.log('Sample application data:', applications[0]);
+            }
+          } catch (error) {
+            // Applications API might not exist yet, that's okay
+            console.error('Applications API error:', error.message);
+            console.error('Full error:', error);
+            applicationsCache = [];
+          }
+          
+          // Extract unique customers
+          customersCache = extractUniqueCustomers(services, applications);
+          console.log('Extracted customers:', customersCache.length);
+          console.log('Customers by source:', {
+            Service: customersCache.filter(c => c.source === 'Service').length,
+            Application: customersCache.filter(c => c.source === 'Application').length,
+            Both: customersCache.filter(c => c.source === 'Both').length
+          });
+          
+          // Render the table
+          renderCustomersTableRows(customersCache);
+        } catch (error) {
+          console.error('Failed to load customers:', error);
+          setCustomersTableMessage('Failed to load customers.');
+          if (typeof showErrorModal === 'function') {
+            showErrorModal(error.message || 'Failed to load customers.');
+          }
+        }
+      }
+
+      function setCustomersTableMessage(message = 'No customers found.') {
+        hideCustomersSkeleton();
+        if (!customersTableBody) return;
+        customersTableBody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-8 text-center text-sm text-slate-500">${message}</td>
+          </tr>
+        `;
+      }
+
+      function getAvailmentColor(source) {
+        const colors = {
+          'Service': { bg: 'bg-primary/10', text: 'text-primary' },
+          'Application': { bg: 'bg-success/10', text: 'text-success' },
+          'Both': { bg: 'bg-warning/10', text: 'text-warning' }
+        };
+        return colors[source] || { bg: 'bg-slate-100', text: 'text-slate-700' };
+      }
+
+      function getStatusColor(status) {
+        const colors = {
+          pending: { bg: 'bg-warning/10', text: 'text-warning' },
+          done: { bg: 'bg-success/10', text: 'text-success' },
+          released: { bg: 'bg-primary/10', text: 'text-primary' }
+        };
+        return colors[status] || colors.pending;
+      }
+
+      function formatCurrency(value = 0) {
+        const numeric = Number(value) || 0;
+        return `₱${numeric.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      }
+
+      function renderCustomersTableRows(customers = []) {
+        hideCustomersSkeleton();
+        if (!customersTableBody) return;
+        
+        if (!customers.length) {
+          setCustomersTableMessage('No customers found.');
+          return;
+        }
+        
+        customersTableBody.innerHTML = customers.map((customer, index) => {
+          const initials = getInitials(customer.name);
+          const date = formatDate(customer.dateAdded);
+          // Generate a unique ID for each customer (using index)
+          const customerId = index;
+          
+          // Alternate background colors for avatar
+          const avatarColors = [
+            'bg-primary/10 text-primary',
+            'bg-accent/10 text-primary',
+            'bg-success/10 text-success'
+          ];
+          const avatarColor = avatarColors[index % avatarColors.length];
+          
+          // Get availment badge colors
+          const availmentColor = getAvailmentColor(customer.source || 'Service');
+          
+          return `
+            <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+              <td class="py-3 px-4">
+                <div class="flex items-center gap-3">
+                  <div class="flex h-10 w-10 items-center justify-center rounded-full ${avatarColor}">
+                    <span class="text-sm font-semibold">${escapeHtml(initials)}</span>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900">${escapeHtml(customer.name)}</p>
+                    <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(customer.contact)}</p>
+                    <p class="text-xs text-slate-400 mt-0.5">${escapeHtml(customer.email)}</p>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 px-4 text-sm text-slate-600">${escapeHtml(customer.address)}</td>
+              <td class="py-3 px-4 text-sm text-slate-600">${date}</td>
+              <td class="py-3 px-4">
+                <span class="inline-flex items-center rounded-lg ${availmentColor.bg} px-2.5 py-1 text-xs font-semibold ${availmentColor.text}">
+                  ${escapeHtml(customer.source || 'Service')}
+                </span>
+              </td>
+              <td class="py-3 px-4">
+                <div class="flex items-center gap-2">
+                  <button onclick="viewCustomer(${customerId})" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                    <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
+                  </button>
+                  <button onclick="archiveCustomer(${customerId})" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                    </svg>
+                    <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
       function openAddCustomerModal() {
         document.getElementById('add-customer-modal').classList.remove('hidden');
         document.body.style.overflow = 'hidden';
@@ -405,12 +728,70 @@
 
       let customerToView = null;
 
-      function viewCustomer(customerId) {
-        customerToView = customerId;
+      async function viewCustomer(customerIndex) {
+        customerToView = customerIndex;
         openViewModal();
-        // Here you would typically fetch customer data from backend
-        // For now, we'll use sample data based on the customer ID
-        populateViewModal(customerId);
+        // Find customer in cache by index
+        const customer = customersCache[customerIndex];
+        if (customer) {
+          // Find related services and applications for this customer
+          const relatedServices = findRelatedServices(customer);
+          const relatedApplications = findRelatedApplications(customer);
+          await populateViewModal(customer, relatedServices, relatedApplications);
+        }
+      }
+
+      function findRelatedServices(customer) {
+        if (!customer || !servicesCache) return [];
+        return servicesCache.filter(service => {
+          const serviceName = service.customer?.name?.trim() || '';
+          const serviceContact = (service.customer?.contact || '').trim();
+          const customerName = customer.name.trim();
+          const customerContact = (customer.contact || '—').trim();
+          
+          // Match by name and contact
+          if (serviceName === customerName) {
+            if (customerContact === '—' || !serviceContact) {
+              return true;
+            }
+            return serviceContact === customerContact;
+          }
+          return false;
+        });
+      }
+
+      function findRelatedApplications(customer) {
+        if (!customer || !applicationsCache || applicationsCache.length === 0) return [];
+        return applicationsCache.filter(application => {
+          // First try to use formatted fields from the API (formatApplicationSummary)
+          let name = application.applicantName || '';
+          
+          // If name not available, try to get from personal details
+          if (!name && application.personalDetails) {
+            const pd = application.personalDetails;
+            name = [pd.firstName, pd.middleName, pd.lastName].filter(Boolean).join(' ').trim();
+          } else if (!name && application.name) {
+            name = application.name.trim();
+          }
+          
+          const customerName = customer.name.trim();
+          const customerContact = (customer.contact || '—').trim();
+          
+          // Match by name first
+          if (name !== customerName) {
+            return false;
+          }
+          
+          // If contact is available, also match by contact for better accuracy
+          if (customerContact !== '—' && customerContact) {
+            const applicationContact = (application.mobilePhone || application.contactNumber || '').trim();
+            if (applicationContact && applicationContact !== customerContact) {
+              return false;
+            }
+          }
+          
+          return true;
+        });
       }
 
       function openViewModal() {
@@ -424,26 +805,123 @@
         customerToView = null;
       }
 
-      function populateViewModal(customerId) {
-        // Sample customer data - in real app, fetch from backend
-        const customers = {
-          'C001': { name: 'John Anderson', email: 'john.anderson@email.com', phone: '+63 912 345 6789', address: '123 Main Street, Quezon City', dateAdded: 'Jan 15, 2024' },
-          'C002': { name: 'Sarah Martinez', email: 'sarah.martinez@email.com', phone: '+63 923 456 7890', address: '456 Oak Avenue, Makati City', dateAdded: 'Jan 18, 2024' },
-          'C003': { name: 'Michael Reyes', email: 'michael.reyes@email.com', phone: '+63 934 567 8901', address: '789 Pine Road, Manila', dateAdded: 'Jan 22, 2024' },
-          'C004': { name: 'Emily Garcia', email: 'emily.garcia@email.com', phone: '+63 945 678 9012', address: '321 Elm Street, Pasig City', dateAdded: 'Jan 25, 2024' },
-          'C005': { name: 'David Lopez', email: 'david.lopez@email.com', phone: '+63 956 789 0123', address: '654 Maple Drive, Taguig City', dateAdded: 'Jan 28, 2024' },
-          'C006': { name: 'Jessica Torres', email: 'jessica.torres@email.com', phone: '+63 967 890 1234', address: '987 Cedar Lane, Mandaluyong', dateAdded: 'Feb 1, 2024' },
-          'C007': { name: 'Robert Cruz', email: 'robert.cruz@email.com', phone: '+63 978 901 2345', address: '147 Birch Boulevard, San Juan', dateAdded: 'Feb 5, 2024' },
-          'C008': { name: 'Lisa White', email: 'lisa.white@email.com', phone: '+63 989 012 3456', address: '258 Spruce Street, Pasay City', dateAdded: 'Feb 8, 2024' }
-        };
-
-        const customer = customers[customerId];
-        if (customer) {
-          document.getElementById('view-name').textContent = customer.name;
-          document.getElementById('view-email').textContent = customer.email;
-          document.getElementById('view-phone').textContent = customer.phone;
-          document.getElementById('view-address').textContent = customer.address;
-          document.getElementById('view-date').textContent = customer.dateAdded;
+      async function populateViewModal(customer, relatedServices = [], relatedApplications = []) {
+        if (!customer) return;
+        
+        const nameEl = document.getElementById('view-name');
+        const emailEl = document.getElementById('view-email');
+        const phoneEl = document.getElementById('view-phone');
+        const addressEl = document.getElementById('view-address');
+        const dateEl = document.getElementById('view-date');
+        const availmentEl = document.getElementById('view-availment');
+        const availmentDetailsEl = document.getElementById('view-availment-details');
+        
+        if (nameEl) nameEl.textContent = customer.name || '—';
+        if (emailEl) emailEl.textContent = customer.email || '—';
+        if (phoneEl) phoneEl.textContent = customer.contact || '—';
+        if (addressEl) addressEl.textContent = customer.address || '—';
+        if (dateEl) dateEl.textContent = formatDate(customer.dateAdded) || '—';
+        
+        // Display availment
+        if (availmentEl) {
+          const source = customer.source || 'Service';
+          const availmentColor = getAvailmentColor(source);
+          availmentEl.innerHTML = `<span class="inline-flex items-center rounded-lg ${availmentColor.bg} px-2.5 py-1 text-xs font-semibold ${availmentColor.text}">${escapeHtml(source)}</span>`;
+        }
+        
+        // Display availment details
+        if (availmentDetailsEl) {
+          let detailsHTML = '';
+          
+          // Services section
+          if (relatedServices.length > 0) {
+            detailsHTML += `
+              <div class="mb-3">
+                <h4 class="text-xs font-semibold text-slate-900 mb-1.5">Services (${relatedServices.length})</h4>
+                <div class="space-y-1.5">
+                  ${relatedServices.map(service => {
+                    const serviceType = service.service_type || 'repair';
+                    const serviceTypeFormatted = serviceType.charAt(0).toUpperCase() + serviceType.slice(1);
+                    const motorcycle = service.motorcycle ? `${service.motorcycle.brand || ''} ${service.motorcycle.model || ''}`.trim() : '—';
+                    const items = service.item || service.serviceDetails?.itemsUsed || '—';
+                    // Truncate items if too long
+                    const itemsDisplay = items.length > 40 ? items.substring(0, 40) + '...' : items;
+                    const status = service.status || 'pending';
+                    const statusColor = getStatusColor(status);
+                    const amount = formatCurrency(service.amount || 0);
+                    const date = formatDate(service.createdAt || service.date);
+                    
+                    return `
+                      <div class="rounded-lg border border-slate-200 p-2 bg-slate-50">
+                        <div class="flex items-start justify-between mb-1">
+                          <div class="flex-1 min-w-0">
+                            <p class="text-xs font-semibold text-slate-900">${escapeHtml(serviceTypeFormatted)}</p>
+                            <p class="text-[10px] text-slate-500 truncate">${escapeHtml(motorcycle)}</p>
+                          </div>
+                          <span class="inline-flex items-center rounded-lg ${statusColor.bg} px-1.5 py-0.5 text-[10px] font-semibold ${statusColor.text} ml-2 flex-shrink-0">
+                            ${escapeHtml(status.charAt(0).toUpperCase() + status.slice(1))}
+                          </span>
+                        </div>
+                        <div class="text-[10px] text-slate-600 space-y-0.5">
+                          <p class="truncate"><span class="font-semibold">Items:</span> ${escapeHtml(itemsDisplay)}</p>
+                          <div class="flex items-center justify-between">
+                            <p><span class="font-semibold">Amount:</span> ${amount}</p>
+                            <p><span class="font-semibold">Date:</span> ${date}</p>
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }
+          
+          // Applications section
+          if (relatedApplications.length > 0) {
+            detailsHTML += `
+              <div>
+                <h4 class="text-xs font-semibold text-slate-900 mb-1.5">Applications (${relatedApplications.length})</h4>
+                <div class="space-y-1.5">
+                  ${relatedApplications.map(application => {
+                    const item = application.item || application.motorcycleDetails?.item || '—';
+                    const itemDisplay = item.length > 40 ? item.substring(0, 40) + '...' : item;
+                    const loanAmount = formatCurrency(application.loanAmount || 0);
+                    const downpayment = formatCurrency(application.downpayment || 0);
+                    const payment = application.payment || '—';
+                    const date = formatDate(application.createdAt || application.date);
+                    
+                    return `
+                      <div class="rounded-lg border border-slate-200 p-2 bg-slate-50">
+                        <div class="flex items-start justify-between mb-1">
+                          <div class="flex-1 min-w-0">
+                            <p class="text-xs font-semibold text-slate-900">Application</p>
+                            <p class="text-[10px] text-slate-500 truncate">${escapeHtml(itemDisplay)}</p>
+                          </div>
+                          <span class="inline-flex items-center rounded-lg bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary ml-2 flex-shrink-0">
+                            ${escapeHtml(payment)}
+                          </span>
+                        </div>
+                        <div class="text-[10px] text-slate-600 space-y-0.5">
+                          <div class="flex items-center justify-between">
+                            <p><span class="font-semibold">Loan:</span> ${loanAmount}</p>
+                            <p><span class="font-semibold">Down:</span> ${downpayment}</p>
+                          </div>
+                          <p><span class="font-semibold">Date:</span> ${date}</p>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }
+          
+          if (!detailsHTML) {
+            detailsHTML = '<p class="text-xs text-slate-500 text-center py-2">No availment records found.</p>';
+          }
+          
+          availmentDetailsEl.innerHTML = detailsHTML;
         }
       }
 
@@ -483,6 +961,9 @@
 
       // Close modal when clicking outside
       document.addEventListener('DOMContentLoaded', function() {
+        // Load customers on page load
+        loadCustomers();
+
         const addCustomerModal = document.getElementById('add-customer-modal');
         if (addCustomerModal) {
           addCustomerModal.addEventListener('click', function(e) {
@@ -662,9 +1143,9 @@
 
     <!-- View Customer Modal -->
     <div id="view-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div class="relative w-full max-w-md rounded-3xl bg-white shadow-2xl">
+      <div class="relative w-full max-w-2xl rounded-3xl bg-white shadow-2xl max-h-[85vh] overflow-y-auto modal-scroll">
         <!-- Modal Content -->
-        <div class="p-6">
+        <div class="p-4">
           <!-- Close Button -->
           <button
             onclick="closeViewModal()"
@@ -675,41 +1156,44 @@
             </svg>
           </button>
 
-          <!-- Icon -->
-          <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 mb-3">
-            <svg class="h-6 w-6 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-            </svg>
-          </div>
-
           <!-- Title -->
-          <div class="text-center mb-4">
-            <h2 class="text-xl font-bold text-slate-900 mb-1">Customer Details</h2>
-            <p class="text-xs text-slate-600">View customer information</p>
+          <div class="mb-4">
+            <h2 class="text-lg font-bold text-slate-900">Customer Details</h2>
           </div>
 
-          <!-- Customer Information -->
-          <div class="space-y-3 mb-4">
-            <div class="rounded-xl border border-slate-200 p-3">
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Name</p>
-              <p class="text-sm font-semibold text-slate-900" id="view-name">-</p>
+          <!-- Customer Information - Compact Grid Layout -->
+          <div class="grid grid-cols-2 gap-2 mb-3">
+            <div class="rounded-lg border border-slate-200 p-2">
+              <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400 mb-0.5">Name</p>
+              <p class="text-xs font-semibold text-slate-900" id="view-name">-</p>
             </div>
-            <div class="rounded-xl border border-slate-200 p-3">
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Email</p>
-              <p class="text-sm font-semibold text-slate-900" id="view-email">-</p>
+            <div class="rounded-lg border border-slate-200 p-2">
+              <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400 mb-0.5">Email</p>
+              <p class="text-xs font-semibold text-slate-900" id="view-email">-</p>
             </div>
-            <div class="rounded-xl border border-slate-200 p-3">
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Phone Number</p>
-              <p class="text-sm font-semibold text-slate-900" id="view-phone">-</p>
+            <div class="rounded-lg border border-slate-200 p-2">
+              <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400 mb-0.5">Phone</p>
+              <p class="text-xs font-semibold text-slate-900" id="view-phone">-</p>
             </div>
-            <div class="rounded-xl border border-slate-200 p-3">
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Address</p>
-              <p class="text-sm font-semibold text-slate-900" id="view-address">-</p>
+            <div class="rounded-lg border border-slate-200 p-2">
+              <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400 mb-0.5">Date Added</p>
+              <p class="text-xs font-semibold text-slate-900" id="view-date">-</p>
             </div>
-            <div class="rounded-xl border border-slate-200 p-3">
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Date Added</p>
-              <p class="text-sm font-semibold text-slate-900" id="view-date">-</p>
+            <div class="rounded-lg border border-slate-200 p-2 col-span-2">
+              <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400 mb-0.5">Address</p>
+              <p class="text-xs font-semibold text-slate-900" id="view-address">-</p>
+            </div>
+            <div class="rounded-lg border border-slate-200 p-2 col-span-2">
+              <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400 mb-0.5">Availment</p>
+              <div id="view-availment" class="text-xs">-</div>
+            </div>
+          </div>
+
+          <!-- Availment Details -->
+          <div class="border-t border-slate-200 pt-3">
+            <h3 class="text-xs font-semibold text-slate-900 mb-2">Availment Details</h3>
+            <div id="view-availment-details" class="max-h-64 overflow-y-auto">
+              <p class="text-xs text-slate-500 text-center py-2">Loading availment details...</p>
             </div>
           </div>
         </div>

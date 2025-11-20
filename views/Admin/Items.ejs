@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MotorTrade | Items Management</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              inter: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              primary: '#3056D3',
+              accent: '#80CAEE',
+              success: '#10B981',
+              danger: '#F87171',
+              slate: {
+                950: '#0B1445',
+              },
+            },
+            boxShadow: {
+              card: '0 10px 40px rgba(15,23,42,0.08)',
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Floating Label Styles */
+      .floating-label {
+        transform-origin: left top;
+        transition: all 0.2s ease-in-out;
+      }
+
+      .floating-input:focus ~ .floating-label,
+      .floating-input:not(:placeholder-shown) ~ .floating-label,
+      .floating-input.floating-focused ~ .floating-label {
+        transform: translateY(-8px) scale(0.85);
+        color: #3056D3;
+      }
+
+      .floating-input::placeholder {
+        opacity: 0;
+      }
+    </style>
+</head>
+  <body class="font-inter bg-white text-slate-800 min-h-full">
+    <div class="min-h-screen bg-white lg:pl-72">
+      <%- include('../../components/Admin/Admin-sidebar'); %>
+
+      <!-- Mobile top bar -->
+      <div class="sticky top-0 z-20 flex items-center justify-between border-b bg-white px-4 py-3 shadow-sm lg:hidden">
+        <button class="rounded-xl border border-slate-200 p-2" data-sidebar-toggle>
+          <svg class="h-6 w-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <div>
+          <p class="text-sm font-semibold text-slate-500">MotoParts</p>
+          <p class="text-lg font-semibold text-slate-900">Items Management</p>
+        </div>
+        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-600">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
+        </div>
+      </div>
+
+      <main class="px-4 py-8 sm:px-6 lg:px-10">
+        <header class="hidden items-center justify-between rounded-3xl bg-white px-6 py-5 shadow-card lg:flex">
+          <div class="flex flex-1 items-center">
+            <div>
+              <h1 class="text-2xl font-bold text-slate-900">Items Management</h1>
+              <p class="text-sm text-slate-500 mt-0.5">Manage all inventory items in one place</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <button onclick="openAddItemsModal()" class="flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary/90 transition-colors">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              Add Items
+            </button>
+          </div>
+        </header>
+
+        <!-- Mobile Add Items Button -->
+        <div class="lg:hidden mb-6">
+          <button onclick="openAddItemsModal()" class="w-full flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary/90 transition-colors">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            Add Items
+          </button>
+        </div>
+
+        <!-- Statistics Cards -->
+        <section class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Most Sold Item Card -->
+          <article class="rounded-3xl bg-white p-6 shadow-card">
+            <div class="skeleton-loader">
+              <div class="skeleton-circle"></div>
+              <div class="skeleton-content">
+                <div class="skeleton-line skeleton-line-short"></div>
+                <div class="skeleton-line skeleton-line-long"></div>
+              </div>
+            </div>
+            <div class="card-content hidden">
+              <div class="mb-3 flex items-center justify-end">
+                <select
+                  id="period-most-sold"
+                  data-card="most-sold"
+                  class="period-filter-dropdown rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
+                  style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.25rem center; background-repeat: no-repeat; background-size: 1em 1em; padding-right: 1.5rem;"
+                  onchange="changeCardPeriod('most-sold', this.value)"
+                >
+                  <option value="day">Day</option>
+                  <option value="week">Week</option>
+                  <option value="month" selected>Month</option>
+                  <option value="year">Year</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Most Sold Item</p>
+                  <p class="mt-2 text-2xl font-bold text-slate-900" id="most-sold-item-name">Brake Pad</p>
+                  <p class="mt-1 text-xs text-slate-500" id="most-sold-item-count">125 units sold</p>
+                </div>
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-success/10">
+                  <svg class="h-7 w-7 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Running Out of Stock Card -->
+          <article class="rounded-3xl bg-white p-6 shadow-card">
+            <div class="skeleton-loader">
+              <div class="skeleton-circle"></div>
+              <div class="skeleton-content">
+                <div class="skeleton-line skeleton-line-short"></div>
+                <div class="skeleton-line skeleton-line-long"></div>
+              </div>
+            </div>
+            <div class="card-content hidden">
+              <div class="mb-3 flex items-center justify-end">
+                <select
+                  id="period-low-stock"
+                  data-card="low-stock"
+                  class="period-filter-dropdown rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
+                  style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.25rem center; background-repeat: no-repeat; background-size: 1em 1em; padding-right: 1.5rem;"
+                  onchange="changeCardPeriod('low-stock', this.value)"
+                >
+                  <option value="day">Day</option>
+                  <option value="week">Week</option>
+                  <option value="month" selected>Month</option>
+                  <option value="year">Year</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Low Stock</p>
+                  <p class="mt-2 text-2xl font-bold text-slate-900" id="low-stock-item-name">Air Filter</p>
+                  <p class="mt-1 text-xs text-slate-500" id="low-stock-item-count">Only 5 units left</p>
+                </div>
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-danger/10">
+                  <svg class="h-7 w-7 text-danger" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Less Sold Item Card -->
+          <article class="rounded-3xl bg-white p-6 shadow-card">
+            <div class="skeleton-loader">
+              <div class="skeleton-circle"></div>
+              <div class="skeleton-content">
+                <div class="skeleton-line skeleton-line-short"></div>
+                <div class="skeleton-line skeleton-line-long"></div>
+              </div>
+            </div>
+            <div class="card-content hidden">
+              <div class="mb-3 flex items-center justify-end">
+                <select
+                  id="period-less-sold"
+                  data-card="less-sold"
+                  class="period-filter-dropdown rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
+                  style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.25rem center; background-repeat: no-repeat; background-size: 1em 1em; padding-right: 1.5rem;"
+                  onchange="changeCardPeriod('less-sold', this.value)"
+                >
+                  <option value="day">Day</option>
+                  <option value="week">Week</option>
+                  <option value="month" selected>Month</option>
+                  <option value="year">Year</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Less Sold Item</p>
+                  <p class="mt-2 text-2xl font-bold text-slate-900" id="less-sold-item-name">Spark Plug</p>
+                  <p class="mt-1 text-xs text-slate-500" id="less-sold-item-count">8 units sold</p>
+                </div>
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-100">
+                  <svg class="h-7 w-7 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Total Sold Items Card -->
+          <article class="rounded-3xl bg-white p-6 shadow-card">
+            <div class="skeleton-loader">
+              <div class="skeleton-circle"></div>
+              <div class="skeleton-content">
+                <div class="skeleton-line skeleton-line-short"></div>
+                <div class="skeleton-line skeleton-line-long"></div>
+              </div>
+            </div>
+            <div class="card-content hidden">
+              <div class="mb-3 flex items-center justify-end">
+                <select
+                  id="period-total-sold"
+                  data-card="total-sold"
+                  class="period-filter-dropdown rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
+                  style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.25rem center; background-repeat: no-repeat; background-size: 1em 1em; padding-right: 1.5rem;"
+                  onchange="changeCardPeriod('total-sold', this.value)"
+                >
+                  <option value="day">Day</option>
+                  <option value="week">Week</option>
+                  <option value="month" selected>Month</option>
+                  <option value="year">Year</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Total Sold Items</p>
+                  <p class="mt-2 text-3xl font-bold text-slate-900" id="total-sold-items">1,245</p>
+                  <p class="mt-1 text-xs text-slate-500" id="total-sold-period">This month</p>
+                </div>
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
+                  <svg class="h-7 w-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="mt-8">
+          <article class="rounded-3xl bg-white p-6 shadow-card">
+            <div class="overflow-x-auto">
+              <table class="w-full">
+                <thead>
+                  <tr class="border-b border-slate-200">
+                    <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Name</th>
+                    <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Quantity</th>
+                    <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Price</th>
+                    <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Date Added</th>
+                    <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Restock</th>
+                    <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="items-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div id="sidebar-overlay" class="fixed inset-0 z-20 bg-slate-900/40 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden"></div>
+    <script src="/js/main.js"></script>
+    <script>
+      const currencyFormatter = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' });
+      const dateFormatter = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      const periodLabels = {
+        day: 'Today',
+        week: 'This week',
+        month: 'This month',
+        year: 'This year'
+      };
+
+      let itemsCache = [];
+      let currentItemId = null;
+      
+      // Track period for each card independently
+      const cardPeriods = {
+        'most-sold': 'month',
+        'low-stock': 'month',
+        'less-sold': 'month',
+        'total-sold': 'month'
+      };
+
+      document.addEventListener('DOMContentLoaded', () => {
+        if (typeof showDashboardSkeletons === 'function') {
+          showDashboardSkeletons();
+        }
+        showItemsTableSkeleton();
+        requestAnimationFrame(() => {
+          Promise.all([loadDashboardStats(), loadItems()])
+            .catch(() => {})
+            .finally(() => {
+              if (typeof hideDashboardSkeletons === 'function') {
+                hideDashboardSkeletons();
+              }
+            });
+        });
+      });
+
+      function showItemsTableSkeleton() {
+        if (typeof showTableSkeleton === 'function') {
+          showTableSkeleton('items-table-body', 6, 5);
+        } else {
+          setTableMessage('Loading inventory items...');
+        }
+      }
+
+      function hideItemsTableSkeleton() {
+        if (typeof hideTableSkeleton === 'function') {
+          hideTableSkeleton('items-table-body');
+        }
+      }
+
+      function setTableMessage(message = 'No inventory items yet.') {
+        hideItemsTableSkeleton();
+        const tbody = document.getElementById('items-table-body');
+        if (!tbody) return;
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 text-center text-sm text-slate-500">${message}</td>
+          </tr>
+        `;
+      }
+
+      async function loadItems() {
+        showItemsTableSkeleton();
+        try {
+          const result = await fetchJSON('/api/items');
+          itemsCache = Array.isArray(result.data) ? result.data : [];
+          renderItemsTable(itemsCache);
+        } catch (error) {
+          console.error('Failed to load items:', error);
+          setTableMessage('Failed to load items.');
+        }
+      }
+
+      function renderItemsTable(items = []) {
+        hideItemsTableSkeleton();
+        const tbody = document.getElementById('items-table-body');
+        if (!tbody) return;
+        if (!items.length) {
+          setTableMessage('No inventory items yet.');
+          return;
+        }
+        tbody.innerHTML = items.map(createItemRow).join('');
+      }
+
+      function createItemRow(item) {
+        const id = item.id;
+        return `
+          <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-600">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900">${escapeHtml(item.name)}</p>
+                  <p class="text-xs text-slate-500">${escapeHtml(item.type || 'Uncategorized')}</p>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-4">
+              <span class="text-sm font-semibold text-slate-900">${formatUnits(item.quantity)}</span>
+            </td>
+            <td class="py-3 px-4">
+              <span class="text-sm font-semibold text-slate-900">${formatCurrency(item.price)}</span>
+            </td>
+            <td class="py-3 px-4">
+              <span class="text-sm text-slate-600">${formatDate(item.createdAt)}</span>
+            </td>
+            <td class="py-3 px-4">
+              <button onclick="openRestockModal(${id})" class="rounded-xl border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-600 hover:bg-amber-100 transition-colors">
+                Restock
+              </button>
+            </td>
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-2">
+                <button onclick="openViewModal(${id})" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
+                </button>
+                <button onclick="openUpdateModal(${id})" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Update">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  </svg>
+                  <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Update</span>
+                </button>
+                <button onclick="openDeleteModal(${id})" class="group relative rounded-xl border border-danger/20 bg-danger/10 p-2 text-danger hover:bg-danger/20 transition-colors" title="Delete">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                  <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Delete</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }
+
+      async function loadDashboardStats() {
+        try {
+          // Build query string with all card periods
+          const params = new URLSearchParams({
+            mostSoldPeriod: cardPeriods['most-sold'],
+            lowStockPeriod: cardPeriods['low-stock'],
+            lessSoldPeriod: cardPeriods['less-sold'],
+            totalSoldPeriod: cardPeriods['total-sold']
+          });
+          
+          const result = await fetchJSON(`/api/items/dashboard?${params.toString()}`);
+          updateDashboardCards(result.data);
+        } catch (error) {
+          console.error('Failed to load dashboard stats:', error);
+          updateDashboardCards();
+        }
+      }
+
+      function updateDashboardCards(stats = {}) {
+        const mostSold = stats?.mostSold;
+        const lowStock = stats?.lowStock;
+        const lessSold = stats?.lessSold;
+        const totalSold = stats?.totalSold;
+
+        document.getElementById('most-sold-item-name').textContent = mostSold ? mostSold.name : 'No data';
+        document.getElementById('most-sold-item-count').textContent = mostSold ? `${formatUnits(mostSold.quantity)} units sold` : 'No items sold yet';
+
+        document.getElementById('low-stock-item-name').textContent = lowStock ? lowStock.name : 'No data';
+        document.getElementById('low-stock-item-count').textContent = lowStock ? `Only ${formatUnits(lowStock.quantity)} units left` : 'No inventory yet';
+
+        document.getElementById('less-sold-item-name').textContent = lessSold ? lessSold.name : 'No data';
+        document.getElementById('less-sold-item-count').textContent = lessSold ? `${formatUnits(lessSold.quantity)} units sold` : 'No items sold yet';
+
+        document.getElementById('total-sold-items').textContent = formatUnits(totalSold?.value);
+        document.getElementById('total-sold-period').textContent = totalSold?.label || 'This month';
+      }
+
+      function formatCurrency(value) {
+        const amount = Number(value);
+        return currencyFormatter.format(Number.isFinite(amount) ? amount : 0);
+      }
+
+      function formatUnits(value) {
+        const amount = Number(value);
+        return Number.isFinite(amount) ? amount.toLocaleString() : '0';
+      }
+
+      function formatDate(value) {
+        if (!value) return '—';
+        const date = new Date(value);
+        return Number.isNaN(date.getTime()) ? '—' : dateFormatter.format(date);
+      }
+
+      function escapeHtml(value = '') {
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/\"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getItemData(id) {
+        return itemsCache.find(item => item.id === Number(id));
+      }
+
+      async function fetchJSON(url, options = {}) {
+        const config = { credentials: 'same-origin', ...options };
+        if (config.body && !(config.body instanceof FormData)) {
+          config.body = JSON.stringify(config.body);
+          config.headers = { 'Content-Type': 'application/json', ...(config.headers || {}) };
+        }
+        const response = await fetch(url, config);
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || data.success === false) {
+          throw new Error(data.message || 'Request failed');
+        }
+        return data;
+      }
+
+      async function handleAddItems(event) {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const payload = {
+          type: formData.get('type'),
+          name: formData.get('name'),
+          quantity: Number(formData.get('quantity')),
+          price: Number(formData.get('price'))
+        };
+
+        try {
+          await fetchJSON('/api/items', { method: 'POST', body: payload });
+          closeAddItemsModal();
+          event.target.reset();
+          await Promise.all([loadItems(), loadDashboardStats()]);
+          if (typeof showSuccessModal === 'function') {
+            showSuccessModal('Item added successfully.');
+          }
+        } catch (error) {
+          console.error('Failed to add item:', error);
+          if (typeof showErrorModal === 'function') {
+            showErrorModal(error.message || 'Failed to add item.');
+          } else {
+            alert(error.message || 'Failed to add item.');
+          }
+        }
+      }
+
+      async function handleUpdateItems(event) {
+        event.preventDefault();
+        if (!currentItemId) return;
+        const formData = new FormData(event.target);
+        const payload = {
+          type: formData.get('type'),
+          name: formData.get('name'),
+          quantity: Number(formData.get('quantity')),
+          price: Number(formData.get('price'))
+        };
+
+        try {
+          await fetchJSON(`/api/items/${currentItemId}`, { method: 'PUT', body: payload });
+          closeUpdateModal();
+          await Promise.all([loadItems(), loadDashboardStats()]);
+          if (typeof showSuccessModal === 'function') {
+            showSuccessModal('Item updated successfully.');
+          }
+        } catch (error) {
+          console.error('Failed to update item:', error);
+          if (typeof showErrorModal === 'function') {
+            showErrorModal(error.message || 'Failed to update item.');
+          } else {
+            alert(error.message || 'Failed to update item.');
+          }
+        }
+      }
+
+      async function handleDeleteItems() {
+        if (!currentItemId) return;
+        try {
+          await fetchJSON(`/api/items/${currentItemId}`, { method: 'DELETE' });
+          closeDeleteModal();
+          await Promise.all([loadItems(), loadDashboardStats()]);
+          if (typeof showSuccessModal === 'function') {
+            showSuccessModal('Item deleted successfully.');
+          }
+        } catch (error) {
+          console.error('Failed to delete item:', error);
+          if (typeof showErrorModal === 'function') {
+            showErrorModal(error.message || 'Failed to delete item.');
+          } else {
+            alert(error.message || 'Failed to delete item.');
+          }
+        }
+      }
+
+      async function handleRestockItems(event) {
+        event.preventDefault();
+        if (!currentItemId) return;
+        const formData = new FormData(event.target);
+        const quantity = Number(formData.get('quantity'));
+
+        try {
+          await fetchJSON(`/api/items/${currentItemId}/restock`, {
+            method: 'POST',
+            body: { quantity }
+          });
+          closeRestockModal();
+          await Promise.all([loadItems(), loadDashboardStats()]);
+          if (typeof showSuccessModal === 'function') {
+            showSuccessModal(`Restocked item by ${formatUnits(quantity)} units.`);
+          }
+        } catch (error) {
+          console.error('Failed to restock item:', error);
+          if (typeof showErrorModal === 'function') {
+            showErrorModal(error.message || 'Failed to restock item.');
+          } else {
+            alert(error.message || 'Failed to restock item.');
+          }
+        }
+      }
+
+      function openAddItemsModal() {
+        const modal = document.getElementById('add-items-modal');
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeAddItemsModal() {
+        const modal = document.getElementById('add-items-modal');
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+        document.getElementById('add-items-form').reset();
+      }
+
+      function openViewModal(id) {
+        const itemData = getItemData(id);
+        if (!itemData) return;
+        currentItemId = id;
+        const modal = document.getElementById('view-items-modal');
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('view-item-type').textContent = itemData.type || '—';
+        document.getElementById('view-item-name').textContent = itemData.name || '—';
+        document.getElementById('view-item-quantity').textContent = formatUnits(itemData.quantity);
+        document.getElementById('view-item-price').textContent = formatCurrency(itemData.price);
+        document.getElementById('view-item-date').textContent = formatDate(itemData.createdAt);
+      }
+
+      function closeViewModal() {
+        const modal = document.getElementById('view-items-modal');
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+        currentItemId = null;
+      }
+
+      function openUpdateModal(id) {
+        const itemData = getItemData(id);
+        if (!itemData) return;
+        currentItemId = id;
+        const modal = document.getElementById('update-items-modal');
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('update-item-type').value = itemData.type || '';
+        document.getElementById('update-item-name').value = itemData.name || '';
+        document.getElementById('update-item-quantity').value = itemData.quantity ?? 0;
+        document.getElementById('update-item-price').value = Number(itemData.price ?? 0);
+      }
+
+      function closeUpdateModal() {
+        const modal = document.getElementById('update-items-modal');
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+        document.getElementById('update-items-form').reset();
+        currentItemId = null;
+      }
+
+      function openDeleteModal(id) {
+        const itemData = getItemData(id);
+        if (!itemData) return;
+        currentItemId = id;
+        const modal = document.getElementById('delete-items-modal');
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('delete-item-name').textContent = itemData.name || 'this item';
+      }
+
+      function closeDeleteModal() {
+        const modal = document.getElementById('delete-items-modal');
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+        currentItemId = null;
+      }
+
+      function openRestockModal(id) {
+        const itemData = getItemData(id);
+        if (!itemData) return;
+        currentItemId = id;
+        const modal = document.getElementById('restock-items-modal');
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('restock-item-name').textContent = itemData.name || '—';
+        document.getElementById('restock-current-quantity').textContent = formatUnits(itemData.quantity);
+        document.getElementById('restock-quantity').value = '';
+      }
+
+      function closeRestockModal() {
+        const modal = document.getElementById('restock-items-modal');
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+        document.getElementById('restock-items-form').reset();
+        currentItemId = null;
+      }
+
+      function changeCardPeriod(cardType, period) {
+        // Update the period for the specific card
+        cardPeriods[cardType] = period;
+        
+        // Update the dropdown to show the selected period
+        const dropdown = document.getElementById(`period-${cardType}`);
+        if (dropdown) {
+          dropdown.value = period;
+        }
+        
+        // Reload stats with updated periods
+        loadDashboardStats();
+      }
+
+      document.addEventListener('click', function(event) {
+        const modals = ['add-items-modal', 'view-items-modal', 'update-items-modal', 'delete-items-modal', 'restock-items-modal'];
+        modals.forEach(modalId => {
+          const modal = document.getElementById(modalId);
+          if (modal && event.target === modal) {
+            if (modalId === 'add-items-modal') closeAddItemsModal();
+            if (modalId === 'view-items-modal') closeViewModal();
+            if (modalId === 'update-items-modal') closeUpdateModal();
+            if (modalId === 'delete-items-modal') closeDeleteModal();
+            if (modalId === 'restock-items-modal') closeRestockModal();
+          }
+        });
+      });
+    </script>
+
+    <!-- Add Items Modal -->
+    <div id="add-items-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+      <div class="relative w-full max-w-md rounded-3xl bg-white shadow-2xl">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900">Add New Item</h2>
+            <p class="text-sm text-slate-500">Add a new item to inventory</p>
+          </div>
+          <button onclick="closeAddItemsModal()" class="rounded-full border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Modal Content -->
+        <form id="add-items-form" class="p-6 space-y-5" onsubmit="handleAddItems(event)">
+          <!-- Type Field -->
+          <div class="relative">
+            <select
+              id="item-type"
+              name="type"
+              class="floating-input w-full appearance-none rounded-xl border border-slate-200 bg-white px-4 pt-5 pb-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
+              required
+            >
+              <option value="" disabled selected>Select item type</option>
+              <option value="Engine Parts">Engine parts</option>
+              <option value="Electrical Parts">Electrical parts</option>
+              <option value="Body Parts">Body parts</option>
+              <option value="Oils & Fluids">Oils & Fluids</option>
+              <option value="Brakes">Brakes</option>
+              <option value="Suspension">Suspension</option>
+              <option value="Tires">Tires</option>
+            </select>
+            <label for="item-type" class="floating-label absolute left-4 top-3 text-sm text-slate-500 pointer-events-none transition-all duration-200">Type</label>
+          </div>
+          <!-- Name Field -->
+          <div class="relative">
+            <input 
+              type="text" 
+              id="item-name" 
+              name="name" 
+              class="floating-input w-full rounded-xl border border-slate-200 bg-white px-4 pt-5 pb-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors" 
+              placeholder=" "
+              required
+            />
+            <label for="item-name" class="floating-label absolute left-4 top-3 text-sm text-slate-500 pointer-events-none transition-all duration-200">Item Name</label>
+          </div>
+
+          <!-- Quantity Field -->
+          <div class="relative">
+            <input 
+              type="number" 
+              id="item-quantity" 
+              name="quantity" 
+              class="floating-input w-full rounded-xl border border-slate-200 bg-white px-4 pt-5 pb-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors" 
+              placeholder=" "
+              min="0"
+              required
+            />
+            <label for="item-quantity" class="floating-label absolute left-4 top-3 text-sm text-slate-500 pointer-events-none transition-all duration-200">Quantity</label>
+          </div>
+
+          <!-- Price Field -->
+          <div class="relative">
+            <input 
+              type="number" 
+              id="item-price" 
+              name="price" 
+              class="floating-input w-full rounded-xl border border-slate-200 bg-white px-4 pt-5 pb-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors" 
+              placeholder=" "
+              step="0.01"
+              min="0"
+              required
+            />
+            <label for="item-price" class="floating-label absolute left-4 top-3 text-sm text-slate-500 pointer-events-none transition-all duration-200">Price (₱)</label>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="flex items-center gap-3 pt-4">
+            <button 
+              type="button" 
+              onclick="closeAddItemsModal()" 
+              class="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+            >
+              Cancel
+            </button>
+            <button 
+              type="submit" 
+              class="flex-1 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary/90 transition-colors"
+            >
+              Add Item
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- View Items Modal -->
+    <div id="view-items-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+      <div class="relative w-full max-w-md rounded-3xl bg-white shadow-2xl">
+        <!-- Modal Content -->
+        <div class="p-6">
+          <!-- Close Button -->
+          <button
+            onclick="closeViewModal()"
+            class="absolute top-4 right-4 rounded-full border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors"
+          >
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+
+          <!-- Icon -->
+          <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 mb-3">
+            <svg class="h-6 w-6 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+
+          <!-- Title -->
+          <div class="text-center mb-4">
+            <h2 class="text-xl font-bold text-slate-900 mb-1">Item Details</h2>
+            <p class="text-xs text-slate-600">View item information</p>
+          </div>
+
+          <!-- Item Information -->
+          <div class="space-y-3 mb-4">
+            <div class="rounded-xl border border-slate-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Type</p>
+              <p class="text-sm font-semibold text-slate-900" id="view-item-type">-</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Name</p>
+              <p class="text-sm font-semibold text-slate-900" id="view-item-name">-</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Quantity</p>
+              <p class="text-sm font-semibold text-slate-900" id="view-item-quantity">-</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Price</p>
+              <p class="text-sm font-semibold text-slate-900" id="view-item-price">-</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Date Added</p>
+              <p class="text-sm font-semibold text-slate-900" id="view-item-date">-</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Update Items Modal -->
+    <div id="update-items-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+      <div class="relative w-full max-w-md rounded-3xl bg-white shadow-2xl">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900">Update Item</h2>
+            <p class="text-sm text-slate-500">Edit item information</p>
+          </div>
+          <button onclick="closeUpdateModal()" class="rounded-full border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Modal Content -->
+        <form id="update-items-form" class="p-6 space-y-5" onsubmit="handleUpdateItems(event)">
+          <!-- Type Field -->
+          <div class="relative">
+            <select 
+              id="update-item-type"
+              name="type"
+              class="floating-input w-full appearance-none rounded-xl border border-slate-200 bg-white px-4 pt-5 pb-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
+              required
+            >
+              <option value="Engine Parts">Engine parts</option>
+              <option value="Electrical Parts">Electrical parts</option>
+              <option value="Body Parts">Body parts</option>
+              <option value="Oils & Fluids">Oils & Fluids</option>
+              <option value="Brakes">Brakes</option>
+              <option value="Suspension">Suspension</option>
+              <option value="Tires">Tires</option>
+            </select>
+            <label for="update-item-type" class="floating-label absolute left-4 top-3 text-sm text-slate-500 pointer-events-none transition-all duration-200">Type</label>
+          </div>
+          <!-- Name Field -->
+          <div class="relative">
+            <input 
+              type="text" 
+              id="update-item-name" 
+              name="name" 
+              class="floating-input w-full rounded-xl border border-slate-200 bg-white px-4 pt-5 pb-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors" 
+              placeholder=" "
+              required
+            />
+            <label for="update-item-name" class="floating-label absolute left-4 top-3 text-sm text-slate-500 pointer-events-none transition-all duration-200">Item Name</label>
+          </div>
+
+          <!-- Quantity Field -->
+          <div class="relative">
+            <input 
+              type="number" 
+              id="update-item-quantity" 
+              name="quantity" 
+              class="floating-input w-full rounded-xl border border-slate-200 bg-white px-4 pt-5 pb-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors" 
+              placeholder=" "
+              min="0"
+              required
+            />
+            <label for="update-item-quantity" class="floating-label absolute left-4 top-3 text-sm text-slate-500 pointer-events-none transition-all duration-200">Quantity</label>
+          </div>
+
+          <!-- Price Field -->
+          <div class="relative">
+            <input 
+              type="number" 
+              id="update-item-price" 
+              name="price" 
+              class="floating-input w-full rounded-xl border border-slate-200 bg-white px-4 pt-5 pb-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors" 
+              placeholder=" "
+              step="0.01"
+              min="0"
+              required
+            />
+            <label for="update-item-price" class="floating-label absolute left-4 top-3 text-sm text-slate-500 pointer-events-none transition-all duration-200">Price (₱)</label>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="flex items-center gap-3 pt-4">
+            <button 
+              type="button" 
+              onclick="closeUpdateModal()" 
+              class="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+            >
+              Cancel
+            </button>
+            <button 
+              type="submit" 
+              class="flex-1 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary/90 transition-colors"
+            >
+              Update Item
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete Items Modal -->
+    <div id="delete-items-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+      <div class="relative w-full max-w-md rounded-3xl bg-white shadow-2xl">
+        <!-- Modal Content -->
+        <div class="p-6">
+          <!-- Icon -->
+          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-danger/10 mb-4">
+            <svg class="h-8 w-8 text-danger" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </div>
+
+          <!-- Title and Message -->
+          <div class="text-center mb-6">
+            <h2 class="text-2xl font-bold text-slate-900 mb-2">Delete Item</h2>
+            <p class="text-sm text-slate-600">Are you sure you want to delete <span class="font-semibold text-slate-900" id="delete-item-name">-</span>? This action cannot be undone.</p>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex items-center gap-3">
+            <button
+              onclick="closeDeleteModal()"
+              class="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              onclick="handleDeleteItems()"
+              class="flex-1 rounded-xl bg-danger px-4 py-2.5 text-sm font-semibold text-white hover:bg-danger/90 transition-colors"
+            >
+              Delete Item
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Restock Items Modal -->
+    <div id="restock-items-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+      <div class="relative w-full max-w-md rounded-3xl bg-white shadow-2xl">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900">Restock Item</h2>
+            <p class="text-sm text-slate-500">Add quantity to inventory</p>
+          </div>
+          <button onclick="closeRestockModal()" class="rounded-full border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Modal Content -->
+        <form id="restock-items-form" class="p-6 space-y-5" onsubmit="handleRestockItems(event)">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Item Name</p>
+            <p class="text-lg font-semibold text-slate-900" id="restock-item-name">-</p>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Current Quantity</p>
+            <p class="text-lg font-semibold text-slate-900" id="restock-current-quantity">-</p>
+          </div>
+
+          <!-- Quantity to Add Field -->
+          <div class="relative">
+            <input 
+              type="number" 
+              id="restock-quantity" 
+              name="quantity" 
+              class="floating-input w-full rounded-xl border border-slate-200 bg-white px-4 pt-5 pb-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors" 
+              placeholder=" "
+              min="1"
+              required
+            />
+            <label for="restock-quantity" class="floating-label absolute left-4 top-3 text-sm text-slate-500 pointer-events-none transition-all duration-200">Quantity to Add</label>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="flex items-center gap-3 pt-4">
+            <button 
+              type="button" 
+              onclick="closeRestockModal()" 
+              class="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+            >
+              Cancel
+            </button>
+            <button 
+              type="submit" 
+              class="flex-1 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-600 transition-colors"
+            >
+              Restock
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <%- include('../../components/Loaders'); %>
+    <%- include('../../components/Sidemodals'); %>
+  </body>
+</html>
+

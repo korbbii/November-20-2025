@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MotorTrade | Logs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              inter: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              primary: '#3056D3',
+              accent: '#80CAEE',
+              success: '#10B981',
+              danger: '#F87171',
+              slate: {
+                950: '#0B1445',
+              },
+            },
+            boxShadow: {
+              card: '0 10px 40px rgba(15,23,42,0.08)',
+            },
+          },
+        },
+      };
+    </script>
+</head>
+<body class="font-inter bg-white text-slate-800 min-h-full">
+  <div class="min-h-screen bg-white lg:pl-72">
+    <%- include('../../components/Admin/Admin-sidebar'); %>
+
+    <!-- Mobile top bar -->
+    <div class="sticky top-0 z-20 flex items-center justify-between border-b bg-white px-4 py-3 shadow-sm lg:hidden">
+      <button class="rounded-xl border border-slate-200 p-2" data-sidebar-toggle>
+        <svg class="h-6 w-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <div>
+        <p class="text-sm font-semibold text-slate-500">MotorTrade</p>
+        <p class="text-lg font-semibold text-slate-900">System Logs</p>
+      </div>
+      <div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-600">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </svg>
+      </div>
+    </div>
+
+    <main class="px-4 py-8 sm:px-6 lg:px-10">
+      <header class="flex flex-col gap-6 rounded-3xl bg-white px-6 py-5 shadow-card lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <p class="text-sm font-semibold text-primary uppercase tracking-wide">System Monitoring</p>
+          <h1 class="text-2xl font-bold text-slate-900 mt-1">Activity Logs</h1>
+          <p class="text-sm text-slate-500 mt-1">Review recent actions made by administrators and staff members.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="rounded-2xl border border-slate-200 px-4 py-3 text-sm text-slate-500">
+            <p class="font-semibold text-slate-900"><span id="totalLogsCount">0</span> Logs</p>
+            <p>Latest 30 days</p>
+          </div>
+          <button id="refreshLogsBtn" class="flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A9 9 0 005.582 9m0 0H10m10 11v-5h-.581m0 0a9 9 0 01-15.357-2m15.357 2H14" />
+            </svg>
+            Refresh
+          </button>
+        </div>
+      </header>
+
+      <!-- Filters -->
+      <section class="mt-8 rounded-3xl bg-white p-6 shadow-card">
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-widest text-slate-400 mb-2">Date Range</label>
+            <div class="relative">
+              <input id="dateRangeFilter" type="text" placeholder="Select date range" class="w-full rounded-2xl border border-slate-200 px-4 py-2.5 text-sm text-slate-700 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
+              <svg class="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-widest text-slate-400 mb-2">User Role</label>
+            <select id="roleFilter" class="w-full rounded-2xl border border-slate-200 px-4 py-2.5 text-sm text-slate-700 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+              <option value="">All Roles</option>
+              <option value="admin">Admin</option>
+              <option value="staff">Staff</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-widest text-slate-400 mb-2">Keyword</label>
+            <input id="searchFilter" type="text" placeholder="Search description or user..." class="w-full rounded-2xl border border-slate-200 px-4 py-2.5 text-sm text-slate-700 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
+          </div>
+          <div class="flex items-end gap-3">
+            <button id="applyFiltersBtn" class="flex-1 rounded-2xl bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary/90 transition-colors">Apply Filters</button>
+            <button id="resetFiltersBtn" class="rounded-2xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Logs Table -->
+      <section class="mt-6 rounded-3xl bg-white p-6 shadow-card">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-lg font-semibold text-slate-900">Recent Activity</h2>
+            <p class="text-sm text-slate-500">Track user actions across the system</p>
+          </div>
+          <div class="text-xs font-semibold uppercase tracking-widest text-slate-400">
+            <span id="activeFilterBadge" class="hidden rounded-full bg-primary/10 px-3 py-1 text-primary">Filters Active</span>
+          </div>
+        </div>
+        <div class="overflow-x-auto rounded-2xl border border-slate-100">
+          <table class="min-w-full divide-y divide-slate-100">
+            <thead class="bg-slate-50">
+              <tr>
+                <th class="whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase tracking-widest text-slate-500">Date</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-widest text-slate-500">Description</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-widest text-slate-500">User</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-widest text-slate-500">Action</th>
+              </tr>
+            </thead>
+            <tbody id="logs-table-body" class="divide-y divide-slate-100">
+            </tbody>
+          </table>
+        </div>
+        <div id="emptyState" class="hidden text-center py-12">
+          <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-slate-50 text-primary">
+            <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-6a2 2 0 012-2h6M9 13H5m14 4h.01M14 9h.01" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-900">No logs found</h3>
+          <p class="text-sm text-slate-500 mt-2">Try adjusting the filters to see more activity.</p>
+        </div>
+
+        <!-- Pagination -->
+        <div class="mt-6 border-t border-slate-200 pt-6">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex items-center gap-2" id="logs-pagination-wrapper">
+              <button
+                id="logs-prev-btn"
+                class="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                disabled
+              >
+                Previous
+              </button>
+              <div id="logs-page-buttons" class="flex items-center gap-1"></div>
+              <button
+                id="logs-next-btn"
+                class="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                disabled
+              >
+                Next
+              </button>
+            </div>
+            <p id="logs-range-text" class="text-xs font-medium text-slate-500"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- View Log Modal -->
+  <div id="logDetailsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="relative w-full max-w-lg rounded-3xl bg-white shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-primary">Log Details</p>
+          <h3 id="modalLogTitle" class="text-xl font-bold text-slate-900 mt-1">Log Entry</h3>
+        </div>
+        <button onclick="closeLogModal()" class="rounded-full border border-slate-200 p-2 text-slate-500 hover:text-primary">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="px-6 py-5 space-y-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-slate-400">Date</p>
+          <p id="modalLogDate" class="text-sm text-slate-900 mt-1"></p>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-slate-400">Description</p>
+          <p id="modalLogDescription" class="text-sm text-slate-900 mt-1"></p>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-slate-400">Performed By</p>
+          <p id="modalLogUser" class="text-sm text-slate-900 mt-1"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-3 border-t border-slate-100 px-6 py-4">
+        <button onclick="closeLogModal()" class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const logsTableBody = document.getElementById('logs-table-body');
+    const totalLogsCount = document.getElementById('totalLogsCount');
+    const emptyState = document.getElementById('emptyState');
+    const activeFilterBadge = document.getElementById('activeFilterBadge');
+    const dateRangeFilter = document.getElementById('dateRangeFilter');
+    const roleFilter = document.getElementById('roleFilter');
+    const searchFilter = document.getElementById('searchFilter');
+    const applyFiltersBtn = document.getElementById('applyFiltersBtn');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const refreshLogsBtn = document.getElementById('refreshLogsBtn');
+    const paginationWrapper = document.getElementById('logs-pagination-wrapper');
+    const pageButtonsContainer = document.getElementById('logs-page-buttons');
+    const prevBtn = document.getElementById('logs-prev-btn');
+    const nextBtn = document.getElementById('logs-next-btn');
+    const rangeText = document.getElementById('logs-range-text');
+
+    let logsData = [];
+    let dateRangePicker = null;
+    let currentPage = 1;
+    const itemsPerPage = 6;
+
+    function showLogsTableSkeleton() {
+      if (typeof showTableSkeleton === 'function') {
+        showTableSkeleton('logs-table-body', 4, 6);
+      }
+    }
+
+    function hideLogsTableSkeleton() {
+      if (typeof hideTableSkeleton === 'function') {
+        hideTableSkeleton('logs-table-body');
+      }
+    }
+
+    function setLogsTableMessage(message, isError = false) {
+      if (!logsTableBody) return;
+      logsTableBody.innerHTML = `
+        <tr>
+          <td colspan="4" class="py-8 text-center text-sm ${isError ? 'text-danger' : 'text-slate-500'}">
+            ${message}
+          </td>
+        </tr>
+      `;
+      emptyState.classList.add('hidden');
+      togglePagination(false);
+    }
+
+    function extractErrorMessage(raw, status) {
+      if (!raw) {
+        return `Request failed (status ${status})`;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.message) {
+          return parsed.message;
+        }
+      } catch (error) {
+        // ignore JSON parse errors
+      }
+      const sanitized = raw.replace(/<[^>]*>/g, '').trim();
+      return sanitized || `Request failed (status ${status})`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      dateRangePicker = flatpickr('#dateRangeFilter', {
+        mode: 'range',
+        dateFormat: 'Y-m-d',
+        maxDate: 'today'
+      });
+
+      applyFiltersBtn.addEventListener('click', () => loadLogs());
+      resetFiltersBtn.addEventListener('click', resetFilters);
+      refreshLogsBtn.addEventListener('click', () => loadLogs());
+
+      prevBtn.addEventListener('click', () => changePage(currentPage - 1));
+      nextBtn.addEventListener('click', () => changePage(currentPage + 1));
+
+      loadLogs();
+    });
+
+    function getFilters() {
+      const dates = dateRangeFilter.value.split(' to ');
+      return {
+        startDate: dates[0] || '',
+        endDate: dates[1] || '',
+        role: roleFilter.value,
+        search: searchFilter.value.trim()
+      };
+    }
+
+    function resetFilters() {
+      dateRangePicker.clear();
+      roleFilter.value = '';
+      searchFilter.value = '';
+      loadLogs();
+    }
+
+    async function loadLogs() {
+      const { startDate, endDate, role, search } = getFilters();
+
+      showLogsTableSkeleton();
+      emptyState.classList.add('hidden');
+
+      const query = new URLSearchParams();
+      if (startDate) query.append('startDate', startDate);
+      if (endDate) query.append('endDate', endDate);
+      if (role) query.append('role', role);
+      if (search) query.append('search', search);
+
+      console.groupCollapsed('[Logs] Fetch attempt');
+      console.log('Applied filters', { startDate, endDate, role, search });
+
+      try {
+        const queryString = query.toString();
+        const url = queryString ? `/api/logs?${queryString}` : '/api/logs';
+        console.log('Requesting URL', url);
+
+        const response = await fetch(url, {
+          credentials: 'include',
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        console.log('Response status', response.status);
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          console.warn('Non-OK response body', errorText);
+          throw new Error(extractErrorMessage(errorText, response.status));
+        }
+
+        const result = await response.json().catch(() => ({}));
+
+        console.log('Parsed result', result);
+
+        if (!result || result.success !== true || !Array.isArray(result.data)) {
+          throw new Error(result?.message || 'Received an invalid response from the logs API.');
+        }
+
+        logsData = result.data;
+        totalLogsCount.textContent = logsData.length;
+        currentPage = 1;
+        console.log('Total logs received', logsData.length);
+        renderLogsTable(logsData);
+        activeFilterBadge.classList.toggle('hidden', !(startDate || endDate || role || search));
+      } catch (error) {
+        console.error('Error loading logs:', error);
+        debugger; // Investigate why logs are failing to load
+        const message = error.message || 'Failed to load logs. Please try again.';
+        if (typeof showErrorModal === 'function') {
+          showErrorModal(message);
+        }
+        setLogsTableMessage(message, true);
+      } finally {
+        console.groupEnd();
+        hideLogsTableSkeleton();
+      }
+    }
+
+    function renderLogsTable(logs = []) {
+      if (logsTableBody.dataset && logsTableBody.dataset.skeletonActive) {
+        delete logsTableBody.dataset.skeletonActive;
+      }
+
+      if (!logs.length) {
+        logsTableBody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        togglePagination(false);
+        if (rangeText) rangeText.textContent = '';
+        return;
+      }
+      emptyState.classList.add('hidden');
+      logsTableBody.innerHTML = '';
+
+      const totalPages = Math.ceil(logs.length / itemsPerPage);
+      if (currentPage > totalPages) {
+        currentPage = totalPages;
+      }
+      if (currentPage < 1) currentPage = 1;
+
+      const startIndex = (currentPage - 1) * itemsPerPage;
+      const paginatedLogs = logs.slice(startIndex, startIndex + itemsPerPage);
+
+      paginatedLogs.forEach(log => {
+        const row = document.createElement('tr');
+        row.className = 'hover:bg-slate-50 transition-colors';
+        row.innerHTML = `
+          <td class="whitespace-nowrap px-4 py-3 text-sm font-semibold text-slate-900">${formatDate(log.timestamp)}</td>
+          <td class="px-4 py-3 text-sm text-slate-600">${log.description}</td>
+          <td class="px-4 py-3">
+            <div>
+              <p class="text-sm font-semibold text-slate-900">${log.user.name}</p>
+              <p class="text-xs uppercase tracking-widest text-slate-400">${log.user.role}</p>
+            </div>
+          </td>
+          <td class="px-4 py-3">
+            <button onclick="openLogModal(${log.id})" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              View
+            </button>
+          </td>
+        `;
+        logsTableBody.appendChild(row);
+      });
+
+      updatePaginationUI(logs.length);
+    }
+
+    function formatDate(dateString) {
+      if (!dateString) return '—';
+      const date = new Date(dateString);
+      return date.toLocaleString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function openLogModal(logId) {
+      const log = logsData.find(l => l.id === logId);
+      if (!log) return;
+
+      document.getElementById('modalLogTitle').textContent = log.title || 'Activity';
+      document.getElementById('modalLogDate').textContent = formatDate(log.timestamp);
+      document.getElementById('modalLogDescription').textContent = log.description;
+      document.getElementById('modalLogUser').textContent = `${log.user.name} (${log.user.role})`;
+
+      const modal = document.getElementById('logDetailsModal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+    }
+
+    function closeLogModal() {
+      const modal = document.getElementById('logDetailsModal');
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+    }
+
+    function changePage(page) {
+      const totalPages = Math.ceil(logsData.length / itemsPerPage);
+      if (page < 1 || page > totalPages) return;
+      currentPage = page;
+      renderLogsTable(logsData);
+    }
+
+    function updatePaginationUI(totalItems) {
+      const totalPages = Math.ceil(totalItems / itemsPerPage);
+      togglePagination(totalItems > 0);
+
+      prevBtn.disabled = currentPage === 1;
+      nextBtn.disabled = currentPage === totalPages || totalPages === 0;
+
+      pageButtonsContainer.innerHTML = '';
+      for (let page = 1; page <= totalPages; page++) {
+        const btn = document.createElement('button');
+        btn.dataset.page = page;
+        btn.textContent = page;
+        btn.className =
+          'logs-page-btn rounded-xl px-3 py-2 text-sm font-semibold transition-colors';
+        if (page === currentPage) {
+          btn.classList.add('bg-primary', 'text-white');
+        } else {
+          btn.classList.add(
+            'border',
+            'border-slate-200',
+            'text-slate-600',
+            'hover:bg-slate-50',
+            'hover:text-primary'
+          );
+        }
+        btn.addEventListener('click', () => changePage(page));
+        pageButtonsContainer.appendChild(btn);
+      }
+
+      const start = (currentPage - 1) * itemsPerPage + 1;
+      const end = Math.min(currentPage * itemsPerPage, totalItems);
+      rangeText.textContent =
+        totalItems === 0
+          ? 'No logs to display'
+          : `Showing ${start}-${end} of ${totalItems} logs`;
+    }
+
+    function togglePagination(visible) {
+      if (!paginationWrapper) return;
+      paginationWrapper.classList.toggle('hidden', !visible);
+      pageButtonsContainer.classList.toggle('hidden', !visible);
+      prevBtn.classList.toggle('hidden', !visible);
+      nextBtn.classList.toggle('hidden', !visible);
+      rangeText.classList.toggle('hidden', !visible);
+    }
+  </script>
+  <script src="/js/main.js"></script>
+  <%- include('../../components/Loaders'); %>
+</body>
+</html>
+

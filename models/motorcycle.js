@@ -19,7 +19,19 @@ module.exports = (sequelize, DataTypes) => {
     type: DataTypes.STRING,
     price: DataTypes.DECIMAL,
     stock: DataTypes.INTEGER,
-    image: DataTypes.STRING
+    sold: DataTypes.INTEGER,
+    image: DataTypes.STRING,
+    color: DataTypes.STRING,
+    chasis_num: DataTypes.STRING,
+    plate_num: DataTypes.STRING,
+    motorcycle_status: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      defaultValue: 'brandnew',
+      validate: {
+        isIn: [['brandnew', 'secondhand']]
+      }
+    }
   }, {
     sequelize,
     modelName: 'Motorcycle',

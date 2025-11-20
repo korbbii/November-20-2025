@@ -18,6 +18,11 @@ module.exports = {
       type: {
         type: Sequelize.STRING
       },
+      motorcycle_status: {
+        type: Sequelize.STRING,
+        allowNull: false,
+        defaultValue: 'brandnew'
+      },
       price: {
         type: Sequelize.DECIMAL
       },
@@ -25,6 +30,15 @@ module.exports = {
         type: Sequelize.INTEGER
       },
       image: {
+        type: Sequelize.STRING
+      },
+      color: {
+        type: Sequelize.STRING
+      },
+      chasis_num: {
+        type: Sequelize.STRING
+      },
+      plate_num: {
         type: Sequelize.STRING
       },
       createdAt: {

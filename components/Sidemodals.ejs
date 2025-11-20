@@ -1,0 +1,187 @@
+<!-- Success Side Modal -->
+<div id="success-side-modal" class="hidden fixed top-4 right-4 z-[11000] pointer-events-auto animate-slide-in-right">
+  <div class="flex items-center gap-3 rounded-xl bg-green-500 text-white px-5 py-4 shadow-lg min-w-[300px] max-w-md">
+    <!-- Check Icon -->
+    <div class="flex-shrink-0">
+      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+    </div>
+    <!-- Text -->
+    <div class="flex-1">
+      <p class="font-semibold text-sm">Success</p>
+    </div>
+    <!-- Close Button -->
+    <button onclick="closeSideModal('success')" class="flex-shrink-0 text-white/80 hover:text-white transition-colors">
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- Error Side Modal -->
+<div id="error-side-modal" class="hidden fixed top-4 right-4 z-[11000] pointer-events-auto animate-slide-in-right">
+  <div class="flex items-center gap-3 rounded-xl bg-red-500 text-white px-5 py-4 shadow-lg min-w-[300px] max-w-md">
+    <!-- X Icon -->
+    <div class="flex-shrink-0">
+      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </div>
+    <!-- Text -->
+    <div class="flex-1">
+      <p class="font-semibold text-sm">Fail</p>
+    </div>
+    <!-- Close Button -->
+    <button onclick="closeSideModal('error')" class="flex-shrink-0 text-white/80 hover:text-white transition-colors">
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- Logout Success Side Modal -->
+<div id="logout-success-modal" class="hidden fixed top-4 right-4 z-[11000] pointer-events-auto animate-slide-in-right">
+  <div class="flex items-center gap-3 rounded-xl bg-green-500 text-white px-5 py-4 shadow-lg min-w-[300px] max-w-md">
+    <!-- Check Icon -->
+    <div class="flex-shrink-0">
+      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+    </div>
+    <!-- Text -->
+    <div class="flex-1">
+      <p class="font-semibold text-sm">Logout Successfully</p>
+    </div>
+    <!-- Close Button -->
+    <button onclick="closeSideModal('logout-success')" class="flex-shrink-0 text-white/80 hover:text-white transition-colors">
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<style>
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.3s ease-out;
+  }
+
+  @keyframes slide-out-right {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+
+  .animate-slide-out-right {
+    animation: slide-out-right 0.3s ease-out;
+  }
+</style>
+
+<script>
+  // Show success side modal
+  function showSuccessModal(message) {
+    const modal = document.getElementById('success-side-modal');
+    const textElement = modal.querySelector('p');
+    
+    if (message) {
+      textElement.textContent = message;
+    } else {
+      textElement.textContent = 'Success';
+    }
+    
+    modal.classList.remove('hidden');
+    modal.classList.add('animate-slide-in-right');
+    modal.classList.remove('animate-slide-out-right');
+    
+    // Auto-hide after 3 seconds
+    setTimeout(() => {
+      closeSideModal('success');
+    }, 3000);
+  }
+
+  // Show error side modal
+  function showErrorModal(message) {
+    const modal = document.getElementById('error-side-modal');
+    const textElement = modal.querySelector('p');
+    
+    if (message) {
+      textElement.textContent = message;
+    } else {
+      textElement.textContent = 'Fail';
+    }
+    
+    modal.classList.remove('hidden');
+    modal.classList.add('animate-slide-in-right');
+    modal.classList.remove('animate-slide-out-right');
+    
+    // Auto-hide after 4 seconds (longer for errors)
+    setTimeout(() => {
+      closeSideModal('error');
+    }, 4000);
+  }
+
+  // Show logout success side modal
+  function showLogoutSuccessModal(message) {
+    const modal = document.getElementById('logout-success-modal');
+    const textElement = modal.querySelector('p');
+    
+    if (message) {
+      textElement.textContent = message;
+    } else {
+      textElement.textContent = 'Logout Successfully';
+    }
+    
+    modal.classList.remove('hidden');
+    modal.classList.add('animate-slide-in-right');
+    modal.classList.remove('animate-slide-out-right');
+    
+    // Auto-hide after 3 seconds
+    setTimeout(() => {
+      closeSideModal('logout-success');
+    }, 3000);
+  }
+
+  // Close side modal
+  function closeSideModal(type) {
+    let modalId;
+    if (type === 'success') {
+      modalId = 'success-side-modal';
+    } else if (type === 'error') {
+      modalId = 'error-side-modal';
+    } else if (type === 'logout-success') {
+      modalId = 'logout-success-modal';
+    }
+    
+    const modal = document.getElementById(modalId);
+    
+    if (modal) {
+      modal.classList.add('animate-slide-out-right');
+      modal.classList.remove('animate-slide-in-right');
+      
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('animate-slide-out-right');
+      }, 300);
+    }
+  }
+</script>
+

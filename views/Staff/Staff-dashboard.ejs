@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MotorTrade | Staff Dashboard</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -84,28 +85,60 @@
           <div class="lg:col-span-2 space-y-6">
             <div class="grid gap-6 sm:grid-cols-2">
               <article class="rounded-3xl bg-white p-4 shadow-card">
-                <div class="flex items-center justify-between">
-                  <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Customers</p>
+                <!-- Skeleton Loader -->
+                <div class="skeleton-loader <%= typeof showSkeletons !== 'undefined' && showSkeletons ? '' : 'hidden' %>">
+                  <div class="skeleton-circle"></div>
+                  <div class="skeleton-content">
+                    <div class="skeleton-line skeleton-line-short"></div>
+                    <div class="skeleton-line skeleton-line-long"></div>
+                  </div>
                 </div>
-                <p class="mt-2 text-3xl font-bold text-slate-900">3,782</p>
-                <p class="mt-1 text-xs text-slate-500">Total customers</p>
+                <!-- Card Content -->
+                <div class="card-content <%= typeof showSkeletons !== 'undefined' && showSkeletons ? 'hidden' : '' %>">
+                  <div class="flex items-center justify-between">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Customers</p>
+                  </div>
+                  <p class="mt-2 text-3xl font-bold text-slate-900">3,782</p>
+                  <p class="mt-1 text-xs text-slate-500">Total customers</p>
+                </div>
               </article>
 
               <article class="rounded-3xl bg-white p-4 shadow-card">
-                <div class="flex items-center justify-between">
-                  <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Applications</p>
+                <!-- Skeleton Loader -->
+                <div class="skeleton-loader <%= typeof showSkeletons !== 'undefined' && showSkeletons ? '' : 'hidden' %>">
+                  <div class="skeleton-circle"></div>
+                  <div class="skeleton-content">
+                    <div class="skeleton-line skeleton-line-short"></div>
+                    <div class="skeleton-line skeleton-line-long"></div>
+                  </div>
                 </div>
-                <p class="mt-2 text-3xl font-bold text-slate-900">5,359</p>
-                <p class="mt-1 text-xs text-slate-500">Month to date</p>
+                <!-- Card Content -->
+                <div class="card-content <%= typeof showSkeletons !== 'undefined' && showSkeletons ? 'hidden' : '' %>">
+                  <div class="flex items-center justify-between">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Applications</p>
+                  </div>
+                  <p class="mt-2 text-3xl font-bold text-slate-900">5,359</p>
+                  <p class="mt-1 text-xs text-slate-500">Month to date</p>
+                </div>
               </article>
             </div>
 
             <article class="rounded-3xl bg-white p-6 shadow-card">
+              <!-- Skeleton Loader -->
+              <div class="skeleton-loader hidden">
+                <div class="skeleton-circle"></div>
+                <div class="skeleton-content">
+                  <div class="skeleton-line skeleton-line-short"></div>
+                  <div class="skeleton-line skeleton-line-long"></div>
+                </div>
+              </div>
+              <!-- Card Content -->
+              <div class="card-content">
               <div class="flex items-center justify-between mb-6">
                 <h2 class="text-2xl font-bold text-slate-900">Quick Access</h2>
               </div>
               <div class="grid grid-cols-2 gap-4">
-                <a href="/staff/repairs" class="rounded-2xl border border-slate-200 p-4 hover:bg-slate-50 transition-colors">
+                <a href="/staff/services" class="rounded-2xl border border-slate-200 p-4 hover:bg-slate-50 transition-colors">
                   <div class="flex items-center gap-3">
                     <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
                       <svg class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -159,11 +192,22 @@
                   </div>
                 </a>
               </div>
+              </div>
             </article>
           </div>
 
           <div class="space-y-6">
             <article class="rounded-3xl bg-white p-6 shadow-card">
+              <!-- Skeleton Loader -->
+              <div class="skeleton-loader hidden">
+                <div class="skeleton-circle"></div>
+                <div class="skeleton-content">
+                  <div class="skeleton-line skeleton-line-short"></div>
+                  <div class="skeleton-line skeleton-line-long"></div>
+                </div>
+              </div>
+              <!-- Card Content -->
+              <div class="card-content">
               <div class="flex items-center justify-between mb-4">
                 <div>
                   <p class="text-sm font-semibold text-slate-400">Quick Links</p>
@@ -184,6 +228,7 @@
                   <span class="font-medium">Archive</span>
                 </a>
               </div>
+              </div>
             </article>
           </div>
         </section>
@@ -192,6 +237,37 @@
 
     <div id="sidebar-overlay" class="fixed inset-0 z-20 bg-slate-900/40 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden"></div>
     <script src="/js/main.js"></script>
+    <%- include('../../components/Loaders'); %>
+    
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const loginSuccess = urlParams.get('login') === 'success';
+
+        if (typeof showDashboardSkeletons === 'function') {
+          showDashboardSkeletons();
+        }
+
+        const hideSkeletons = () => {
+          if (typeof hideDashboardSkeletons === 'function') {
+            hideDashboardSkeletons();
+          }
+        };
+
+        setTimeout(hideSkeletons, 1500);
+
+        if (loginSuccess) {
+          setTimeout(() => {
+            if (typeof showSuccessModal === 'function') {
+              showSuccessModal('Login successful!');
+            }
+          }, 100);
+
+          const cleanUrl = window.location.pathname;
+          window.history.replaceState({}, document.title, cleanUrl);
+        }
+      });
+    </script>
   </body>
 </html>
 

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MotoParts - Forgot Password</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .floating-label-group {
@@ -105,35 +106,81 @@
                 Verify
             </button>
 
-            <!-- Password Field (Hidden until verified) -->
+            <!-- Password Reset Fields (Hidden until verified) -->
             <div id="passwordField" class="space-y-4">
+                <div class="p-3 bg-blue-50 border border-blue-200 rounded-lg mb-4">
+                    <p class="text-sm text-blue-800">
+                        <strong>User verified!</strong> Please set a new password below.
+                    </p>
+                </div>
+                
                 <div class="floating-label-group">
                     <div class="relative">
                         <input 
                             type="password" 
-                            id="currentPassword" 
-                            name="currentPassword"
+                            id="newPassword" 
+                            name="newPassword"
                             placeholder=" "
-                            readonly
-                            class="w-full px-3 py-2.5 pr-10 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 transition-colors text-sm bg-gray-50"
+                            class="w-full px-3 py-2.5 pr-10 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 transition-colors text-sm"
                         />
-                        <label for="currentPassword" class="floating-label text-sm">Current Password</label>
+                        <label for="newPassword" class="floating-label text-sm">New Password</label>
                         <button 
                             type="button" 
-                            id="toggleCurrentPassword"
+                            id="toggleNewPassword"
                             class="absolute right-2.5 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700 focus:outline-none"
                             aria-label="Toggle password visibility"
                         >
-                            <svg id="eyeIconCurrent" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg id="eyeIconNew" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
                             </svg>
-                            <svg id="eyeOffIconCurrent" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg id="eyeOffIconNew" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
                             </svg>
                         </button>
                     </div>
+                    <div id="newPasswordError" class="error-message text-red-500 text-xs mt-1">
+                        Password must be at least 6 characters
+                    </div>
                 </div>
+
+                <div class="floating-label-group">
+                    <div class="relative">
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirmPassword"
+                            placeholder=" "
+                            class="w-full px-3 py-2.5 pr-10 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 transition-colors text-sm"
+                        />
+                        <label for="confirmPassword" class="floating-label text-sm">Confirm New Password</label>
+                        <button 
+                            type="button" 
+                            id="toggleConfirmPassword"
+                            class="absolute right-2.5 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700 focus:outline-none"
+                            aria-label="Toggle password visibility"
+                        >
+                            <svg id="eyeIconConfirm" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                            </svg>
+                            <svg id="eyeOffIconConfirm" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="confirmPasswordError" class="error-message text-red-500 text-xs mt-1">
+                        Passwords do not match
+                    </div>
+                </div>
+
+                <button 
+                    type="button" 
+                    id="resetPasswordButton"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2.5 px-4 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 text-sm"
+                >
+                    Reset Password
+                </button>
             </div>
         </form>
 
@@ -158,10 +205,19 @@
         const verifyError = document.getElementById('verifyError');
         const verifyButton = document.getElementById('verifyButton');
         const passwordField = document.getElementById('passwordField');
-        const currentPasswordInput = document.getElementById('currentPassword');
-        const toggleCurrentPassword = document.getElementById('toggleCurrentPassword');
-        const eyeIconCurrent = document.getElementById('eyeIconCurrent');
-        const eyeOffIconCurrent = document.getElementById('eyeOffIconCurrent');
+        const newPasswordInput = document.getElementById('newPassword');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const toggleNewPassword = document.getElementById('toggleNewPassword');
+        const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+        const eyeIconNew = document.getElementById('eyeIconNew');
+        const eyeOffIconNew = document.getElementById('eyeOffIconNew');
+        const eyeIconConfirm = document.getElementById('eyeIconConfirm');
+        const eyeOffIconConfirm = document.getElementById('eyeOffIconConfirm');
+        const newPasswordError = document.getElementById('newPasswordError');
+        const confirmPasswordError = document.getElementById('confirmPasswordError');
+        const resetPasswordButton = document.getElementById('resetPasswordButton');
+        
+        let verifiedUserId = null;
 
         // Update label when radio selection changes
         verifyNameRadio.addEventListener('change', () => {
@@ -192,30 +248,47 @@
 
         // Initialize label positions
         updateLabelPosition(verifyInput);
-        if (currentPasswordInput.value) {
-            updateLabelPosition(currentPasswordInput);
-        }
+        updateLabelPosition(newPasswordInput);
+        updateLabelPosition(confirmPasswordInput);
 
         // Update label position on input
         verifyInput.addEventListener('input', () => updateLabelPosition(verifyInput));
         verifyInput.addEventListener('blur', () => updateLabelPosition(verifyInput));
+        newPasswordInput.addEventListener('input', () => updateLabelPosition(newPasswordInput));
+        newPasswordInput.addEventListener('blur', () => updateLabelPosition(newPasswordInput));
+        confirmPasswordInput.addEventListener('input', () => updateLabelPosition(confirmPasswordInput));
+        confirmPasswordInput.addEventListener('blur', () => updateLabelPosition(confirmPasswordInput));
 
-        // Toggle current password visibility
-        toggleCurrentPassword.addEventListener('click', () => {
-            const type = currentPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-            currentPasswordInput.setAttribute('type', type);
+        // Toggle new password visibility
+        toggleNewPassword.addEventListener('click', () => {
+            const type = newPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            newPasswordInput.setAttribute('type', type);
             
             if (type === 'text') {
-                eyeIconCurrent.classList.add('hidden');
-                eyeOffIconCurrent.classList.remove('hidden');
+                eyeIconNew.classList.add('hidden');
+                eyeOffIconNew.classList.remove('hidden');
             } else {
-                eyeIconCurrent.classList.remove('hidden');
-                eyeOffIconCurrent.classList.add('hidden');
+                eyeIconNew.classList.remove('hidden');
+                eyeOffIconNew.classList.add('hidden');
+            }
+        });
+
+        // Toggle confirm password visibility
+        toggleConfirmPassword.addEventListener('click', () => {
+            const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            confirmPasswordInput.setAttribute('type', type);
+            
+            if (type === 'text') {
+                eyeIconConfirm.classList.add('hidden');
+                eyeOffIconConfirm.classList.remove('hidden');
+            } else {
+                eyeIconConfirm.classList.remove('hidden');
+                eyeOffIconConfirm.classList.add('hidden');
             }
         });
 
         // Verify button click
-        verifyButton.addEventListener('click', () => {
+        verifyButton.addEventListener('click', async () => {
             const verifyValue = verifyInput.value.trim();
             const verifyType = verifyNameRadio.checked ? 'name' : 'username';
 
@@ -232,50 +305,170 @@
             verifyInput.classList.remove('border-red-500');
             verifyInput.classList.add('border-gray-300');
 
-            // TODO: Add actual verification API call here to fetch the password
-            // Example API call:
-            // fetch('/api/forgot-password', {
-            //     method: 'POST',
-            //     headers: { 'Content-Type': 'application/json' },
-            //     body: JSON.stringify({ type: verifyType, value: verifyValue })
-            // })
-            // .then(response => response.json())
-            // .then(data => {
-            //     if (data.success) {
-            //         currentPasswordInput.value = data.password;
-            //         updateLabelPosition(currentPasswordInput);
-            //         passwordField.classList.add('show');
-            //         // Disable form elements
-            //         verifyInput.disabled = true;
-            //         verifyNameRadio.disabled = true;
-            //         verifyUsernameRadio.disabled = true;
-            //         verifyButton.disabled = true;
-            //         verifyButton.textContent = 'Verified ✓';
-            //         verifyButton.classList.remove('bg-blue-600', 'hover:bg-blue-700');
-            //         verifyButton.classList.add('bg-gray-400', 'cursor-not-allowed');
-            //     } else {
-            //         verifyError.textContent = data.message || 'Verification failed';
-            //         verifyError.classList.add('show');
-            //     }
-            // });
-            
-            // For now, simulate successful verification and display password
-            console.log('Verifying:', { type: verifyType, value: verifyValue });
-            
-            // Simulate fetching password (replace with actual API call)
-            const mockPassword = 'user123'; // This should come from your API
-            currentPasswordInput.value = mockPassword;
-            updateLabelPosition(currentPasswordInput);
-            
-            // Show password field
-            passwordField.classList.add('show');
-            verifyInput.disabled = true;
-            verifyNameRadio.disabled = true;
-            verifyUsernameRadio.disabled = true;
+            // Disable button and show loading
             verifyButton.disabled = true;
-            verifyButton.textContent = 'Verified ✓';
-            verifyButton.classList.remove('bg-blue-600', 'hover:bg-blue-700');
-            verifyButton.classList.add('bg-gray-400', 'cursor-not-allowed');
+            const originalButtonText = verifyButton.textContent;
+            verifyButton.textContent = 'Verifying...';
+
+            try {
+                // Make verification API call
+                const response = await fetch('/api/forgot-password/verify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ type: verifyType, value: verifyValue })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Store verified user ID
+                    verifiedUserId = data.user.id;
+                    
+                    // Show password reset fields
+                    passwordField.classList.add('show');
+                    
+                    // Disable verification form elements
+                    verifyInput.disabled = true;
+                    verifyNameRadio.disabled = true;
+                    verifyUsernameRadio.disabled = true;
+                    verifyButton.disabled = true;
+                    verifyButton.textContent = 'Verified ✓';
+                    verifyButton.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+                    verifyButton.classList.add('bg-gray-400', 'cursor-not-allowed');
+                } else {
+                    // Show error
+                    verifyError.textContent = data.message || 'Verification failed';
+                    verifyError.classList.add('show');
+                    verifyInput.classList.add('border-red-500');
+                    verifyInput.classList.remove('border-gray-300');
+                    
+                    // Re-enable button
+                    verifyButton.disabled = false;
+                    verifyButton.textContent = originalButtonText;
+                }
+            } catch (error) {
+                console.error('Verification error:', error);
+                verifyError.textContent = 'An error occurred. Please try again.';
+                verifyError.classList.add('show');
+                verifyInput.classList.add('border-red-500');
+                verifyInput.classList.remove('border-gray-300');
+                
+                // Re-enable button
+                verifyButton.disabled = false;
+                verifyButton.textContent = originalButtonText;
+            }
+        });
+
+        // Password validation functions
+        function validateNewPassword() {
+            const password = newPasswordInput.value.trim();
+            if (!password) {
+                newPasswordError.textContent = 'Password is required';
+                newPasswordError.classList.add('show');
+                newPasswordInput.classList.add('border-red-500');
+                newPasswordInput.classList.remove('border-gray-300');
+                return false;
+            }
+            if (password.length < 6) {
+                newPasswordError.textContent = 'Password must be at least 6 characters';
+                newPasswordError.classList.add('show');
+                newPasswordInput.classList.add('border-red-500');
+                newPasswordInput.classList.remove('border-gray-300');
+                return false;
+            }
+            newPasswordError.classList.remove('show');
+            newPasswordInput.classList.remove('border-red-500');
+            newPasswordInput.classList.add('border-gray-300');
+            return true;
+        }
+
+        function validateConfirmPassword() {
+            const password = newPasswordInput.value.trim();
+            const confirm = confirmPasswordInput.value.trim();
+            if (!confirm) {
+                confirmPasswordError.textContent = 'Please confirm your password';
+                confirmPasswordError.classList.add('show');
+                confirmPasswordInput.classList.add('border-red-500');
+                confirmPasswordInput.classList.remove('border-gray-300');
+                return false;
+            }
+            if (password !== confirm) {
+                confirmPasswordError.textContent = 'Passwords do not match';
+                confirmPasswordError.classList.add('show');
+                confirmPasswordInput.classList.add('border-red-500');
+                confirmPasswordInput.classList.remove('border-gray-300');
+                return false;
+            }
+            confirmPasswordError.classList.remove('show');
+            confirmPasswordInput.classList.remove('border-red-500');
+            confirmPasswordInput.classList.add('border-gray-300');
+            return true;
+        }
+
+        // Real-time validation
+        newPasswordInput.addEventListener('blur', validateNewPassword);
+        confirmPasswordInput.addEventListener('blur', validateConfirmPassword);
+        confirmPasswordInput.addEventListener('input', () => {
+            if (confirmPasswordInput.value.trim()) {
+                validateConfirmPassword();
+            }
+        });
+
+        // Reset password button click
+        resetPasswordButton.addEventListener('click', async () => {
+            const isNewPasswordValid = validateNewPassword();
+            const isConfirmPasswordValid = validateConfirmPassword();
+
+            if (!isNewPasswordValid || !isConfirmPasswordValid) {
+                return;
+            }
+
+            if (!verifiedUserId) {
+                confirmPasswordError.textContent = 'Please verify your identity first';
+                confirmPasswordError.classList.add('show');
+                return;
+            }
+
+            // Disable button and show loading
+            resetPasswordButton.disabled = true;
+            const originalButtonText = resetPasswordButton.textContent;
+            resetPasswordButton.textContent = 'Resetting...';
+
+            try {
+                // Make password reset API call
+                const response = await fetch('/api/forgot-password/reset', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        userId: verifiedUserId,
+                        newPassword: newPasswordInput.value.trim()
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Show success message and redirect
+                    alert(data.message || 'Password reset successfully! Redirecting to login...');
+                    window.location.href = '/';
+                } else {
+                    // Show error
+                    confirmPasswordError.textContent = data.message || 'Password reset failed';
+                    confirmPasswordError.classList.add('show');
+                    
+                    // Re-enable button
+                    resetPasswordButton.disabled = false;
+                    resetPasswordButton.textContent = originalButtonText;
+                }
+            } catch (error) {
+                console.error('Reset password error:', error);
+                confirmPasswordError.textContent = 'An error occurred. Please try again.';
+                confirmPasswordError.classList.add('show');
+                
+                // Re-enable button
+                resetPasswordButton.disabled = false;
+                resetPasswordButton.textContent = originalButtonText;
+            }
         });
     </script>
 </body>

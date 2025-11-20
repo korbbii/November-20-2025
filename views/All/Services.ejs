@@ -1,0 +1,2632 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MotorTrade | Services</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .modal-scroll::-webkit-scrollbar {
+        display: none;
+      }
+      .modal-scroll {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .step-indicator {
+        position: relative;
+      }
+      .step-indicator .step-number,
+      .step-indicator .step-check {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .step-indicator .step-check {
+        display: none;
+      }
+      .step-indicator.completed .step-number {
+        display: none;
+      }
+      .step-indicator.completed .step-check {
+        display: block;
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              inter: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              primary: '#3056D3',
+              accent: '#80CAEE',
+              success: '#10B981',
+              danger: '#F87171',
+              warning: '#F59E0B',
+              slate: {
+                950: '#0B1445',
+              },
+            },
+            boxShadow: {
+              card: '0 10px 40px rgba(15,23,42,0.08)',
+            },
+          },
+        },
+      };
+    </script>
+</head>
+<body class="font-inter bg-white text-slate-800 min-h-full">
+  <div class="min-h-screen bg-white lg:pl-72">
+    <% if (typeof sidebarType !== 'undefined' && sidebarType === 'staff') { %>
+      <%- include('../../components/Staff/Staff-sidebar'); %>
+    <% } else { %>
+      <%- include('../../components/Admin/Admin-sidebar'); %>
+    <% } %>
+
+    <!-- Mobile top bar -->
+    <div class="sticky top-0 z-20 flex items-center justify-between border-b bg-white px-4 py-3 shadow-sm lg:hidden">
+      <button class="rounded-xl border border-slate-200 p-2" data-sidebar-toggle>
+        <svg class="h-6 w-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <div>
+        <p class="text-sm font-semibold text-slate-500">MotoParts</p>
+        <p class="text-lg font-semibold text-slate-900">Services</p>
+      </div>
+      <div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-600">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </svg>
+      </div>
+    </div>
+
+    <main class="px-4 py-8 sm:px-6 lg:px-10">
+      <header class="hidden items-center justify-between rounded-3xl bg-white px-6 py-5 shadow-card lg:flex">
+        <div class="flex flex-1 items-center">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">Services</h1>
+            <p class="text-sm text-slate-500 mt-0.5">Manage motorcycle services and service records</p>
+          </div>
+        </div>
+        <button
+          onclick="openNewServiceModal()"
+          class="flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary/90 transition-colors"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          New Service Record
+        </button>
+      </header>
+
+      <!-- Mobile Add Button -->
+      <div class="mt-4 lg:hidden">
+        <button
+          onclick="openNewServiceModal()"
+          class="w-full flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary/90 transition-colors"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          New Service Record
+        </button>
+      </div>
+
+      <!-- Services Table -->
+      <section class="mt-8">
+        <article class="rounded-3xl bg-white p-6 shadow-card">
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead>
+                <tr class="border-b border-slate-200">
+                  <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Customer</th>
+                  <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Motorcycle</th>
+                  <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Item</th>
+                  <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Type</th>
+                  <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Date</th>
+                  <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Status</th>
+                  <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="services-table-body">
+                <!-- Dynamic rows will be inserted here -->
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div id="sidebar-overlay" class="fixed inset-0 z-20 bg-slate-900/40 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden"></div>
+  <script src="/js/main.js"></script>
+  <%- include('../../components/Loaders'); %>
+  <%- include('../../components/Sidemodals'); %>
+  <script>
+    // Constants
+    const serviceBaseEndpoint = "<%= sidebarType === 'staff' ? '/api/staff/services' : '/api/admin/services' %>";
+    const dateFormatter = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    
+    // State
+    let servicesCache = [];
+    let currentServiceId = null;
+    let serviceCurrentStep = 1;
+    const serviceTotalSteps = 5;
+    let itemsCache = [];
+    let selectedItems = []; // Array of {id, name, price, quantity}
+    let currentItemsModalType = 'new'; // 'new' or 'edit'
+
+    // Utility Functions
+    function formatCurrency(value = 0) {
+      const numeric = Number(value) || 0;
+      return `₱${numeric.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    // Phone number formatting function
+    function formatPhoneNumber(value) {
+      // Remove all non-digit characters
+      let digits = value.replace(/\D/g, '');
+      
+      // If starts with 0, replace with 9
+      if (digits.length > 0 && digits[0] === '0') {
+        digits = '9' + digits.substring(1);
+      }
+      
+      // If starts with 63, remove it (we'll add +63 in formatting)
+      if (digits.startsWith('63')) {
+        digits = digits.substring(2);
+      }
+      
+      // Limit to 10 digits (after removing country code)
+      digits = digits.substring(0, 10);
+      
+      // Format: +63 XXX XXXX XXX
+      if (digits.length === 0) {
+        return '';
+      } else if (digits.length <= 3) {
+        return `+63 ${digits}`;
+      } else if (digits.length <= 7) {
+        return `+63 ${digits.substring(0, 3)} ${digits.substring(3)}`;
+      } else {
+        return `+63 ${digits.substring(0, 3)} ${digits.substring(3, 7)} ${digits.substring(7)}`;
+      }
+    }
+
+    // Phone input handler
+    function handlePhoneInput(input) {
+      const cursorPosition = input.selectionStart;
+      const oldValue = input.value;
+      
+      // Format the phone number
+      const formatted = formatPhoneNumber(input.value);
+      input.value = formatted;
+      
+      // Calculate new cursor position
+      // Count digits before cursor in old value
+      const digitsBeforeCursor = oldValue.substring(0, cursorPosition).replace(/\D/g, '').length;
+      
+      // Find position in formatted string with same number of digits
+      let newCursorPosition = 4; // Start after "+63 "
+      let digitCount = 0;
+      
+      for (let i = 4; i < formatted.length && digitCount < digitsBeforeCursor; i++) {
+        if (/\d/.test(formatted[i])) {
+          digitCount++;
+        }
+        newCursorPosition = i + 1;
+      }
+      
+      // Ensure cursor doesn't go beyond the formatted string
+      if (newCursorPosition > formatted.length) newCursorPosition = formatted.length;
+      
+      input.setSelectionRange(newCursorPosition, newCursorPosition);
+    }
+
+    function formatDate(value) {
+      if (!value) return '—';
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? '—' : dateFormatter.format(date);
+    }
+
+    function escapeHtml(value = '') {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getInitials(name = '') {
+      return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2) || '??';
+    }
+
+    function getStatusColor(status) {
+      const colors = {
+        pending: { bg: 'bg-warning/10', text: 'text-warning', arrow: '%23F59E0B' },
+        done: { bg: 'bg-success/10', text: 'text-success', arrow: '%2310B981' },
+        released: { bg: 'bg-primary/10', text: 'text-primary', arrow: '%233056D3' }
+      };
+      return colors[status] || colors.pending;
+    }
+
+    function formatServiceType(type) {
+      if (!type) return '—';
+      return type.charAt(0).toUpperCase() + type.slice(1);
+    }
+
+    function getServiceTypeColor(type) {
+      const colors = {
+        repair: { bg: 'bg-blue-100', text: 'text-blue-700' },
+        maintenance: { bg: 'bg-green-100', text: 'text-green-700' },
+        restoration: { bg: 'bg-purple-100', text: 'text-purple-700' }
+      };
+      return colors[type] || { bg: 'bg-slate-100', text: 'text-slate-700' };
+    }
+
+    async function fetchJSON(url, options = {}) {
+      const config = { credentials: 'same-origin', ...options };
+      if (config.body && !(config.body instanceof FormData)) {
+        config.body = JSON.stringify(config.body);
+        config.headers = { 'Content-Type': 'application/json', ...(config.headers || {}) };
+      }
+      const response = await fetch(url, config);
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.success === false) {
+        throw new Error(data.message || 'Request failed');
+      }
+      return data;
+    }
+
+    // Table Loading Functions
+    function showServicesTableSkeleton() {
+      if (typeof showTableSkeleton === 'function') {
+        showTableSkeleton('services-table-body', 6, 6);
+      } else {
+        setTableMessage('Loading services...');
+      }
+    }
+
+    function hideServicesTableSkeleton() {
+      if (typeof hideTableSkeleton === 'function') {
+        hideTableSkeleton('services-table-body');
+      }
+    }
+
+    function setTableMessage(message = 'No services found.') {
+      hideServicesTableSkeleton();
+      const tbody = document.getElementById('services-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="7" class="py-8 text-center text-sm text-slate-500">${message}</td>
+        </tr>
+      `;
+    }
+
+    async function loadServices() {
+      showServicesTableSkeleton();
+      try {
+        const result = await fetchJSON(`${serviceBaseEndpoint}`);
+        servicesCache = Array.isArray(result.data) ? result.data : [];
+        renderServicesTable(servicesCache);
+      } catch (error) {
+        console.error('Failed to load services:', error);
+        setTableMessage('Failed to load services.');
+        if (typeof showErrorModal === 'function') {
+          showErrorModal(error.message || 'Failed to load services.');
+        }
+      }
+    }
+
+    function renderServicesTable(services = []) {
+      hideServicesTableSkeleton();
+      const tbody = document.getElementById('services-table-body');
+      if (!tbody) return;
+      if (!services.length) {
+        setTableMessage('No services found.');
+        return;
+      }
+      tbody.innerHTML = services.map(createServiceRow).join('');
+      // Initialize status styles
+      document.querySelectorAll('.status-select').forEach(select => {
+        updateStatusStyle(select);
+      });
+    }
+
+    function createServiceRow(service) {
+      const id = service.id;
+      const customerName = service.customer?.name || 'Unknown Customer';
+      const customerContact = service.customer?.contact || '—';
+      const motorcycleBrand = service.motorcycle?.brand || '—';
+      const motorcycleModel = service.motorcycle?.model || '';
+      const motorcyclePlate = service.motorcycle?.plateNumber || '';
+      const items = service.item || service.serviceDetails?.itemsUsed || '—';
+      const itemCount = items.split(',').length;
+      const serviceType = service.service_type || 'repair';
+      const serviceTypeFormatted = formatServiceType(serviceType);
+      const serviceTypeColor = getServiceTypeColor(serviceType);
+      const date = formatDate(service.createdAt || service.date);
+      const status = service.status || 'pending';
+      const statusColor = getStatusColor(status);
+      const initials = getInitials(customerName);
+
+      return `
+        <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <span class="text-sm font-semibold">${escapeHtml(initials)}</span>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-slate-900">${escapeHtml(customerName)}</p>
+                <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(customerContact)}</p>
+              </div>
+            </div>
+          </td>
+          <td class="py-3 px-4">
+            <div>
+              <p class="text-sm font-semibold text-slate-900">${escapeHtml(motorcycleBrand)} ${escapeHtml(motorcycleModel)}</p>
+              <p class="text-xs text-slate-500">${escapeHtml(motorcyclePlate)}</p>
+            </div>
+          </td>
+          <td class="py-3 px-4">
+            <div class="max-w-xs">
+              <p class="text-sm text-slate-900">${escapeHtml(items)}</p>
+              <p class="text-xs text-slate-500">${itemCount} item${itemCount !== 1 ? 's' : ''}</p>
+            </div>
+          </td>
+          <td class="py-3 px-4">
+            <span class="inline-flex items-center rounded-lg ${serviceTypeColor.bg} px-2.5 py-1 text-xs font-semibold ${serviceTypeColor.text}">
+              ${escapeHtml(serviceTypeFormatted)}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-sm text-slate-600">${date}</td>
+          <td class="py-3 px-4">
+            <select onchange="updateStatus(${id}, this.value); updateStatusStyle(this);" id="status-${id}" class="status-select rounded-xl border border-slate-200 ${statusColor.bg} px-3 py-1.5 text-xs font-semibold ${statusColor.text} focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent shadow-sm appearance-none cursor-pointer" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'${statusColor.arrow}\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.5rem center; background-repeat: no-repeat; background-size: 1.5em 1.5em; padding-right: 2.5rem;">
+              <option value="pending" ${status === 'pending' ? 'selected' : ''}>Pending</option>
+              <option value="done" ${status === 'done' ? 'selected' : ''}>Done</option>
+              <option value="released" ${status === 'released' ? 'selected' : ''}>Released</option>
+            </select>
+          </td>
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-2">
+              <button onclick="viewService(${id})" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
+              </button>
+              <button onclick="editService(${id})" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Edit">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+                <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Edit</span>
+              </button>
+              <button onclick="printService(${id})" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Print">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                </svg>
+                <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Print</span>
+              </button>
+              <button onclick="archiveService(${id})" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                </svg>
+                <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }
+
+    // Update status function
+    async function updateStatus(serviceId, status) {
+      try {
+        await fetchJSON(`${serviceBaseEndpoint}/${serviceId}/status`, {
+          method: 'PUT',
+          body: { status }
+        });
+        await loadServices();
+        if (typeof showSuccessModal === 'function') {
+          showSuccessModal('Service status updated successfully.');
+        }
+      } catch (error) {
+        console.error('Failed to update status:', error);
+        if (typeof showErrorModal === 'function') {
+          showErrorModal(error.message || 'Failed to update service status.');
+        }
+      }
+    }
+
+    // Update status dropdown style based on selected value
+    function updateStatusStyle(selectElement) {
+      const status = selectElement.value;
+      const select = selectElement;
+      
+      // Remove all status classes
+      select.classList.remove(
+        'bg-warning/10', 'text-warning',
+        'bg-success/10', 'text-success',
+        'bg-primary/10', 'text-primary'
+      );
+
+      // Add appropriate classes based on status
+      if (status === 'pending') {
+        select.classList.add('bg-warning/10', 'text-warning');
+        // Update arrow color
+        select.style.backgroundImage = "url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%23F59E0B\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E')";
+      } else if (status === 'done') {
+        select.classList.add('bg-success/10', 'text-success');
+        select.style.backgroundImage = "url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%2310B981\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E')";
+      } else if (status === 'released') {
+        select.classList.add('bg-primary/10', 'text-primary');
+        select.style.backgroundImage = "url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%233056D3\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E')";
+      }
+    }
+
+    // Get service data from cache
+    function getServiceData(id) {
+      return servicesCache.find(service => service.id === Number(id));
+    }
+
+    // View service function - explicitly attach to window for global access
+    window.viewService = async function(serviceId) {
+      try {
+        // Always fetch fresh data from API to ensure we have latest database values
+        try {
+          console.log('Fetching service from API for view...');
+          const result = await fetchJSON(`${serviceBaseEndpoint}/${serviceId}`);
+          if (!result.success || !result.data) {
+            throw new Error(result.message || 'Failed to load service data');
+          }
+          const service = result.data;
+          console.log('Service loaded from API for view:', service);
+          
+          populateViewModal(service);
+          openViewModal();
+        } catch (error) {
+          console.error('Failed to load service:', error);
+          if (typeof showErrorModal === 'function') {
+            showErrorModal(error.message || 'Failed to load service details.');
+          }
+          return;
+        }
+      } catch (error) {
+        console.error('Error in viewService:', error);
+        if (typeof showErrorModal === 'function') {
+          showErrorModal('Failed to open service details.');
+        }
+      }
+    };
+
+    function populateViewModal(service) {
+      console.log('populateViewModal called with service:', service);
+      
+      const customerName = service.customer?.name || 'Unknown Customer';
+      const customerContact = service.customer?.contact || '—';
+      const customerAddress = service.customer?.address || '—';
+      const motorcycleBrand = service.motorcycle?.brand || '—';
+      const motorcycleType = service.motorcycle?.type || '—';
+      const motorcycleModel = service.motorcycle?.model || '';
+      const motorcyclePlate = service.motorcycle?.plateNumber || '—';
+      
+      // Parse items - handle both structured format and plain names
+      let items = service.item || service.serviceDetails?.itemsUsed || '—';
+      let itemNames = items;
+      if (items && items.includes(':')) {
+        // Extract names from structured format "id:name:price,id:name:price"
+        itemNames = items.split(',').map(item => {
+          const parts = item.split(':');
+          return parts.length >= 2 ? parts[1] : item;
+        }).join(', ');
+      }
+      const itemCount = items !== '—' ? (items.includes(',') ? items.split(',').length : 1) : 0;
+      
+      const partRepaired = service.part_repaired || service.serviceDetails?.needs || '—';
+      
+      // Calculate amounts
+      const totalAmount = parseFloat(service.amount) || 0;
+      const serviceFee = parseFloat(service.service_fee) || parseFloat(service.billing?.serviceFee) || 0;
+      let itemsAmount = service.billing?.itemsAmount || 0;
+      
+      // If items amount is 0, calculate from total - serviceFee
+      if (itemsAmount === 0 && totalAmount > 0) {
+        itemsAmount = Math.max(0, totalAmount - serviceFee);
+      }
+      
+      const date = formatDate(service.createdAt || service.date);
+      const status = service.status || 'pending';
+      const statusColor = getStatusColor(status);
+      const serviceType = service.service_type || 'repair';
+      const serviceTypeFormatted = formatServiceType(serviceType);
+      const serviceTypeColor = getServiceTypeColor(serviceType);
+
+      const customerEl = document.getElementById('view-customer');
+      const phoneEl = document.getElementById('view-phone');
+      const addressEl = document.getElementById('view-address');
+      const motorcycleEl = document.getElementById('view-motorcycle');
+      const typeEl = document.getElementById('view-type');
+      const plateEl = document.getElementById('view-plate');
+      const serviceTypeEl = document.getElementById('view-service-type');
+      const itemsEl = document.getElementById('view-items');
+      const itemCountEl = document.getElementById('view-item-count');
+      const partRepairedEl = document.getElementById('view-part-repaired');
+      const itemsAmountEl = document.getElementById('view-items-amount');
+      const serviceFeeEl = document.getElementById('view-service-fee');
+      const amountEl = document.getElementById('view-amount');
+      const dateEl = document.getElementById('view-date');
+      const statusEl = document.getElementById('view-status');
+
+      if (customerEl) customerEl.textContent = customerName;
+      if (phoneEl) phoneEl.textContent = customerContact;
+      if (addressEl) addressEl.textContent = customerAddress;
+      if (motorcycleEl) motorcycleEl.textContent = `${motorcycleBrand} ${motorcycleModel}`.trim();
+      if (typeEl) typeEl.textContent = motorcycleType;
+      if (plateEl) plateEl.textContent = motorcyclePlate;
+      if (serviceTypeEl) {
+        serviceTypeEl.innerHTML = `<span class="inline-flex items-center rounded-lg ${serviceTypeColor.bg} px-2.5 py-1 text-xs font-semibold ${serviceTypeColor.text}">${escapeHtml(serviceTypeFormatted)}</span>`;
+      }
+      if (itemsEl) itemsEl.textContent = itemNames;
+      if (itemCountEl) itemCountEl.textContent = itemCount > 0 ? `${itemCount} item${itemCount !== 1 ? 's' : ''}` : '—';
+      if (partRepairedEl) partRepairedEl.textContent = partRepaired;
+      if (itemsAmountEl) itemsAmountEl.textContent = formatCurrency(itemsAmount);
+      if (serviceFeeEl) serviceFeeEl.textContent = formatCurrency(serviceFee);
+      if (amountEl) amountEl.textContent = formatCurrency(totalAmount);
+      if (dateEl) dateEl.textContent = date;
+      
+      if (statusEl) {
+        statusEl.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+        statusEl.className = `text-sm font-semibold mt-1 ${statusColor.text}`;
+      }
+    }
+
+    function openViewModal() {
+      const modal = document.getElementById('view-modal');
+      if (modal) {
+        // Ensure modal is a direct child of body for proper positioning
+        if (modal.parentElement !== document.body) {
+          document.body.appendChild(modal);
+        }
+        
+        modal.classList.remove('hidden');
+        // Force display with !important override
+        modal.style.setProperty('display', 'flex', 'important');
+        modal.style.setProperty('z-index', '11000', 'important');
+        modal.style.setProperty('position', 'fixed', 'important');
+        modal.style.setProperty('top', '0', 'important');
+        modal.style.setProperty('left', '0', 'important');
+        modal.style.setProperty('right', '0', 'important');
+        modal.style.setProperty('bottom', '0', 'important');
+        modal.style.setProperty('opacity', '1', 'important');
+        modal.style.setProperty('visibility', 'visible', 'important');
+        modal.style.setProperty('pointer-events', 'auto', 'important');
+        modal.style.setProperty('margin', '0', 'important');
+        modal.style.setProperty('padding', '1rem', 'important');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    window.closeViewModal = function() {
+      const modal = document.getElementById('view-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        // Reset inline styles
+        modal.style.removeProperty('display');
+        modal.style.removeProperty('z-index');
+        modal.style.removeProperty('position');
+        modal.style.removeProperty('top');
+        modal.style.removeProperty('left');
+        modal.style.removeProperty('right');
+        modal.style.removeProperty('bottom');
+        modal.style.removeProperty('opacity');
+        modal.style.removeProperty('visibility');
+        modal.style.removeProperty('pointer-events');
+        modal.style.removeProperty('margin');
+        modal.style.removeProperty('padding');
+        document.body.style.overflow = 'auto';
+      }
+    };
+
+    // Edit service function - explicitly attach to window for global access
+    window.editService = async function(serviceId) {
+      try {
+        console.log('editService called with ID:', serviceId);
+        currentServiceId = serviceId;
+        
+        // Always fetch fresh data from API to ensure we have latest database values
+        try {
+          console.log('Fetching service from API...');
+          const result = await fetchJSON(`${serviceBaseEndpoint}/${serviceId}`);
+          if (!result.success || !result.data) {
+            throw new Error(result.message || 'Failed to load service data');
+          }
+          const service = result.data;
+          console.log('Service loaded from API:', service);
+          console.log('Service raw values:', {
+            amount: service.amount,
+            service_fee: service.service_fee,
+            item: service.item,
+            billing: service.billing
+          });
+          
+          try {
+            // Load items cache first if not already loaded, so we can match item names
+            if (!itemsCache || itemsCache.length === 0) {
+              console.log('Loading items cache for item lookup...');
+              try {
+                const itemsResult = await fetchJSON('/api/items');
+                itemsCache = Array.isArray(itemsResult.data) ? itemsResult.data : [];
+                console.log('Items cache loaded:', itemsCache.length, 'items');
+              } catch (e) {
+                console.warn('Failed to load items cache:', e);
+                itemsCache = [];
+              }
+            }
+            
+            populateEditModal(service);
+            openEditModal();
+            console.log('Edit modal opened successfully');
+          } catch (populateError) {
+            console.error('Error populating edit modal:', populateError);
+            throw populateError;
+          }
+        } catch (error) {
+          console.error('Failed to load service:', error);
+          if (typeof showErrorModal === 'function') {
+            showErrorModal(error.message || 'Failed to load service details.');
+          }
+          return;
+        }
+      } catch (error) {
+        console.error('Error in editService:', error);
+        console.error('Error stack:', error.stack);
+        if (typeof showErrorModal === 'function') {
+          showErrorModal('Failed to open edit form: ' + (error.message || 'Unknown error'));
+        }
+      }
+    };
+
+    function populateEditModal(service) {
+      try {
+        console.log('populateEditModal called with service:', service);
+        const nameEl = document.getElementById('edit-customer-name');
+        const contactEl = document.getElementById('edit-customer-contact');
+        const addressEl = document.getElementById('edit-customer-address');
+        const brandEl = document.getElementById('edit-motorcycle-brand');
+        const typeEl = document.getElementById('edit-motorcycle-type');
+        const modelEl = document.getElementById('edit-motorcycle-model');
+        const needsEl = document.getElementById('edit-needs');
+        const itemsUsedEl = document.getElementById('edit-items-used');
+        const itemsAmountEl = document.getElementById('edit-items-amount');
+        const serviceFeeEl = document.getElementById('edit-service-fee');
+
+        if (!nameEl || !contactEl || !addressEl || !brandEl || !typeEl || !modelEl || !needsEl || !itemsUsedEl || !itemsAmountEl || !serviceFeeEl) {
+          const missing = [];
+          if (!nameEl) missing.push('edit-customer-name');
+          if (!contactEl) missing.push('edit-customer-contact');
+          if (!addressEl) missing.push('edit-customer-address');
+          if (!brandEl) missing.push('edit-motorcycle-brand');
+          if (!typeEl) missing.push('edit-motorcycle-type');
+          if (!modelEl) missing.push('edit-motorcycle-model');
+          if (!needsEl) missing.push('edit-needs');
+          if (!itemsUsedEl) missing.push('edit-items-used');
+          if (!itemsAmountEl) missing.push('edit-items-amount');
+          if (!serviceFeeEl) missing.push('edit-service-fee');
+          throw new Error('Missing required DOM elements: ' + missing.join(', '));
+        }
+
+        if (nameEl) nameEl.value = service.customer?.name || '';
+        const contactValue = service.customer?.contact || '';
+        if (contactEl) {
+          try {
+            contactEl.value = contactValue ? formatPhoneNumber(contactValue) : '';
+          } catch (e) {
+            console.warn('Error formatting phone number:', e);
+            contactEl.value = contactValue || '';
+          }
+        }
+        if (addressEl) addressEl.value = service.customer?.address || '';
+        if (brandEl) brandEl.value = service.motorcycle?.brand || '';
+        if (typeEl) typeEl.value = service.motorcycle?.type || '';
+        if (modelEl) modelEl.value = service.motorcycle?.model || '';
+        if (needsEl) needsEl.value = service.part_repaired || service.serviceDetails?.needs || '';
+        
+        // Set service type
+        const serviceType = service.service_type || 'repair';
+        const serviceTypeInput = document.querySelector(`input[name="edit-service-type"][value="${serviceType}"]`);
+        if (serviceTypeInput) {
+          serviceTypeInput.checked = true;
+        } else {
+          // Fallback to repair if service type not found
+          const repairInput = document.getElementById('edit-service-type-repair');
+          if (repairInput) repairInput.checked = true;
+        }
+        
+        // Parse items used - could be comma-separated names or stored format
+        const itemsUsed = service.item || service.serviceDetails?.itemsUsed || '';
+        console.log('Items used from service:', itemsUsed);
+        
+        // Get raw values from service object (these come directly from database)
+        const totalAmount = parseFloat(service.amount) || 0;
+        const serviceFee = parseFloat(service.service_fee) || parseFloat(service.billing?.serviceFee) || 0;
+        let calculatedItemsAmount = 0;
+        
+        console.log('Calculating items amount:', {
+          totalAmount,
+          serviceFee,
+          itemsUsed,
+          billingItemsAmount: service.billing?.itemsAmount
+        });
+        
+        // Process items - convert names to structured format if needed
+        let processedItemsString = itemsUsed;
+        selectedItems = [];
+        
+        if (itemsUsed) {
+          // If items are in structured format "id:name:price,id:name:price", parse it
+          if (itemsUsed.includes(':')) {
+            const items = itemsUsed.split(',').filter(Boolean);
+            selectedItems = items.map(item => {
+              const parts = item.split(':');
+              if (parts.length >= 3) {
+                return {
+                  id: parseInt(parts[0]) || 0,
+                  name: parts[1] || '',
+                  price: parseFloat(parts[2]) || 0
+                };
+              }
+              return null;
+            }).filter(Boolean);
+            
+            calculatedItemsAmount = selectedItems.reduce((sum, item) => sum + (item.price || 0), 0);
+            console.log('Parsed structured format, items:', selectedItems, 'total:', calculatedItemsAmount);
+          } else {
+            // Items are just names - need to look them up or use calculated amount
+            // Split by comma to get individual item names
+            const itemNames = itemsUsed.split(',').map(name => name.trim()).filter(Boolean);
+            console.log('Items are names only:', itemNames);
+            
+            // Try to find items in cache if available
+            if (itemsCache && itemsCache.length > 0) {
+              selectedItems = itemNames.map(name => {
+                const foundItem = itemsCache.find(item => 
+                  item.name && item.name.toLowerCase() === name.toLowerCase()
+                );
+                if (foundItem) {
+                  return {
+                    id: foundItem.id,
+                    name: foundItem.name,
+                    price: parseFloat(foundItem.price) || 0
+                  };
+                }
+                // If not found, create a placeholder
+                return {
+                  id: 0,
+                  name: name,
+                  price: 0
+                };
+              });
+              
+              calculatedItemsAmount = selectedItems.reduce((sum, item) => sum + (item.price || 0), 0);
+              console.log('Found items in cache:', selectedItems, 'total:', calculatedItemsAmount);
+            } else {
+              // If cache not available, create items with calculated price per item
+              const itemCount = itemNames.length;
+              calculatedItemsAmount = Math.max(0, totalAmount - serviceFee);
+              const pricePerItem = itemCount > 0 ? calculatedItemsAmount / itemCount : 0;
+              
+              selectedItems = itemNames.map(name => ({
+                id: 0,
+                name: name,
+                price: pricePerItem
+              }));
+              console.log('Created items with calculated price:', selectedItems);
+            }
+            
+            // Convert to structured format for storage
+            processedItemsString = selectedItems.map(item => 
+              `${item.id}:${item.name}:${item.price}`
+            ).join(',');
+            console.log('Converted to structured format:', processedItemsString);
+          }
+        }
+        
+        // Use billing.itemsAmount if it's greater than 0 and we couldn't calculate from items
+        if (calculatedItemsAmount === 0 && service.billing?.itemsAmount > 0) {
+          calculatedItemsAmount = service.billing.itemsAmount;
+          console.log('Using billing.itemsAmount:', calculatedItemsAmount);
+        }
+        
+        // Set the processed items string to the hidden input
+        if (itemsUsedEl && processedItemsString) {
+          itemsUsedEl.value = processedItemsString;
+          console.log('Set edit-items-used to:', processedItemsString);
+        }
+        
+        if (itemsAmountEl) {
+          itemsAmountEl.value = calculatedItemsAmount.toFixed(2);
+          console.log('Set items amount to:', calculatedItemsAmount.toFixed(2));
+        }
+        
+        // Get service fee from database
+        if (serviceFeeEl) {
+          serviceFeeEl.value = serviceFee.toFixed(2);
+          console.log('Set service fee to:', serviceFee.toFixed(2));
+        }
+        
+        try {
+          updateEditBillingTotal();
+        } catch (e) {
+          console.warn('Error updating edit billing total:', e);
+        }
+        
+        // Update selected items preview
+        try {
+          // Set the modal type to 'edit' before rendering
+          const previousType = currentItemsModalType;
+          currentItemsModalType = 'edit';
+          renderSelectedItemsPreview();
+          // Restore previous type if it existed
+          if (previousType !== undefined) {
+            currentItemsModalType = previousType;
+          }
+          console.log('Rendered selected items preview, items count:', selectedItems.length);
+        } catch (e) {
+          console.warn('Error rendering selected items preview:', e);
+        }
+        
+        console.log('populateEditModal completed successfully');
+      } catch (error) {
+        console.error('Error in populateEditModal:', error);
+        throw error;
+      }
+    }
+
+    function openEditModal() {
+      const modal = document.getElementById('edit-modal');
+      if (modal) {
+        console.log('Opening edit modal, current classes:', modal.className);
+        console.log('Modal parent:', modal.parentElement?.tagName, modal.parentElement?.className);
+        
+        // Ensure modal is a direct child of body for proper positioning
+        if (modal.parentElement !== document.body) {
+          console.log('Moving modal to body...');
+          document.body.appendChild(modal);
+        }
+        
+        // Check parent elements for overflow or positioning issues
+        let parent = modal.parentElement;
+        let depth = 0;
+        while (parent && depth < 5) {
+          const parentStyles = window.getComputedStyle(parent);
+          console.log(`Parent ${depth} (${parent.tagName}):`, {
+            overflow: parentStyles.overflow,
+            position: parentStyles.position,
+            zIndex: parentStyles.zIndex,
+            display: parentStyles.display
+          });
+          parent = parent.parentElement;
+          depth++;
+        }
+        
+        // Check modal's bounding box
+        const rect = modal.getBoundingClientRect();
+        console.log('Modal bounding box before opening:', {
+          top: rect.top,
+          left: rect.left,
+          width: rect.width,
+          height: rect.height,
+          visible: rect.width > 0 && rect.height > 0
+        });
+        
+        modal.classList.remove('hidden');
+        // Force display with !important override
+        modal.style.setProperty('display', 'flex', 'important');
+        modal.style.setProperty('z-index', '11000', 'important'); // Match side modals
+        modal.style.setProperty('position', 'fixed', 'important');
+        modal.style.setProperty('top', '0', 'important');
+        modal.style.setProperty('left', '0', 'important');
+        modal.style.setProperty('right', '0', 'important');
+        modal.style.setProperty('bottom', '0', 'important');
+        modal.style.setProperty('opacity', '1', 'important');
+        modal.style.setProperty('visibility', 'visible', 'important');
+        modal.style.setProperty('pointer-events', 'auto', 'important');
+        modal.style.setProperty('margin', '0', 'important');
+        modal.style.setProperty('padding', '1rem', 'important');
+        document.body.style.overflow = 'hidden';
+        
+        console.log('Edit modal opened, new classes:', modal.className);
+        const computed = window.getComputedStyle(modal);
+        console.log('Modal computed styles:', {
+          display: computed.display,
+          zIndex: computed.zIndex,
+          visibility: computed.visibility,
+          opacity: computed.opacity,
+          position: computed.position,
+          top: computed.top,
+          left: computed.left,
+          right: computed.right,
+          bottom: computed.bottom,
+          width: computed.width,
+          height: computed.height,
+          margin: computed.margin
+        });
+        
+        // Check bounding box after opening
+        setTimeout(() => {
+          const newRect = modal.getBoundingClientRect();
+          console.log('Modal bounding box after opening:', {
+            top: newRect.top,
+            left: newRect.left,
+            width: newRect.width,
+            height: newRect.height,
+            visible: newRect.width > 0 && newRect.height > 0,
+            viewportWidth: window.innerWidth,
+            viewportHeight: window.innerHeight,
+            isInViewport: newRect.top >= 0 && newRect.left >= 0 && 
+                         newRect.bottom <= window.innerHeight && 
+                         newRect.right <= window.innerWidth
+          });
+          
+          // Also check if modal is actually visible on screen
+          const centerX = newRect.left + newRect.width / 2;
+          const centerY = newRect.top + newRect.height / 2;
+          const centerElement = document.elementFromPoint(centerX, centerY);
+          console.log('Element at modal center:', centerElement?.tagName, centerElement?.id, centerElement?.className);
+          
+          if (newRect.width === 0 || newRect.height === 0) {
+            console.error('Modal has zero dimensions!');
+          }
+          if (newRect.top < 0 || newRect.left < 0 || newRect.top > window.innerHeight || newRect.left > window.innerWidth) {
+            console.error('Modal is positioned off-screen!');
+          }
+          if (centerElement !== modal && !modal.contains(centerElement)) {
+            console.warn('Modal center is covered by another element:', centerElement);
+          }
+        }, 100);
+      } else {
+        console.error('Edit modal element not found!');
+      }
+    }
+
+    window.closeEditModal = function() {
+      const modal = document.getElementById('edit-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        // Reset inline styles
+        modal.style.removeProperty('display');
+        modal.style.removeProperty('z-index');
+        modal.style.removeProperty('position');
+        modal.style.removeProperty('top');
+        modal.style.removeProperty('left');
+        modal.style.removeProperty('right');
+        modal.style.removeProperty('bottom');
+        modal.style.removeProperty('opacity');
+        modal.style.removeProperty('visibility');
+        modal.style.removeProperty('pointer-events');
+        modal.style.removeProperty('margin');
+        modal.style.removeProperty('padding');
+        document.body.style.overflow = 'auto';
+        currentServiceId = null;
+      }
+    };
+
+    // Archive service function - explicitly attach to window for global access
+    window.archiveService = function(serviceId) {
+      try {
+        currentServiceId = serviceId;
+        const service = getServiceData(serviceId);
+        if (service) {
+          const customerName = service.customer?.name || 'this service';
+          const archiveNameElement = document.getElementById('archive-service-name');
+          if (archiveNameElement) {
+            archiveNameElement.textContent = customerName;
+          }
+        }
+        openArchiveModal();
+      } catch (error) {
+        console.error('Error in archiveService:', error);
+        if (typeof showErrorModal === 'function') {
+          showErrorModal('Failed to open archive confirmation.');
+        }
+      }
+    };
+
+    function openArchiveModal() {
+      const modal = document.getElementById('archive-modal');
+      if (modal) {
+        // Ensure modal is a direct child of body for proper positioning
+        if (modal.parentElement !== document.body) {
+          document.body.appendChild(modal);
+        }
+        
+        modal.classList.remove('hidden');
+        // Force display with !important override
+        modal.style.setProperty('display', 'flex', 'important');
+        modal.style.setProperty('z-index', '11000', 'important');
+        modal.style.setProperty('position', 'fixed', 'important');
+        modal.style.setProperty('top', '0', 'important');
+        modal.style.setProperty('left', '0', 'important');
+        modal.style.setProperty('right', '0', 'important');
+        modal.style.setProperty('bottom', '0', 'important');
+        modal.style.setProperty('opacity', '1', 'important');
+        modal.style.setProperty('visibility', 'visible', 'important');
+        modal.style.setProperty('pointer-events', 'auto', 'important');
+        modal.style.setProperty('margin', '0', 'important');
+        modal.style.setProperty('padding', '1rem', 'important');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    window.closeArchiveModal = function() {
+      const modal = document.getElementById('archive-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        // Reset inline styles
+        modal.style.removeProperty('display');
+        modal.style.removeProperty('z-index');
+        modal.style.removeProperty('position');
+        modal.style.removeProperty('top');
+        modal.style.removeProperty('left');
+        modal.style.removeProperty('right');
+        modal.style.removeProperty('bottom');
+        modal.style.removeProperty('opacity');
+        modal.style.removeProperty('visibility');
+        modal.style.removeProperty('pointer-events');
+        modal.style.removeProperty('margin');
+        modal.style.removeProperty('padding');
+        document.body.style.overflow = 'auto';
+        currentServiceId = null;
+      }
+    };
+
+    async function confirmArchive() {
+      if (!currentServiceId) return;
+      try {
+        await fetchJSON(`${serviceBaseEndpoint}/${currentServiceId}/archive`, {
+          method: 'POST'
+        });
+        closeArchiveModal();
+        await loadServices();
+        if (typeof showSuccessModal === 'function') {
+          showSuccessModal('Service archived successfully.');
+        }
+        currentServiceId = null;
+      } catch (error) {
+        console.error('Failed to archive service:', error);
+        if (typeof showErrorModal === 'function') {
+          showErrorModal(error.message || 'Failed to archive service.');
+        }
+      }
+    }
+
+    // Print service function - explicitly attach to window for global access
+    window.printService = function(serviceId) {
+      try {
+        // Open print page in new window
+        window.open(`/print/service/${serviceId}`, '_blank');
+      } catch (error) {
+        console.error('Error in printService:', error);
+        if (typeof showErrorModal === 'function') {
+          showErrorModal('Failed to open print page.');
+        }
+      }
+    };
+
+    // Update modal title based on service type
+    function updateServiceModalTitle() {
+      const titleEl = document.getElementById('service-modal-title');
+      if (!titleEl) return;
+      
+      const form = document.getElementById('new-service-form');
+      if (!form) return;
+      
+      const serviceTypeInput = form.querySelector('input[name="service-type"]:checked');
+      const serviceType = serviceTypeInput ? serviceTypeInput.value : 'repair';
+      
+      const titles = {
+        repair: 'New Repair Record',
+        maintenance: 'New Maintenance Record',
+        restoration: 'New Restoration Record'
+      };
+      
+      titleEl.textContent = titles[serviceType] || 'New Service Record';
+    }
+
+    // New Service Modal Functions
+    function openNewServiceModal() {
+      currentServiceId = null;
+      serviceCurrentStep = 1;
+      selectedItems = []; // Reset selected items
+      const form = document.getElementById('new-service-form');
+      if (form) form.reset();
+      renderSelectedItemsPreview(); // Clear preview
+      updateBillingTotal();
+      toggleServiceStepButtons();
+      updateServiceProgressIndicators();
+      clearServiceErrors();
+      updateServiceModalTitle(); // Update title based on default selection
+      const modal = document.getElementById('new-service-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        showServiceStep(1);
+      }
+    }
+
+    function closeNewServiceModal(resetForm = true) {
+      const modal = document.getElementById('new-service-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      }
+      if (resetForm) {
+        const form = document.getElementById('new-service-form');
+        if (form) form.reset();
+        serviceCurrentStep = 1;
+        updateBillingTotal();
+        toggleServiceStepButtons();
+        updateServiceProgressIndicators();
+        clearServiceErrors();
+      }
+    }
+
+    function clearServiceErrors() {
+      const messages = document.querySelectorAll('.service-error');
+      messages.forEach(msg => {
+        msg.classList.add('hidden');
+      });
+      const fields = document.querySelectorAll('.service-required');
+      fields.forEach(field => {
+        field.classList.remove('border-danger');
+      });
+    }
+
+    function openServiceConfirmationModal() {
+      const modal = document.getElementById('service-confirmation-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeServiceConfirmationModal() {
+      const modal = document.getElementById('service-confirmation-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    function showServiceStep(step) {
+      serviceCurrentStep = step;
+      const steps = document.querySelectorAll('.service-form-step');
+      steps.forEach(container => {
+        const containerStep = Number(container.dataset.step);
+        container.classList.toggle('hidden', containerStep !== step);
+      });
+
+      updateServiceProgressIndicators();
+      toggleServiceStepButtons();
+    }
+
+    function updateServiceProgressIndicators() {
+      const indicators = document.querySelectorAll('.service-progress-indicator');
+      const progressBars = document.querySelectorAll('.service-progress-bar');
+
+      indicators.forEach(indicator => {
+        const step = Number(indicator.dataset.step);
+        indicator.classList.remove('bg-primary', 'text-white', 'bg-slate-200', 'text-slate-600', 'completed');
+        if (step < serviceCurrentStep) {
+          indicator.classList.add('bg-primary', 'text-white', 'completed');
+        } else if (step === serviceCurrentStep) {
+          indicator.classList.add('bg-primary', 'text-white');
+        } else {
+          indicator.classList.add('bg-slate-200', 'text-slate-600');
+        }
+      });
+
+      progressBars.forEach(bar => {
+        const stepIndex = Number(bar.dataset.progressStep);
+        if (serviceCurrentStep > stepIndex) {
+          bar.style.width = '100%';
+        } else {
+          bar.style.width = '0%';
+        }
+      });
+    }
+
+    function toggleServiceStepButtons() {
+      const prevBtn = document.getElementById('service-prev-btn');
+      const nextBtn = document.getElementById('service-next-btn');
+      const submitBtn = document.getElementById('service-submit-btn');
+
+      if (!prevBtn || !nextBtn || !submitBtn) return;
+
+      if (serviceCurrentStep === 1) {
+        prevBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        prevBtn.disabled = true;
+      } else {
+        prevBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        prevBtn.disabled = false;
+      }
+
+      if (serviceCurrentStep === serviceTotalSteps) {
+        nextBtn.classList.add('hidden');
+        submitBtn.classList.remove('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+        submitBtn.classList.add('hidden');
+      }
+    }
+
+    function validateServiceStep(step) {
+      clearServiceErrors();
+      let isValid = true;
+      const stepContainer = document.querySelector(`.service-form-step[data-step="${step}"]`);
+      if (!stepContainer) return true;
+
+      // Special validation for step 1 (Service Type) - check radio selection
+      if (step === 1) {
+        const serviceTypeInput = stepContainer.querySelector('input[name="service-type"]:checked');
+        if (!serviceTypeInput) {
+          isValid = false;
+          const errors = stepContainer.querySelectorAll('.service-error');
+          errors.forEach(error => {
+            error.classList.remove('hidden');
+          });
+        } else {
+          const errors = stepContainer.querySelectorAll('.service-error');
+          errors.forEach(error => {
+            error.classList.add('hidden');
+          });
+        }
+      }
+
+      // Special validation for step 4 (Service Details) - check selectedItems array
+      if (step === 4) {
+        const itemsUsedInput = document.getElementById('service-items-used');
+        const itemsInputGroup = itemsUsedInput?.closest('.service-input-group');
+        const itemsButton = itemsInputGroup?.querySelector('button[onclick*="openItemsSelectionModal"]');
+        
+        if (!selectedItems || selectedItems.length === 0) {
+          isValid = false;
+          if (itemsUsedInput) {
+            itemsUsedInput.classList.add('border-danger');
+          }
+          if (itemsButton) {
+            itemsButton.classList.add('border-danger');
+          }
+          const error = itemsInputGroup?.querySelector('.service-error');
+          if (error) {
+            error.classList.remove('hidden');
+          }
+        } else {
+          // Update hidden input when items are selected
+          if (itemsUsedInput) {
+            itemsUsedInput.value = selectedItems.map(item => `${item.id}:${item.name}:${item.price}`).join(',');
+            itemsUsedInput.classList.remove('border-danger');
+          }
+          if (itemsButton) {
+            itemsButton.classList.remove('border-danger');
+          }
+          const error = itemsInputGroup?.querySelector('.service-error');
+          if (error) {
+            error.classList.add('hidden');
+          }
+        }
+      }
+
+      stepContainer.querySelectorAll('.service-required').forEach(field => {
+        // Skip the hidden items-used field as we handle it separately above
+        if (field.id === 'service-items-used') return;
+        
+        // Skip the items selection button - it's handled by checking selectedItems array
+        if (field.type === 'button') {
+          const onclickAttr = field.getAttribute('onclick');
+          if (onclickAttr && onclickAttr.includes('openItemsSelectionModal')) {
+            return;
+          }
+        }
+        
+        const value = field.type === 'number' ? field.value : field.value?.trim();
+        if (!value) {
+          isValid = false;
+          field.classList.add('border-danger');
+          const error = field.closest('.service-input-group')?.querySelector('.service-error');
+          if (error) {
+            error.classList.remove('hidden');
+          }
+        }
+      });
+
+      return isValid;
+    }
+
+    function nextServiceStep() {
+      if (serviceCurrentStep >= serviceTotalSteps) return;
+      const valid = validateServiceStep(serviceCurrentStep);
+      if (!valid) return;
+      showServiceStep(serviceCurrentStep + 1);
+    }
+
+    function prevServiceStep() {
+      if (serviceCurrentStep <= 1) return;
+      showServiceStep(serviceCurrentStep - 1);
+    }
+
+    function formatCurrency(value = 0) {
+      const numeric = Number(value) || 0;
+      return `₱${numeric.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function calculateItemsAmount() {
+      const total = selectedItems.reduce((sum, item) => {
+        return sum + (parseFloat(item.price) || 0);
+      }, 0);
+      
+      const itemsAmountInput = document.getElementById('service-items-amount');
+      if (itemsAmountInput) {
+        itemsAmountInput.value = total.toFixed(2);
+      }
+      
+      updateBillingTotal();
+    }
+
+    function updateBillingTotal() {
+      const itemsAmount = parseFloat(document.getElementById('service-items-amount')?.value) || 0;
+      const serviceFee = parseFloat(document.getElementById('service-fee')?.value) || 0;
+      const total = itemsAmount + serviceFee;
+      const totalDisplay = document.getElementById('service-total-display');
+      const totalInput = document.getElementById('service-total-amount');
+      if (totalDisplay) {
+        totalDisplay.textContent = formatCurrency(total);
+      }
+      if (totalInput) {
+        totalInput.value = total.toFixed(2);
+      }
+    }
+
+    // Items Selection Modal Functions
+    async function openItemsSelectionModal(type = 'new') {
+      currentItemsModalType = type;
+      selectedItems = type === 'edit' ? getEditSelectedItems() : getNewSelectedItems();
+      const modal = document.getElementById('items-selection-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        await loadItemsForSelection();
+        renderSelectedItemsPreview();
+      }
+    }
+
+    function closeItemsSelectionModal() {
+      const modal = document.getElementById('items-selection-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    function getNewSelectedItems() {
+      const itemsUsed = document.getElementById('service-items-used')?.value || '';
+      if (!itemsUsed) return [];
+      
+      // Parse from stored format: "id:name:price,id:name:price"
+      return itemsUsed.split(',').filter(Boolean).map(item => {
+        const [id, name, price] = item.split(':');
+        return { id: parseInt(id), name, price: parseFloat(price) || 0 };
+      });
+    }
+
+    function getEditSelectedItems() {
+      const itemsUsed = document.getElementById('edit-items-used')?.value || '';
+      if (!itemsUsed) return [];
+      
+      // Parse from stored format: "id:name:price,id:name:price"
+      return itemsUsed.split(',').filter(Boolean).map(item => {
+        const [id, name, price] = item.split(':');
+        return { id: parseInt(id), name, price: parseFloat(price) || 0 };
+      });
+    }
+
+
+    async function loadItemsForSelection() {
+      try {
+        const result = await fetchJSON('/api/items');
+        itemsCache = Array.isArray(result.data) ? result.data : [];
+        renderItemsList();
+      } catch (error) {
+        console.error('Failed to load items:', error);
+        const itemsList = document.getElementById('items-selection-list');
+        if (itemsList) {
+          itemsList.innerHTML = '<div class="text-center py-8 text-sm text-slate-500">Failed to load items.</div>';
+        }
+      }
+    }
+
+    function renderItemsList() {
+      const itemsList = document.getElementById('items-selection-list');
+      const searchQuery = document.getElementById('items-search-input')?.value?.toLowerCase() || '';
+      
+      if (!itemsList) return;
+      
+      const filteredItems = itemsCache.filter(item => {
+        const name = (item.name || '').toLowerCase();
+        const type = (item.type || '').toLowerCase();
+        return name.includes(searchQuery) || type.includes(searchQuery);
+      });
+      
+      if (filteredItems.length === 0) {
+        itemsList.innerHTML = '<div class="text-center py-8 text-sm text-slate-500">No items found.</div>';
+        return;
+      }
+      
+      itemsList.innerHTML = filteredItems.map(item => {
+        const isSelected = selectedItems.some(selected => selected.id === item.id);
+        return `
+          <label class="flex items-center gap-3 p-3 rounded-lg border ${isSelected ? 'border-primary bg-primary/5' : 'border-slate-200 hover:bg-slate-50'} cursor-pointer transition-colors">
+            <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleItemSelection(${item.id}, '${escapeHtml(item.name)}', ${item.price || 0})" class="rounded border-slate-300 text-primary focus:ring-primary">
+            <div class="flex-1">
+              <p class="text-sm font-semibold text-slate-900">${escapeHtml(item.name)}</p>
+              <p class="text-xs text-slate-500">${escapeHtml(item.type || 'Uncategorized')} • ${formatCurrency(item.price || 0)}</p>
+            </div>
+            <div class="text-sm font-semibold text-slate-900">${formatCurrency(item.price || 0)}</div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleItemSelection(itemId, itemName, itemPrice) {
+      const index = selectedItems.findIndex(item => item.id === itemId);
+      
+      if (index >= 0) {
+        selectedItems.splice(index, 1);
+      } else {
+        selectedItems.push({ id: itemId, name: itemName, price: itemPrice });
+      }
+      
+      renderItemsList();
+      renderSelectedItemsPreview();
+    }
+
+    function renderSelectedItemsPreview() {
+      const preview = document.getElementById('service-selected-items-preview');
+      const display = document.getElementById('service-items-used-display');
+      
+      // Update modal summary
+      const countElement = document.getElementById('selected-items-count');
+      const pluralElement = document.getElementById('selected-items-plural');
+      const totalElement = document.getElementById('selected-items-total');
+      
+      if (countElement) countElement.textContent = selectedItems.length;
+      if (pluralElement) pluralElement.textContent = selectedItems.length !== 1 ? 's' : '';
+      
+      const total = selectedItems.reduce((sum, item) => sum + (parseFloat(item.price) || 0), 0);
+      if (totalElement) totalElement.textContent = formatCurrency(total);
+      
+      if (currentItemsModalType === 'edit') {
+        const editPreview = document.getElementById('edit-selected-items-preview');
+        const editDisplay = document.getElementById('edit-items-used-display');
+        
+        if (editPreview) {
+          if (selectedItems.length === 0) {
+            editPreview.innerHTML = '';
+            if (editDisplay) editDisplay.textContent = 'Click to select items';
+          } else {
+            editPreview.innerHTML = selectedItems.map(item => `
+              <span class="inline-flex items-center gap-1 rounded-lg bg-primary/10 px-2 py-1 text-xs font-semibold text-primary">
+                ${escapeHtml(item.name)}
+                <button type="button" onclick="removeSelectedItem(${item.id})" class="hover:text-primary/70">
+                  <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </span>
+            `).join('');
+            if (editDisplay) editDisplay.textContent = `${selectedItems.length} item${selectedItems.length !== 1 ? 's' : ''} selected`;
+          }
+        }
+        
+        // Update hidden input
+        const editItemsUsed = document.getElementById('edit-items-used');
+        if (editItemsUsed) {
+          editItemsUsed.value = selectedItems.map(item => `${item.id}:${item.name}:${item.price}`).join(',');
+        }
+        
+        // Calculate amount for edit
+        const editItemsAmount = document.getElementById('edit-items-amount');
+        if (editItemsAmount) {
+          editItemsAmount.value = total.toFixed(2);
+          updateEditBillingTotal();
+        }
+      } else {
+        if (preview) {
+          if (selectedItems.length === 0) {
+            preview.innerHTML = '';
+            if (display) display.textContent = 'Click to select items';
+          } else {
+            preview.innerHTML = selectedItems.map(item => `
+              <span class="inline-flex items-center gap-1 rounded-lg bg-primary/10 px-2 py-1 text-xs font-semibold text-primary">
+                ${escapeHtml(item.name)}
+                <button type="button" onclick="removeSelectedItem(${item.id})" class="hover:text-primary/70">
+                  <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </span>
+            `).join('');
+            if (display) display.textContent = `${selectedItems.length} item${selectedItems.length !== 1 ? 's' : ''} selected`;
+          }
+        }
+        
+        // Update hidden input
+        const itemsUsed = document.getElementById('service-items-used');
+        const itemsInputGroup = itemsUsed?.closest('.service-input-group');
+        
+        if (itemsUsed) {
+          itemsUsed.value = selectedItems.map(item => `${item.id}:${item.name}:${item.price}`).join(',');
+          
+          // Clear error if items are selected
+          if (selectedItems.length > 0) {
+            itemsUsed.classList.remove('border-danger');
+            
+            // Also clear error from the button
+            const itemsButton = itemsInputGroup?.querySelector('button[onclick*="openItemsSelectionModal"]');
+            if (itemsButton) {
+              itemsButton.classList.remove('border-danger');
+            }
+            
+            const error = itemsInputGroup?.querySelector('.service-error');
+            if (error) {
+              error.classList.add('hidden');
+            }
+          }
+        }
+        
+        // Calculate amount
+        calculateItemsAmount();
+      }
+    }
+
+    function removeSelectedItem(itemId) {
+      selectedItems = selectedItems.filter(item => item.id !== itemId);
+      renderItemsList();
+      renderSelectedItemsPreview();
+    }
+
+    function confirmItemsSelection() {
+      // Ensure selectedItems is properly synced before closing
+      renderSelectedItemsPreview();
+      
+      // Explicitly clear the error for items used field
+      const itemsUsedInput = document.getElementById('service-items-used');
+      const itemsInputGroup = itemsUsedInput?.closest('.service-input-group');
+      
+      if (selectedItems && selectedItems.length > 0) {
+        if (itemsUsedInput) {
+          itemsUsedInput.classList.remove('border-danger');
+          itemsUsedInput.value = selectedItems.map(item => `${item.id}:${item.name}:${item.price}`).join(',');
+        }
+        
+        // Also clear error from the button
+        const itemsButton = itemsInputGroup?.querySelector('button[onclick*="openItemsSelectionModal"]');
+        if (itemsButton) {
+          itemsButton.classList.remove('border-danger');
+        }
+        
+        const error = itemsInputGroup?.querySelector('.service-error');
+        if (error) {
+          error.classList.add('hidden');
+        }
+      }
+      
+      closeItemsSelectionModal();
+    }
+
+    function collectServiceFormData() {
+      const form = document.getElementById('new-service-form');
+      if (!form) return null;
+
+      // Get service type
+      const serviceTypeInput = form.querySelector('input[name="service-type"]:checked');
+      const serviceType = serviceTypeInput ? serviceTypeInput.value : 'repair';
+
+      // Get items used - prioritize selectedItems array
+      // Send in format "id:name:price,id:name:price" so backend can extract IDs
+      let itemsUsed = '';
+      if (selectedItems && selectedItems.length > 0) {
+        itemsUsed = selectedItems.map(item => `${item.id}:${item.name}:${item.price}`).join(',');
+      } else {
+        // Fallback to hidden input
+        const itemsUsedInput = document.getElementById('service-items-used');
+        if (itemsUsedInput && itemsUsedInput.value) {
+          itemsUsed = itemsUsedInput.value;
+        }
+      }
+
+      // Get billing amounts - ensure they're numbers
+      const itemsAmountInput = document.getElementById('service-items-amount');
+      const serviceFeeInput = document.getElementById('service-fee');
+      const totalInput = document.getElementById('service-total-amount');
+      
+      const itemsAmount = itemsAmountInput ? parseFloat(itemsAmountInput.value) : 0;
+      const serviceFee = serviceFeeInput ? parseFloat(serviceFeeInput.value) : 0;
+      const total = totalInput ? parseFloat(totalInput.value) : 0;
+
+      return {
+        customer: {
+          name: (document.getElementById('service-customer-name')?.value || '').trim(),
+          contact: (document.getElementById('service-customer-contact')?.value || '').trim(),
+          address: (document.getElementById('service-customer-address')?.value || '').trim()
+        },
+        motorcycle: {
+          brand: (document.getElementById('service-motorcycle-brand')?.value || '').trim(),
+          type: (document.getElementById('service-motorcycle-type')?.value || '').trim(),
+          model: (document.getElementById('service-motorcycle-model')?.value || '').trim()
+        },
+        serviceDetails: {
+          needs: (document.getElementById('service-needs')?.value || '').trim(),
+          itemsUsed: itemsUsed
+        },
+        billing: {
+          itemsAmount: isNaN(itemsAmount) ? 0 : itemsAmount,
+          serviceFee: isNaN(serviceFee) ? 0 : serviceFee,
+          total: isNaN(total) ? 0 : total
+        },
+        service_type: serviceType,
+        schedule: {
+          technician: '',
+          estimatedDate: '',
+          notes: ''
+        }
+      };
+    }
+
+
+    function updateEditBillingTotal() {
+      const itemsAmount = parseFloat(document.getElementById('edit-items-amount')?.value) || 0;
+      const serviceFee = parseFloat(document.getElementById('edit-service-fee')?.value) || 0;
+      const total = itemsAmount + serviceFee;
+      const totalDisplay = document.getElementById('edit-total-display');
+      const totalInput = document.getElementById('edit-total-amount');
+      if (totalDisplay) {
+        totalDisplay.textContent = formatCurrency(total);
+      }
+      if (totalInput) {
+        totalInput.value = total.toFixed(2);
+      }
+    }
+
+    function collectEditServiceFormData() {
+      // Get service type
+      const form = document.getElementById('edit-service-form');
+      const serviceTypeInput = form ? form.querySelector('input[name="edit-service-type"]:checked') : null;
+      const serviceType = serviceTypeInput ? serviceTypeInput.value : 'repair';
+      
+      // Get items used in format "id:name:price,id:name:price"
+      let itemsUsed = '';
+      if (selectedItems && selectedItems.length > 0) {
+        itemsUsed = selectedItems.map(item => `${item.id}:${item.name}:${item.price}`).join(',');
+      } else {
+        // Fallback to hidden input
+        const itemsUsedInput = document.getElementById('edit-items-used');
+        if (itemsUsedInput && itemsUsedInput.value) {
+          itemsUsed = itemsUsedInput.value;
+        }
+      }
+      
+      return {
+        customer: {
+          name: document.getElementById('edit-customer-name')?.value?.trim() || '',
+          contact: document.getElementById('edit-customer-contact')?.value?.trim() || '',
+          address: document.getElementById('edit-customer-address')?.value?.trim() || ''
+        },
+        motorcycle: {
+          brand: document.getElementById('edit-motorcycle-brand')?.value?.trim() || '',
+          type: document.getElementById('edit-motorcycle-type')?.value?.trim() || '',
+          model: document.getElementById('edit-motorcycle-model')?.value?.trim() || ''
+        },
+        serviceDetails: {
+          needs: document.getElementById('edit-needs')?.value?.trim() || '',
+          itemsUsed: itemsUsed
+        },
+        billing: {
+          itemsAmount: parseFloat(document.getElementById('edit-items-amount')?.value) || 0,
+          serviceFee: parseFloat(document.getElementById('edit-service-fee')?.value) || 0,
+          total: parseFloat(document.getElementById('edit-total-amount')?.value) || 0
+        },
+        service_type: serviceType
+      };
+    }
+
+    async function submitEditServiceForm(event) {
+      event.preventDefault();
+      if (!currentServiceId) return;
+
+      const payload = collectEditServiceFormData();
+      try {
+        await fetchJSON(`${serviceBaseEndpoint}/${currentServiceId}`, {
+          method: 'PUT',
+          body: payload
+        });
+        closeEditModal();
+        await loadServices();
+        if (typeof showSuccessModal === 'function') {
+          showSuccessModal('Service updated successfully.');
+        }
+        currentServiceId = null;
+      } catch (error) {
+        console.error('Error updating service:', error);
+        if (typeof showErrorModal === 'function') {
+          showErrorModal(error.message || 'Failed to update service.');
+        } else {
+          alert(error.message || 'Failed to update service.');
+        }
+      }
+    }
+
+    async function submitServiceForm(event) {
+      event.preventDefault();
+      
+      // Validate all steps before submission
+      for (let step = 1; step <= serviceTotalSteps; step++) {
+        if (!validateServiceStep(step)) {
+          // Show the step with errors
+          showServiceStep(step);
+          return;
+        }
+      }
+      
+      // Additional validation: ensure items are selected
+      if (!selectedItems || selectedItems.length === 0) {
+        showServiceStep(4); // Go back to step 4
+        const itemsUsedInput = document.getElementById('service-items-used');
+        const itemsInputGroup = itemsUsedInput?.closest('.service-input-group');
+        const itemsButton = itemsInputGroup?.querySelector('button[onclick*="openItemsSelectionModal"]');
+        
+        if (itemsUsedInput) itemsUsedInput.classList.add('border-danger');
+        if (itemsButton) itemsButton.classList.add('border-danger');
+        const error = itemsInputGroup?.querySelector('.service-error');
+        if (error) error.classList.remove('hidden');
+        
+        if (typeof showErrorModal === 'function') {
+          showErrorModal('Please select at least one item before submitting.');
+        }
+        return;
+      }
+
+      // Open confirmation modal instead of submitting directly
+      openServiceConfirmationModal();
+    }
+
+    async function confirmServiceSubmission() {
+      closeServiceConfirmationModal();
+      
+      const payload = collectServiceFormData();
+      if (!payload) {
+        if (typeof showErrorModal === 'function') {
+          showErrorModal('Failed to collect form data. Please try again.');
+        }
+        return;
+      }
+
+      // Ensure itemsUsed is properly set in format "id:name:price,id:name:price"
+      if (!payload.serviceDetails.itemsUsed || payload.serviceDetails.itemsUsed.trim() === '') {
+        if (selectedItems && selectedItems.length > 0) {
+          payload.serviceDetails.itemsUsed = selectedItems.map(item => `${item.id}:${item.name}:${item.price}`).join(',');
+        } else {
+          // Try to get from hidden input
+          const itemsUsedInput = document.getElementById('service-items-used');
+          if (itemsUsedInput && itemsUsedInput.value) {
+            payload.serviceDetails.itemsUsed = itemsUsedInput.value;
+          }
+        }
+      }
+
+      // Ensure billing amounts are numbers, not strings
+      payload.billing.itemsAmount = Number(payload.billing.itemsAmount) || 0;
+      payload.billing.serviceFee = Number(payload.billing.serviceFee) || 0;
+      payload.billing.total = Number(payload.billing.total) || 0;
+
+      // Log payload for debugging
+      console.log('Submitting service payload:', payload);
+
+      try {
+        await fetchJSON(serviceBaseEndpoint, {
+          method: 'POST',
+          body: payload
+        });
+        closeNewServiceModal();
+        await loadServices();
+        if (typeof showSuccessModal === 'function') {
+          showSuccessModal('Service created successfully.');
+        }
+      } catch (error) {
+        console.error('Error submitting service form:', error);
+        console.error('Payload that failed:', payload);
+        if (typeof showErrorModal === 'function') {
+          showErrorModal(error.message || 'Unable to save service right now. Please try again.');
+        } else {
+          alert(error.message || 'Unable to save service right now. Please try again.');
+        }
+      }
+    }
+
+
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load services on page load
+      loadServices();
+
+      // Close modals when clicking outside
+      const modals = ['new-service-modal', 'view-modal', 'edit-modal', 'archive-modal', 'items-selection-modal', 'service-confirmation-modal'];
+      modals.forEach(modalId => {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+          modal.addEventListener('click', function(e) {
+            if (e.target === this) {
+              if (modalId === 'new-service-modal') closeNewServiceModal(false);
+              if (modalId === 'view-modal') closeViewModal();
+              if (modalId === 'edit-modal') closeEditModal();
+              if (modalId === 'archive-modal') closeArchiveModal();
+              if (modalId === 'items-selection-modal') closeItemsSelectionModal();
+              if (modalId === 'service-confirmation-modal') closeServiceConfirmationModal();
+            }
+          });
+        }
+      });
+
+      // Close modals on Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          const modals = ['new-service-modal', 'view-modal', 'edit-modal', 'archive-modal', 'items-selection-modal', 'service-confirmation-modal'];
+          modals.forEach(modalId => {
+            const modal = document.getElementById(modalId);
+            if (modal && !modal.classList.contains('hidden')) {
+              if (modalId === 'new-service-modal') closeNewServiceModal(false);
+              if (modalId === 'view-modal') closeViewModal();
+              if (modalId === 'edit-modal') closeEditModal();
+              if (modalId === 'archive-modal') closeArchiveModal();
+              if (modalId === 'items-selection-modal') closeItemsSelectionModal();
+              if (modalId === 'service-confirmation-modal') closeServiceConfirmationModal();
+            }
+          });
+        }
+      });
+
+      // Form event listeners
+      const newForm = document.getElementById('new-service-form');
+      if (newForm) {
+        newForm.addEventListener('submit', submitServiceForm);
+      }
+
+      const editForm = document.getElementById('edit-service-form');
+      if (editForm) {
+        editForm.addEventListener('submit', submitEditServiceForm);
+      }
+
+      // Billing input listeners
+      const billingInputs = ['service-items-amount', 'service-fee'];
+      billingInputs.forEach(id => {
+        const input = document.getElementById(id);
+        if (input) {
+          input.addEventListener('input', updateBillingTotal);
+        }
+      });
+
+
+      // Phone number formatting listeners
+      const phoneInputs = ['service-customer-contact', 'edit-customer-contact'];
+      phoneInputs.forEach(id => {
+        const input = document.getElementById(id);
+        if (input) {
+          input.addEventListener('input', function() {
+            handlePhoneInput(this);
+          });
+          input.addEventListener('paste', function(e) {
+            e.preventDefault();
+            const pastedText = (e.clipboardData || window.clipboardData).getData('text');
+            this.value = formatPhoneNumber(pastedText);
+          });
+        }
+      });
+
+      // Items search input listener
+      const itemsSearchInput = document.getElementById('items-search-input');
+      if (itemsSearchInput) {
+        itemsSearchInput.addEventListener('input', renderItemsList);
+      }
+
+      // Service type radio button listeners
+      const serviceTypeInputs = document.querySelectorAll('input[name="service-type"]');
+      serviceTypeInputs.forEach(input => {
+        input.addEventListener('change', updateServiceModalTitle);
+      });
+
+      const editBillingInputs = ['edit-items-amount', 'edit-service-fee'];
+      editBillingInputs.forEach(id => {
+        const input = document.getElementById(id);
+        if (input) {
+          input.addEventListener('input', updateEditBillingTotal);
+        }
+      });
+
+      toggleServiceStepButtons();
+      updateBillingTotal();
+      updateEditBillingTotal();
+    });
+  </script>
+
+  <!-- New Service Modal -->
+  <div id="new-service-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div class="relative w-full max-w-2xl rounded-3xl bg-white shadow-2xl max-h-[90vh] overflow-y-auto modal-scroll">
+      <div class="p-6">
+        <button
+          onclick="closeNewServiceModal()"
+          class="absolute top-4 right-4 rounded-full border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
+          <svg class="h-8 w-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+        </div>
+
+        <div class="text-center mb-6">
+          <h2 id="service-modal-title" class="text-2xl font-bold text-slate-900 mb-2">New Service Record</h2>
+          <p class="text-sm text-slate-600">Log a new service request</p>
+        </div>
+
+        <div class="mb-6 flex items-center justify-center gap-2">
+          <div class="step-indicator service-progress-indicator flex h-8 w-8 items-center justify-center rounded-full bg-primary font-semibold text-white transition-colors" data-step="1">
+            <span class="step-number text-xs">1</span>
+            <svg class="step-check h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div class="h-1 w-12 rounded-full bg-slate-200">
+            <div class="service-progress-bar h-full rounded-full bg-primary transition-all duration-300" data-progress-step="1" style="width: 0%"></div>
+          </div>
+          <div class="step-indicator service-progress-indicator flex h-8 w-8 items-center justify-center rounded-full bg-slate-200 font-semibold text-slate-600 transition-colors" data-step="2">
+            <span class="step-number text-xs">2</span>
+            <svg class="step-check h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div class="h-1 w-12 rounded-full bg-slate-200">
+            <div class="service-progress-bar h-full rounded-full bg-primary transition-all duration-300" data-progress-step="2" style="width: 0%"></div>
+          </div>
+          <div class="step-indicator service-progress-indicator flex h-8 w-8 items-center justify-center rounded-full bg-slate-200 font-semibold text-slate-600 transition-colors" data-step="3">
+            <span class="step-number text-xs">3</span>
+            <svg class="step-check h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div class="h-1 w-12 rounded-full bg-slate-200">
+            <div class="service-progress-bar h-full rounded-full bg-primary transition-all duration-300" data-progress-step="3" style="width: 0%"></div>
+          </div>
+          <div class="step-indicator service-progress-indicator flex h-8 w-8 items-center justify-center rounded-full bg-slate-200 font-semibold text-slate-600 transition-colors" data-step="4">
+            <span class="step-number text-xs">4</span>
+            <svg class="step-check h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div class="h-1 w-12 rounded-full bg-slate-200">
+            <div class="service-progress-bar h-full rounded-full bg-primary transition-all duration-300" data-progress-step="4" style="width: 0%"></div>
+          </div>
+          <div class="step-indicator service-progress-indicator flex h-8 w-8 items-center justify-center rounded-full bg-slate-200 font-semibold text-slate-600 transition-colors" data-step="5">
+            <span class="step-number text-xs">5</span>
+            <svg class="step-check h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+        </div>
+
+        <form id="new-service-form" class="space-y-6">
+          <!-- Step 1: Service Type -->
+          <div class="service-form-step" data-step="1">
+            <div class="space-y-5">
+              <div>
+                <h3 class="text-base font-semibold text-slate-900">Service Type</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Select the type of service being requested</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <label class="service-input-group cursor-pointer">
+                  <input type="radio" name="service-type" value="repair" id="service-type-repair" class="service-required hidden peer" checked>
+                  <div class="rounded-xl border-2 border-slate-200 bg-white p-4 text-center transition-all hover:border-primary hover:bg-primary/5 peer-checked:border-primary peer-checked:bg-primary/10">
+                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 mb-3">
+                      <svg class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                    </div>
+                    <h4 class="text-sm font-semibold text-slate-900 mb-1">Repair</h4>
+                    <p class="text-xs text-slate-500">Fix or restore functionality</p>
+                  </div>
+                  <span class="service-error text-[10px] text-danger hidden">Service type is required.</span>
+                </label>
+                <label class="service-input-group cursor-pointer">
+                  <input type="radio" name="service-type" value="maintenance" id="service-type-maintenance" class="service-required hidden peer">
+                  <div class="rounded-xl border-2 border-slate-200 bg-white p-4 text-center transition-all hover:border-primary hover:bg-primary/5 peer-checked:border-primary peer-checked:bg-primary/10">
+                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 mb-3">
+                      <svg class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                    </div>
+                    <h4 class="text-sm font-semibold text-slate-900 mb-1">Maintenance</h4>
+                    <p class="text-xs text-slate-500">Regular upkeep service</p>
+                  </div>
+                  <span class="service-error text-[10px] text-danger hidden">Service type is required.</span>
+                </label>
+                <label class="service-input-group cursor-pointer">
+                  <input type="radio" name="service-type" value="restoration" id="service-type-restoration" class="service-required hidden peer">
+                  <div class="rounded-xl border-2 border-slate-200 bg-white p-4 text-center transition-all hover:border-primary hover:bg-primary/5 peer-checked:border-primary peer-checked:bg-primary/10">
+                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 mb-3">
+                      <svg class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                      </svg>
+                    </div>
+                    <h4 class="text-sm font-semibold text-slate-900 mb-1">Restoration</h4>
+                    <p class="text-xs text-slate-500">Restore to original condition</p>
+                  </div>
+                  <span class="service-error text-[10px] text-danger hidden">Service type is required.</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Customer -->
+          <div class="service-form-step hidden" data-step="2">
+            <div class="space-y-5">
+              <div>
+                <h3 class="text-base font-semibold text-slate-900">Customer Details</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Provide customer contact information</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="service-input-group">
+                  <label class="block text-[10px] font-semibold text-slate-600 mb-1">Name <span class="text-danger">*</span></label>
+                  <input id="service-customer-name" type="text" class="service-required w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors" placeholder="Enter customer name">
+                  <span class="service-error text-[10px] text-danger hidden">Customer name is required.</span>
+                </div>
+                <div class="service-input-group">
+                  <label class="block text-[10px] font-semibold text-slate-600 mb-1">Contact Details <span class="text-danger">*</span></label>
+                  <input id="service-customer-contact" type="tel" class="service-required w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors" placeholder="+63 910 8345 151" maxlength="17">
+                  <span class="service-error text-[10px] text-danger hidden">Contact information is required.</span>
+                </div>
+                <div class="service-input-group md:col-span-2">
+                  <label class="block text-[10px] font-semibold text-slate-600 mb-1">Address <span class="text-danger">*</span></label>
+                  <input id="service-customer-address" type="text" class="service-required w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors" placeholder="Street, city, province">
+                  <span class="service-error text-[10px] text-danger hidden">Address is required.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Motorcycle -->
+          <div class="service-form-step hidden" data-step="3">
+            <div class="space-y-5">
+              <div>
+                <h3 class="text-base font-semibold text-slate-900">Motorcycle Details</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Identify the motorcycle being serviced</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="service-input-group">
+                  <label class="block text-[10px] font-semibold text-slate-600 mb-1">Brand <span class="text-danger">*</span></label>
+                  <input id="service-motorcycle-brand" type="text" class="service-required w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors" placeholder="e.g., Yamaha">
+                  <span class="service-error text-[10px] text-danger hidden">Brand is required.</span>
+                </div>
+                <div class="service-input-group">
+                  <label class="block text-[10px] font-semibold text-slate-600 mb-1">Type <span class="text-danger">*</span></label>
+                  <input id="service-motorcycle-type" type="text" class="service-required w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors" placeholder="e.g., Scooter">
+                  <span class="service-error text-[10px] text-danger hidden">Type is required.</span>
+                </div>
+                <div class="service-input-group">
+                  <label class="block text-[10px] font-semibold text-slate-600 mb-1">Model <span class="text-danger">*</span></label>
+                  <input id="service-motorcycle-model" type="text" class="service-required w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors" placeholder="e.g., Mio 125">
+                  <span class="service-error text-[10px] text-danger hidden">Model is required.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Service Details -->
+          <div class="service-form-step hidden" data-step="4">
+            <div class="space-y-5">
+              <div>
+                <h3 class="text-base font-semibold text-slate-900">Service Details</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Describe the concern and required items</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="service-input-group">
+                  <label class="block text-[10px] font-semibold text-slate-600 mb-1">Service Needs <span class="text-danger">*</span></label>
+                  <textarea id="service-needs" rows="3" class="service-required w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors" placeholder="e.g., Engine diagnostics, brake bleeding"></textarea>
+                  <span class="service-error text-[10px] text-danger hidden">Service needs are required.</span>
+                </div>
+                <div class="service-input-group">
+                  <label class="block text-[10px] font-semibold text-slate-600 mb-1">Items Used <span class="text-danger">*</span></label>
+                  <button type="button" onclick="openItemsSelectionModal('new')" class="service-required w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors text-left flex items-center justify-between hover:bg-slate-50">
+                    <span id="service-items-used-display" class="text-slate-500">Click to select items</span>
+                    <svg class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                  </button>
+                  <input type="hidden" id="service-items-used" class="service-required">
+                  <div id="service-selected-items-preview" class="mt-2 flex flex-wrap gap-2"></div>
+                  <span class="service-error text-[10px] text-danger hidden">Please select at least one item.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5: Billing -->
+          <div class="service-form-step hidden" data-step="5">
+            <div class="space-y-5">
+              <div>
+                <h3 class="text-base font-semibold text-slate-900">Billing</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Track parts and service fees</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="service-input-group">
+                  <label class="block text-[10px] font-semibold text-slate-600 mb-1">Items Amount <span class="text-danger">*</span></label>
+                  <input id="service-items-amount" type="number" min="0" step="0.01" class="service-required w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors" placeholder="0.00" readonly>
+                  <span class="service-error text-[10px] text-danger hidden">Select items to calculate amount.</span>
+                </div>
+                <div class="service-input-group">
+                  <label class="block text-[10px] font-semibold text-slate-600 mb-1">Service Fee <span class="text-danger">*</span></label>
+                  <input id="service-fee" type="number" min="0" step="0.01" class="service-required w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors" placeholder="0.00">
+                  <span class="service-error text-[10px] text-danger hidden">Enter the service fee.</span>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-600 mb-1">Total</label>
+                  <div class="rounded-xl bg-primary/5 border border-primary/10 px-4 py-3">
+                    <p class="text-[11px] text-slate-500">Items + Service</p>
+                    <p id="service-total-display" class="text-lg font-bold text-primary mt-1">₱0.00</p>
+                  </div>
+                  <input type="hidden" id="service-total-amount" value="0">
+                </div>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-600">
+                Ensure the billing amounts reflect actual parts and labor costs before submitting this service record.
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onclick="closeNewServiceModal()"
+              class="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              id="service-prev-btn"
+              onclick="prevServiceStep()"
+              class="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 transition-colors"
+            >
+              Back
+            </button>
+            <button
+              type="button"
+              id="service-next-btn"
+              onclick="nextServiceStep()"
+              class="flex-1 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-950 transition-colors"
+            >
+              Next
+            </button>
+            <button
+              type="submit"
+              id="service-submit-btn"
+              class="hidden flex-1 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary/90 transition-colors"
+            >
+              Submit Service
+            </button>
+          </div>
+        </form>
+    </div>
+  </div>
+
+  <!-- View Service Modal -->
+  <div id="view-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div class="relative w-full max-w-2xl rounded-3xl bg-white shadow-2xl max-h-[85vh] overflow-y-auto modal-scroll">
+      <div class="p-4">
+        <button
+          onclick="closeViewModal()"
+          class="absolute top-4 right-4 rounded-full border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <!-- Title -->
+        <div class="mb-3">
+          <h2 class="text-lg font-bold text-slate-900">Service Details</h2>
+        </div>
+
+        <!-- Compact Grid Layout -->
+        <div class="grid grid-cols-2 gap-2">
+          <div class="rounded-lg border border-slate-200 p-2">
+            <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400 mb-0.5">Customer</p>
+            <p class="text-xs font-semibold text-slate-900" id="view-customer">-</p>
+            <p class="text-[10px] text-slate-500 mt-0.5" id="view-phone">-</p>
+            <p class="text-[10px] text-slate-500 mt-0.5" id="view-address">-</p>
+          </div>
+          <div class="rounded-lg border border-slate-200 p-2">
+            <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400 mb-0.5">Motorcycle</p>
+            <p class="text-xs font-semibold text-slate-900" id="view-motorcycle">-</p>
+            <p class="text-[10px] text-slate-500 mt-0.5" id="view-type">-</p>
+            <p class="text-[10px] text-slate-500 mt-0.5" id="view-plate">-</p>
+          </div>
+          <div class="rounded-lg border border-slate-200 p-2">
+            <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400 mb-0.5">Service Type</p>
+            <div class="text-xs" id="view-service-type">-</div>
+          </div>
+          <div class="rounded-lg border border-slate-200 p-2">
+            <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400 mb-0.5">Service Needs</p>
+            <p class="text-xs font-semibold text-slate-900" id="view-part-repaired">-</p>
+          </div>
+          <div class="rounded-lg border border-slate-200 p-2">
+            <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400 mb-0.5">Items</p>
+            <p class="text-xs font-semibold text-slate-900" id="view-items">-</p>
+            <p class="text-[10px] text-slate-500 mt-0.5" id="view-item-count">-</p>
+          </div>
+          <div class="rounded-lg border border-slate-200 p-2">
+            <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400 mb-0.5">Items Amount</p>
+            <p class="text-xs font-semibold text-primary" id="view-items-amount">-</p>
+          </div>
+          <div class="rounded-lg border border-slate-200 p-2">
+            <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400 mb-0.5">Service Fee</p>
+            <p class="text-xs font-semibold text-primary" id="view-service-fee">-</p>
+          </div>
+          <div class="rounded-lg border border-slate-200 p-2">
+            <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400 mb-0.5">Total Amount</p>
+            <p class="text-sm font-bold text-primary" id="view-amount">-</p>
+          </div>
+          <div class="rounded-lg border border-slate-200 p-2">
+            <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400 mb-0.5">Date</p>
+            <p class="text-xs font-semibold text-slate-900" id="view-date">-</p>
+          </div>
+          <div class="rounded-lg border border-slate-200 p-2">
+            <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400 mb-0.5">Status</p>
+            <p class="text-xs font-semibold" id="view-status">-</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Service Modal -->
+  <div id="edit-modal" class="hidden fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4">
+    <div class="relative w-full max-w-2xl rounded-3xl bg-white shadow-2xl max-h-[90vh] overflow-y-auto modal-scroll">
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900">Edit Service</h2>
+            <p class="text-sm text-slate-600">Update service information</p>
+          </div>
+          <button
+            onclick="closeEditModal()"
+            class="rounded-full border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors"
+          >
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="edit-service-form" class="space-y-6">
+          <div class="space-y-5">
+            <div>
+              <h3 class="text-base font-semibold text-slate-900">Service Type</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Select the type of service</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <label class="cursor-pointer">
+                <input type="radio" name="edit-service-type" value="repair" id="edit-service-type-repair" class="hidden peer">
+                <div class="rounded-xl border-2 border-slate-200 bg-white p-4 text-center transition-all hover:border-primary hover:bg-primary/5 peer-checked:border-primary peer-checked:bg-primary/10">
+                  <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 mb-2">
+                    <svg class="h-5 w-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <h4 class="text-sm font-semibold text-slate-900">Repair</h4>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="edit-service-type" value="maintenance" id="edit-service-type-maintenance" class="hidden peer">
+                <div class="rounded-xl border-2 border-slate-200 bg-white p-4 text-center transition-all hover:border-primary hover:bg-primary/5 peer-checked:border-primary peer-checked:bg-primary/10">
+                  <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 mb-2">
+                    <svg class="h-5 w-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <h4 class="text-sm font-semibold text-slate-900">Maintenance</h4>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="edit-service-type" value="restoration" id="edit-service-type-restoration" class="hidden peer">
+                <div class="rounded-xl border-2 border-slate-200 bg-white p-4 text-center transition-all hover:border-primary hover:bg-primary/5 peer-checked:border-primary peer-checked:bg-primary/10">
+                  <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 mb-2">
+                    <svg class="h-5 w-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                  </div>
+                  <h4 class="text-sm font-semibold text-slate-900">Restoration</h4>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <h3 class="text-base font-semibold text-slate-900">Customer Details</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Update customer information</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-600 mb-1">Name <span class="text-danger">*</span></label>
+                <input id="edit-customer-name" type="text" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors" required>
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-600 mb-1">Contact <span class="text-danger">*</span></label>
+                <input id="edit-customer-contact" type="tel" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors" placeholder="+63 910 8345 151" maxlength="17" required>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-[10px] font-semibold text-slate-600 mb-1">Address <span class="text-danger">*</span></label>
+                <input id="edit-customer-address" type="text" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <h3 class="text-base font-semibold text-slate-900">Motorcycle Details</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Update motorcycle information</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-600 mb-1">Brand <span class="text-danger">*</span></label>
+                <input id="edit-motorcycle-brand" type="text" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors" required>
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-600 mb-1">Type <span class="text-danger">*</span></label>
+                <input id="edit-motorcycle-type" type="text" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors" required>
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-600 mb-1">Model <span class="text-danger">*</span></label>
+                <input id="edit-motorcycle-model" type="text" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <h3 class="text-base font-semibold text-slate-900">Service Details</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Update service information</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-600 mb-1">Service Needs <span class="text-danger">*</span></label>
+                <textarea id="edit-needs" rows="3" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors" required></textarea>
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-600 mb-1">Items Used <span class="text-danger">*</span></label>
+                <button type="button" onclick="openItemsSelectionModal('edit')" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors text-left flex items-center justify-between hover:bg-slate-50">
+                  <span id="edit-items-used-display" class="text-slate-500">Click to select items</span>
+                  <svg class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </button>
+                <input type="hidden" id="edit-items-used" required>
+                <div id="edit-selected-items-preview" class="mt-2 flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <h3 class="text-base font-semibold text-slate-900">Billing</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Update billing information</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-600 mb-1">Items Amount <span class="text-danger">*</span></label>
+                <input id="edit-items-amount" type="number" min="0" step="0.01" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors" readonly required>
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-600 mb-1">Service Fee <span class="text-danger">*</span></label>
+                <input id="edit-service-fee" type="number" min="0" step="0.01" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors" required>
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-600 mb-1">Total</label>
+                <div class="rounded-xl bg-primary/5 border border-primary/10 px-4 py-3">
+                  <p class="text-[11px] text-slate-500">Items + Service</p>
+                  <p id="edit-total-display" class="text-lg font-bold text-primary mt-1">₱0.00</p>
+                </div>
+                <input type="hidden" id="edit-total-amount" value="0">
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 pt-4">
+            <button
+              type="button"
+              onclick="closeEditModal()"
+              class="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="flex-1 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary/90 transition-colors"
+            >
+              Update Service
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Archive Confirmation Modal -->
+  <div id="archive-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div class="relative w-full max-w-md rounded-3xl bg-white shadow-2xl">
+      <div class="p-6">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 mb-4">
+          <svg class="h-8 w-8 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+          </svg>
+        </div>
+
+        <div class="text-center mb-6">
+          <h2 class="text-2xl font-bold text-slate-900 mb-2">Archive Service</h2>
+          <p class="text-sm text-slate-600">Are you sure you want to archive this Service Data? It will be moved to the archive section. but you can restore it for future use</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button
+            onclick="closeArchiveModal()"
+            class="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            onclick="confirmArchive()"
+            class="flex-1 rounded-xl bg-slate-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-700 transition-colors"
+          >
+            Archive
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Items Selection Modal -->
+  <div id="items-selection-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div class="relative w-full max-w-2xl rounded-3xl bg-white shadow-2xl max-h-[90vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Select Items</h2>
+          <p class="text-sm text-slate-500">Choose items used in this service</p>
+        </div>
+        <button
+          onclick="closeItemsSelectionModal()"
+          class="rounded-full border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="px-6 py-4 border-b border-slate-200">
+        <div class="relative">
+          <input
+            type="text"
+            id="items-search-input"
+            placeholder="Search items by name or type..."
+            class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 pl-10 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors"
+          >
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Items List -->
+      <div class="flex-1 overflow-y-auto px-6 py-4">
+        <div id="items-selection-list" class="space-y-2">
+          <div class="text-center py-8 text-sm text-slate-500">Loading items...</div>
+        </div>
+      </div>
+
+      <!-- Selected Items Summary -->
+      <div class="border-t border-slate-200 px-6 py-4 bg-slate-50">
+        <div class="flex items-center justify-between mb-3">
+          <p class="text-sm font-semibold text-slate-900">
+            Selected: <span id="selected-items-count">0</span> item<span id="selected-items-plural">s</span>
+          </p>
+          <p class="text-sm font-semibold text-slate-900">
+            Total: <span id="selected-items-total" class="text-primary">₱0.00</span>
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="closeItemsSelectionModal()"
+            class="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            onclick="confirmItemsSelection()"
+            class="flex-1 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary/90 transition-colors"
+          >
+            Confirm Selection
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Service Confirmation Modal -->
+  <div id="service-confirmation-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
+    <div class="relative w-full max-w-md rounded-3xl bg-white shadow-2xl">
+      <div class="p-6">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
+          <svg class="h-8 w-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+
+        <div class="text-center mb-6">
+          <h2 class="text-2xl font-bold text-slate-900 mb-2">Confirm Service Submission</h2>
+          <p class="text-sm text-slate-600">
+            Are you sure you want to submit this service record? This action will create a new service entry in the system.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button
+            onclick="closeServiceConfirmationModal()"
+            class="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            onclick="confirmServiceSubmission()"
+            class="flex-1 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary/90 transition-colors"
+          >
+            Confirm & Submit
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

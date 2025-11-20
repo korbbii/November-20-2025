@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MotorTrade | Billing</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -124,120 +125,160 @@
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-[1.5fr_1.5fr_1fr_1fr]">
           <!-- Total Money Received Card -->
           <article class="rounded-3xl bg-white p-6 shadow-card">
-            <div class="mb-3 flex items-center justify-end">
-              <select
-                id="period-total-received"
-                data-card="total-received"
-                class="period-filter-dropdown rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
-                style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.25rem center; background-repeat: no-repeat; background-size: 1em 1em; padding-right: 1.5rem;"
-                onchange="changeCardPeriod('total-received', this.value)"
-              >
-                <option value="day">Day</option>
-                <option value="week">Week</option>
-                <option value="month" selected>Month</option>
-                <option value="year">Year</option>
-              </select>
-            </div>
-            <div class="flex items-center justify-between">
-              <div class="flex-1 min-w-0">
-                <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Total Received</p>
-                <p class="mt-1.5 text-xl font-bold text-slate-900 truncate" id="total-received">₱0.00</p>
-                <p class="mt-0.5 text-[10px] text-slate-500">All payments</p>
+            <div class="skeleton-loader flex items-center justify-between gap-4">
+              <div class="skeleton-content flex-1">
+                <div class="skeleton-line skeleton-line-short"></div>
+                <div class="skeleton-line skeleton-line-long"></div>
+                <div class="skeleton-line skeleton-line-short"></div>
               </div>
-              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-success/10 flex-shrink-0 ml-2">
-                <svg class="h-6 w-6 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+              <div class="skeleton-circle"></div>
+            </div>
+            <div class="card-content hidden">
+              <div class="mb-3 flex items-center justify-end">
+                <select
+                  id="period-total-received"
+                  data-card="total-received"
+                  class="period-filter-dropdown rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
+                  style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.25rem center; background-repeat: no-repeat; background-size: 1em 1em; padding-right: 1.5rem;"
+                  onchange="changeCardPeriod('total-received', this.value)"
+                >
+                  <option value="day">Day</option>
+                  <option value="week">Week</option>
+                  <option value="month" selected>Month</option>
+                  <option value="year">Year</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex-1 min-w-0">
+                  <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Total Received</p>
+                  <p class="mt-1.5 text-xl font-bold text-slate-900 truncate" id="total-received">₱0.00</p>
+                  <p class="mt-0.5 text-[10px] text-slate-500">All payments</p>
+                </div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-success/10 flex-shrink-0 ml-2">
+                  <svg class="h-6 w-6 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
               </div>
             </div>
           </article>
 
           <!-- Receivable Amount Card -->
           <article class="rounded-3xl bg-white p-6 shadow-card">
-            <div class="mb-3 flex items-center justify-end">
-              <select
-                id="period-receivable"
-                data-card="receivable"
-                class="period-filter-dropdown rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
-                style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.25rem center; background-repeat: no-repeat; background-size: 1em 1em; padding-right: 1.5rem;"
-                onchange="changeCardPeriod('receivable', this.value)"
-              >
-                <option value="day">Day</option>
-                <option value="week">Week</option>
-                <option value="month" selected>Month</option>
-                <option value="year">Year</option>
-              </select>
-            </div>
-            <div class="flex items-center justify-between">
-              <div class="flex-1 min-w-0">
-                <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Receivable</p>
-                <p class="mt-1.5 text-xl font-bold text-slate-900 truncate" id="receivable-amount">₱0.00</p>
-                <p class="mt-0.5 text-[10px] text-slate-500">Outstanding balance</p>
+            <div class="skeleton-loader flex items-center justify-between gap-4">
+              <div class="skeleton-content flex-1">
+                <div class="skeleton-line skeleton-line-short"></div>
+                <div class="skeleton-line skeleton-line-long"></div>
+                <div class="skeleton-line skeleton-line-short"></div>
               </div>
-              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-danger/10 flex-shrink-0 ml-2">
-                <svg class="h-6 w-6 text-danger" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
+              <div class="skeleton-circle"></div>
+            </div>
+            <div class="card-content hidden">
+              <div class="mb-3 flex items-center justify-end">
+                <select
+                  id="period-receivable"
+                  data-card="receivable"
+                  class="period-filter-dropdown rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
+                  style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.25rem center; background-repeat: no-repeat; background-size: 1em 1em; padding-right: 1.5rem;"
+                  onchange="changeCardPeriod('receivable', this.value)"
+                >
+                  <option value="day">Day</option>
+                  <option value="week">Week</option>
+                  <option value="month" selected>Month</option>
+                  <option value="year">Year</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex-1 min-w-0">
+                  <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Receivable</p>
+                  <p class="mt-1.5 text-xl font-bold text-slate-900 truncate" id="receivable-amount">₱0.00</p>
+                  <p class="mt-0.5 text-[10px] text-slate-500">Outstanding balance</p>
+                </div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-danger/10 flex-shrink-0 ml-2">
+                  <svg class="h-6 w-6 text-danger" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
               </div>
             </div>
           </article>
 
           <!-- Installments Count Card -->
           <article class="rounded-3xl bg-white p-6 shadow-card">
-            <div class="mb-3 flex items-center justify-end">
-              <select
-                id="period-installments"
-                data-card="installments"
-                class="period-filter-dropdown rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
-                style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.25rem center; background-repeat: no-repeat; background-size: 1em 1em; padding-right: 1.5rem;"
-                onchange="changeCardPeriod('installments', this.value)"
-              >
-                <option value="day">Day</option>
-                <option value="week">Week</option>
-                <option value="month" selected>Month</option>
-                <option value="year">Year</option>
-              </select>
-            </div>
-            <div class="flex items-center justify-between">
-              <div class="flex-1 min-w-0">
-                <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Installments</p>
-                <p class="mt-1.5 text-xl font-bold text-slate-900" id="installment-count">0</p>
-                <p class="mt-0.5 text-[10px] text-slate-500">Total transactions</p>
+            <div class="skeleton-loader flex items-center justify-between gap-4">
+              <div class="skeleton-content flex-1">
+                <div class="skeleton-line skeleton-line-short"></div>
+                <div class="skeleton-line skeleton-line-long"></div>
+                <div class="skeleton-line skeleton-line-short"></div>
               </div>
-              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 flex-shrink-0 ml-2">
-                <svg class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
+              <div class="skeleton-circle"></div>
+            </div>
+            <div class="card-content hidden">
+              <div class="mb-3 flex items-center justify-end">
+                <select
+                  id="period-installments"
+                  data-card="installments"
+                  class="period-filter-dropdown rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
+                  style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.25rem center; background-repeat: no-repeat; background-size: 1em 1em; padding-right: 1.5rem;"
+                  onchange="changeCardPeriod('installments', this.value)"
+                >
+                  <option value="day">Day</option>
+                  <option value="week">Week</option>
+                  <option value="month" selected>Month</option>
+                  <option value="year">Year</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex-1 min-w-0">
+                  <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Installments</p>
+                  <p class="mt-1.5 text-xl font-bold text-slate-900" id="installment-count">0</p>
+                  <p class="mt-0.5 text-[10px] text-slate-500">Total transactions</p>
+                </div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 flex-shrink-0 ml-2">
+                  <svg class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
               </div>
             </div>
           </article>
 
           <!-- Cash Payments Count Card -->
           <article class="rounded-3xl bg-white p-6 shadow-card">
-            <div class="mb-3 flex items-center justify-end">
-              <select
-                id="period-cash"
-                data-card="cash"
-                class="period-filter-dropdown rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
-                style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.25rem center; background-repeat: no-repeat; background-size: 1em 1em; padding-right: 1.5rem;"
-                onchange="changeCardPeriod('cash', this.value)"
-              >
-                <option value="day">Day</option>
-                <option value="week">Week</option>
-                <option value="month" selected>Month</option>
-                <option value="year">Year</option>
-              </select>
-            </div>
-            <div class="flex items-center justify-between">
-              <div class="flex-1 min-w-0">
-                <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Cash Payments</p>
-                <p class="mt-1.5 text-xl font-bold text-slate-900" id="cash-count">0</p>
-                <p class="mt-0.5 text-[10px] text-slate-500">Total transactions</p>
+            <div class="skeleton-loader flex items-center justify-between gap-4">
+              <div class="skeleton-content flex-1">
+                <div class="skeleton-line skeleton-line-short"></div>
+                <div class="skeleton-line skeleton-line-long"></div>
+                <div class="skeleton-line skeleton-line-short"></div>
               </div>
-              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/10 flex-shrink-0 ml-2">
-                <svg class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
-                </svg>
+              <div class="skeleton-circle"></div>
+            </div>
+            <div class="card-content hidden">
+              <div class="mb-3 flex items-center justify-end">
+                <select
+                  id="period-cash"
+                  data-card="cash"
+                  class="period-filter-dropdown rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
+                  style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3E%3Cpath stroke=\'%236b7280\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3E%3C/svg%3E'); background-position: right 0.25rem center; background-repeat: no-repeat; background-size: 1em 1em; padding-right: 1.5rem;"
+                  onchange="changeCardPeriod('cash', this.value)"
+                >
+                  <option value="day">Day</option>
+                  <option value="week">Week</option>
+                  <option value="month" selected>Month</option>
+                  <option value="year">Year</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex-1 min-w-0">
+                  <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Cash Payments</p>
+                  <p class="mt-1.5 text-xl font-bold text-slate-900" id="cash-count">0</p>
+                  <p class="mt-0.5 text-[10px] text-slate-500">Total transactions</p>
+                </div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/10 flex-shrink-0 ml-2">
+                  <svg class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                </div>
               </div>
             </div>
           </article>
@@ -351,6 +392,7 @@
 
     <div id="sidebar-overlay" class="fixed inset-0 z-20 bg-slate-900/40 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden"></div>
     <script src="/js/main.js"></script>
+    <%- include('../../components/Loaders'); %>
     <script>
       let currentPage = 1;
       const itemsPerPage = 10;
@@ -367,7 +409,24 @@
 
       // Initialize page
       async function init() {
-        await loadAllStatistics();
+        if (typeof showDashboardSkeletons === 'function') {
+          showDashboardSkeletons();
+        }
+
+        if (typeof showTableSkeleton === 'function') {
+          showTableSkeleton('billing-table-body', 7, 6);
+        }
+
+        try {
+          await loadAllStatistics();
+        } catch (error) {
+          console.error('Error initializing billing statistics:', error);
+        } finally {
+          if (typeof hideDashboardSkeletons === 'function') {
+            hideDashboardSkeletons();
+          }
+        }
+
         await loadBillingData();
       }
 
@@ -445,9 +504,15 @@
             totalItems = result.data.total;
             renderTable();
             updatePaginationUI();
+            if (typeof hideTableSkeleton === 'function') {
+              hideTableSkeleton('billing-table-body');
+            }
           }
         } catch (error) {
           console.error('Error loading billing data:', error);
+          if (typeof hideTableSkeleton === 'function') {
+            hideTableSkeleton('billing-table-body');
+          }
           document.getElementById('billing-table-body').innerHTML = `
             <tr>
               <td colspan="7" class="py-8 text-center text-sm text-danger">Error loading data. Please try again.</td>

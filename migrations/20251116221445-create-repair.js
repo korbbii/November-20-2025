@@ -2,54 +2,50 @@
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
-    await queryInterface.createTable('Repairs', {
+    await queryInterface.createTable('Services', {
       id: {
         allowNull: false,
         autoIncrement: true,
         primaryKey: true,
         type: Sequelize.INTEGER
       },
-      customerId: {
-        type: Sequelize.INTEGER,
-        allowNull: false,
-        references: {
-          model: 'Customers',
-          key: 'id'
-        },
-        onUpdate: 'CASCADE',
-        onDelete: 'CASCADE'
+      customer: {
+        type: Sequelize.STRING
       },
-      motorcycleId: {
-        type: Sequelize.INTEGER,
-        allowNull: false,
-        references: {
-          model: 'Motorcycles',
-          key: 'id'
-        },
-        onUpdate: 'CASCADE',
-        onDelete: 'CASCADE'
+      contact_no: {
+        type: Sequelize.STRING
       },
-      partId: {
-        type: Sequelize.INTEGER,
-        allowNull: false,
-        references: {
-          model: 'Parts',
-          key: 'id'
-        },
-        onUpdate: 'CASCADE',
-        onDelete: 'CASCADE'
+      address: {
+        type: Sequelize.STRING
       },
-      item: {
+      brand: {
+        type: Sequelize.STRING
+      },
+      type: {
+        type: Sequelize.STRING
+      },
+      model: {
         type: Sequelize.STRING
       },
       part_repaired: {
         type: Sequelize.STRING
       },
+      item: {
+        type: Sequelize.STRING
+      },
       status: {
         type: Sequelize.STRING
       },
+      service_fee: {
+        type: Sequelize.DECIMAL(10, 2)
+      },
       amount: {
-        type: Sequelize.DECIMAL
+        type: Sequelize.DECIMAL(10, 2)
+      },
+      service_type: {
+        type: Sequelize.ENUM('repair', 'restoration', 'maintenance'),
+        allowNull: true,
+        defaultValue: 'repair'
       },
       is_archive: {
         type: Sequelize.BOOLEAN,
@@ -66,7 +62,7 @@ module.exports = {
     });
   },
   async down(queryInterface, Sequelize) {
-    await queryInterface.dropTable('Repairs');
+    await queryInterface.dropTable('Services');
   }
 };
 

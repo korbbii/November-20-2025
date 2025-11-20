@@ -3,7 +3,7 @@ const {
   Model
 } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
-  class Part extends Model {
+  class Item extends Model {
     /**
      * Helper method for defining associations.
      * This method is not a part of Sequelize lifecycle.
@@ -13,14 +13,17 @@ module.exports = (sequelize, DataTypes) => {
       // define association here
     }
   }
-  Part.init({
+  Item.init({
     type: DataTypes.STRING,
     name: DataTypes.STRING,
-    quantity: DataTypes.INTEGER
+    quantity: DataTypes.INTEGER,
+    price: DataTypes.DECIMAL(10, 2),
+    sold: DataTypes.INTEGER
   }, {
     sequelize,
-    modelName: 'Part',
+    modelName: 'Item',
+    tableName: 'Items'
   });
-  return Part;
+  return Item;
 };
 

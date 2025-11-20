@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MotorTrade | Applications</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -141,7 +142,7 @@
             </div>
           </div>
           <button
-            onclick="openMotorcycleDetailsModal()"
+            onclick="openAddApplicationModal()"
             class="flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary/90 transition-colors"
           >
             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -154,7 +155,7 @@
         <!-- Mobile Add Button -->
         <div class="mt-4 lg:hidden">
           <button
-            onclick="openMotorcycleDetailsModal()"
+            onclick="openAddApplicationModal()"
             class="w-full flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary/90 transition-colors"
           >
             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -174,146 +175,94 @@
                     <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Personal Details</th>
                     <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Item</th>
                     <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Payment</th>
-                    <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Downpayment</th>
-                    <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Loan Amount</th>
                     <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Date</th>
                     <th class="text-left py-3 px-4 text-xs font-semibold text-slate-600">Actions</th>
                   </tr>
                 </thead>
-                <tbody id="transactions-table-body">
-                  <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                    <td class="py-3 px-4">
-                      <div>
-                        <p class="text-sm font-semibold text-slate-900">John Doe</p>
-                        <p class="text-xs text-slate-500 mt-0.5">+63 912 345 6789</p>
+                <tbody id="transactions-skeleton">
+                  <tr class="border-b border-slate-100">
+                    <td class="py-4 px-4">
+                      <div class="space-y-2">
+                        <div class="h-3 w-32 rounded bg-slate-200 animate-pulse"></div>
+                        <div class="h-2 w-20 rounded bg-slate-100 animate-pulse"></div>
                       </div>
                     </td>
-                    <td class="py-3 px-4">
-                      <p class="text-sm font-semibold text-slate-900">Honda CBR 150R</p>
+                    <td class="py-4 px-4">
+                      <div class="h-3 w-28 rounded bg-slate-200 animate-pulse"></div>
                     </td>
-                    <td class="py-3 px-4">
-                      <span class="inline-flex rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-semibold text-primary">Installment</span>
+                    <td class="py-4 px-4">
+                      <div class="h-5 w-20 rounded-full bg-slate-100 animate-pulse"></div>
                     </td>
-                    <td class="py-3 px-4">
-                      <p class="text-sm font-semibold text-slate-900">₱15,000.00</p>
+                    <td class="py-4 px-4">
+                      <div class="h-3 w-16 rounded bg-slate-200 animate-pulse"></div>
                     </td>
-                    <td class="py-3 px-4">
-                      <p class="text-sm font-semibold text-slate-900">₱85,000.00</p>
+                    <td class="py-4 px-4">
+                      <div class="h-3 w-20 rounded bg-slate-200 animate-pulse"></div>
                     </td>
-                    <td class="py-3 px-4 text-sm text-slate-600">Jan 15, 2024</td>
-                    <td class="py-3 px-4">
+                    <td class="py-4 px-4">
                       <div class="flex items-center gap-2">
-                        <button onclick="viewTransaction(1)" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
-                        </button>
-                        <button onclick="editApplication(1)" class="group relative rounded-xl border border-primary/20 bg-primary/10 p-2 text-primary hover:bg-primary/20 transition-colors" title="Edit">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Edit</span>
-                        </button>
-                        <button onclick="archiveApplication(1)" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
-                        </button>
+                        <div class="h-8 w-8 rounded-xl bg-slate-100 animate-pulse"></div>
+                        <div class="h-8 w-8 rounded-xl bg-slate-100 animate-pulse"></div>
+                        <div class="h-8 w-8 rounded-xl bg-slate-100 animate-pulse"></div>
                       </div>
                     </td>
                   </tr>
-                  <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                    <td class="py-3 px-4">
-                      <div>
-                        <p class="text-sm font-semibold text-slate-900">Jane Smith</p>
-                        <p class="text-xs text-slate-500 mt-0.5">+63 923 456 7890</p>
+                  <tr class="border-b border-slate-100">
+                    <td class="py-4 px-4">
+                      <div class="space-y-2">
+                        <div class="h-3 w-28 rounded bg-slate-200 animate-pulse"></div>
+                        <div class="h-2 w-16 rounded bg-slate-100 animate-pulse"></div>
                       </div>
                     </td>
-                    <td class="py-3 px-4">
-                      <p class="text-sm font-semibold text-slate-900">Yamaha MT-07</p>
+                    <td class="py-4 px-4">
+                      <div class="h-3 w-24 rounded bg-slate-200 animate-pulse"></div>
                     </td>
-                    <td class="py-3 px-4">
-                      <span class="inline-flex rounded-full bg-success/10 px-2.5 py-1 text-[10px] font-semibold text-success">Cash</span>
+                    <td class="py-4 px-4">
+                      <div class="h-5 w-16 rounded-full bg-slate-100 animate-pulse"></div>
                     </td>
-                    <td class="py-3 px-4">
-                      <p class="text-sm font-semibold text-slate-900">₱100,000.00</p>
+                    <td class="py-4 px-4">
+                      <div class="h-3 w-20 rounded bg-slate-200 animate-pulse"></div>
                     </td>
-                    <td class="py-3 px-4">
-                      <p class="text-sm font-semibold text-slate-900">₱0.00</p>
+                    <td class="py-4 px-4">
+                      <div class="h-3 w-16 rounded bg-slate-200 animate-pulse"></div>
                     </td>
-                    <td class="py-3 px-4 text-sm text-slate-600">Jan 12, 2024</td>
-                    <td class="py-3 px-4">
+                    <td class="py-4 px-4">
                       <div class="flex items-center gap-2">
-                        <button onclick="viewTransaction(2)" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
-                        </button>
-                        <button onclick="editApplication(2)" class="group relative rounded-xl border border-primary/20 bg-primary/10 p-2 text-primary hover:bg-primary/20 transition-colors" title="Edit">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Edit</span>
-                        </button>
-                        <button onclick="archiveApplication(2)" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
-                        </button>
+                        <div class="h-8 w-8 rounded-xl bg-slate-100 animate-pulse"></div>
+                        <div class="h-8 w-8 rounded-xl bg-slate-100 animate-pulse"></div>
+                        <div class="h-8 w-8 rounded-xl bg-slate-100 animate-pulse"></div>
                       </div>
                     </td>
                   </tr>
-                  <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                    <td class="py-3 px-4">
-                      <div>
-                        <p class="text-sm font-semibold text-slate-900">Michael Johnson</p>
-                        <p class="text-xs text-slate-500 mt-0.5">+63 934 567 8901</p>
+                  <tr class="border-b border-slate-100">
+                    <td class="py-4 px-4">
+                      <div class="space-y-2">
+                        <div class="h-3 w-24 rounded bg-slate-200 animate-pulse"></div>
+                        <div class="h-2 w-12 rounded bg-slate-100 animate-pulse"></div>
                       </div>
                     </td>
-                    <td class="py-3 px-4">
-                      <p class="text-sm font-semibold text-slate-900">Kawasaki Ninja 400</p>
+                    <td class="py-4 px-4">
+                      <div class="h-3 w-28 rounded bg-slate-200 animate-pulse"></div>
                     </td>
-                    <td class="py-3 px-4">
-                      <span class="inline-flex rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-semibold text-primary">Installment</span>
+                    <td class="py-4 px-4">
+                      <div class="h-5 w-20 rounded-full bg-slate-100 animate-pulse"></div>
                     </td>
-                    <td class="py-3 px-4">
-                      <p class="text-sm font-semibold text-slate-900">₱20,000.00</p>
+                    <td class="py-4 px-4">
+                      <div class="h-3 w-20 rounded bg-slate-200 animate-pulse"></div>
                     </td>
-                    <td class="py-3 px-4">
-                      <p class="text-sm font-semibold text-slate-900">₱180,000.00</p>
+                    <td class="py-4 px-4">
+                      <div class="h-3 w-16 rounded bg-slate-200 animate-pulse"></div>
                     </td>
-                    <td class="py-3 px-4 text-sm text-slate-600">Jan 10, 2024</td>
-                    <td class="py-3 px-4">
+                    <td class="py-4 px-4">
                       <div class="flex items-center gap-2">
-                        <button onclick="viewTransaction(3)" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
-                        </button>
-                        <button onclick="editApplication(3)" class="group relative rounded-xl border border-primary/20 bg-primary/10 p-2 text-primary hover:bg-primary/20 transition-colors" title="Edit">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Edit</span>
-                        </button>
-                        <button onclick="archiveApplication(3)" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
-                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-                          </svg>
-                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
-                        </button>
+                        <div class="h-8 w-8 rounded-xl bg-slate-100 animate-pulse"></div>
+                        <div class="h-8 w-8 rounded-xl bg-slate-100 animate-pulse"></div>
+                        <div class="h-8 w-8 rounded-xl bg-slate-100 animate-pulse"></div>
                       </div>
                     </td>
                   </tr>
                 </tbody>
+                <tbody id="transactions-table-body" class="hidden"></tbody>
               </table>
             </div>
           </article>
@@ -323,6 +272,7 @@
 
     <div id="sidebar-overlay" class="fixed inset-0 z-20 bg-slate-900/40 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden"></div>
     <script src="/js/main.js"></script>
+    <%- include('../../components/Sidemodals'); %>
     <script>
       // Multi-step form state
       let currentStep = 1;
@@ -332,19 +282,398 @@
       let motorcycleDetailsData = null;
       let selectedMotorcycle = null;
 
-      // Motorcycle data with prices (Philippines 2024 prices)
-      const motorcycleList = [
-        { id: 1, brand: 'Yamaha', model: 'R15 V3', type: 'Sport', name: 'Yamaha R15 V3', price: 175000, specs: '155cc, Liquid-cooled, 4-stroke, Single cylinder, DOHC, 6-speed transmission, Fuel injection, ABS' },
-        { id: 2, brand: 'Honda', model: 'Click 160i', type: 'Scooter', name: 'Honda Click 160i', price: 95000, specs: '160cc, Liquid-cooled, 4-stroke, Single cylinder, CVT transmission, Fuel injection, Combined braking system' },
-        { id: 3, brand: 'Suzuki', model: 'Burgman Street 125', type: 'Scooter', name: 'Suzuki Burgman Street 125', price: 82500, specs: '125cc, Air-cooled, 4-stroke, Single cylinder, CVT transmission, Fuel injection' },
-        { id: 4, brand: 'Kawasaki', model: 'Rouser RS200', type: 'Sport', name: 'Kawasaki Rouser RS200', price: 145000, specs: '200cc, Liquid-cooled, 4-stroke, Single cylinder, DOHC, 6-speed transmission, Fuel injection' },
-        { id: 5, brand: 'Honda', model: 'CBR150R', type: 'Sport', name: 'Honda CBR150R', price: 165000, specs: '150cc, Liquid-cooled, 4-stroke, Single cylinder, DOHC, 6-speed transmission, Fuel injection, ABS' },
-        { id: 6, brand: 'Yamaha', model: 'NMAX 155', type: 'Scooter', name: 'Yamaha NMAX 155', price: 124000, specs: '155cc, Liquid-cooled, 4-stroke, Single cylinder, CVT transmission, Fuel injection, ABS' },
-        { id: 7, brand: 'Suzuki', model: 'Raider R150', type: 'Sport', name: 'Suzuki Raider R150', price: 108000, specs: '150cc, Liquid-cooled, 4-stroke, Single cylinder, DOHC, 6-speed transmission, Fuel injection' },
-        { id: 8, brand: 'Kawasaki', model: 'Z250SL', type: 'Standard', name: 'Kawasaki Z250SL', price: 215000, specs: '250cc, Liquid-cooled, 4-stroke, Single cylinder, DOHC, 6-speed transmission, Fuel injection' },
-        { id: 9, brand: 'Honda', model: 'PCX160', type: 'Scooter', name: 'Honda PCX160', price: 134000, specs: '160cc, Liquid-cooled, 4-stroke, Single cylinder, CVT transmission, Fuel injection, ABS' },
-        { id: 10, brand: 'Yamaha', model: 'FZ16', type: 'Standard', name: 'Yamaha FZ16', price: 105000, specs: '150cc, Air-cooled, 4-stroke, Single cylinder, 5-speed transmission, Fuel injection' }
-      ];
+      const sidebarContext = '<%= typeof sidebarType !== "undefined" ? sidebarType : "" %>';
+      const motorcycleApiBase = sidebarContext === 'staff' ? '/api/staff/motorcycles' : '/api/motorcycles';
+      const applicationApiBase = sidebarContext === 'staff' ? '/api/staff/applications' : '/api/applications';
+      let applicationTransactions = [];
+      const applicationDetailsCache = new Map();
+      let motorcycleList = [];
+      let currentMotorcycleFilter = null;
+      let motorcycleFetchInFlight = null;
+      let isEditMode = false;
+      let editingApplicationId = null;
+      let pendingMotorcycleSelectionId = null;
+
+      function normalizeInputValue(value) {
+        if (value === undefined || value === null) return '';
+        return String(value);
+      }
+
+      function setInputValue(id, value) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.value = normalizeInputValue(value);
+      }
+
+      function setSelectValue(id, value) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const normalized =
+          value === undefined || value === null ? '' : String(value);
+        el.value = normalized;
+      }
+
+      function setRadioValue(name, value) {
+        const radios = document.querySelectorAll(`input[name="${name}"]`);
+        if (!radios.length) return;
+        const normalized =
+          value === undefined || value === null ? null : String(value);
+        radios.forEach((radio) => {
+          radio.checked = normalized !== null && String(radio.value) === normalized;
+        });
+      }
+
+      function formatDateForInput(value) {
+        if (!value) return '';
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return '';
+        return date.toISOString().split('T')[0];
+      }
+
+      function formatDateTimeForInput(value) {
+        if (!value) return '';
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return '';
+        const pad = (num) => String(num).padStart(2, '0');
+        return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
+          date.getDate()
+        )} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+      }
+
+      function setDateFieldValue(id, value) {
+        const formatted = formatDateForInput(value);
+        const input = document.getElementById(id);
+        if (!input) return;
+        input.value = formatted;
+        if (input._flatpickr) {
+          if (formatted) {
+            input._flatpickr.setDate(formatted, false);
+          } else {
+            input._flatpickr.clear();
+          }
+        }
+      }
+
+      function setDateTimeFieldValue(id, value) {
+        const formatted = formatDateTimeForInput(value);
+        const input = document.getElementById(id);
+        if (!input) return;
+        input.value = formatted;
+        if (input._flatpickr) {
+          if (formatted) {
+            input._flatpickr.setDate(formatted, false);
+          } else {
+            input._flatpickr.clear();
+          }
+        }
+      }
+
+      function setFieldsFromMap(fieldMap = {}, source = {}) {
+        Object.entries(fieldMap).forEach(([fieldId, key]) => {
+          if (!fieldId || !key) return;
+          setInputValue(fieldId, source[key]);
+        });
+      }
+
+      function queueMotorcycleSelection(id) {
+        pendingMotorcycleSelectionId = id ? String(id) : null;
+      }
+
+      function updateApplicationFormModeUi() {
+        const title = document.getElementById('application-form-title');
+        const subtitle = document.getElementById('application-form-subtitle');
+        const reviewSubmitBtn = document.getElementById('review-submit-btn');
+        const confirmationTitle = document.getElementById('confirmation-title');
+        const confirmationMessage = document.getElementById('confirmation-message');
+        const confirmationActionBtn = document.getElementById(
+          'confirmation-action-btn'
+        );
+        if (title) {
+          title.textContent = isEditMode ? 'Edit Application' : 'Add Application';
+        }
+        if (subtitle) {
+          subtitle.textContent = isEditMode
+            ? 'Update an existing application record'
+            : 'Create a new application record';
+        }
+        if (reviewSubmitBtn) {
+          reviewSubmitBtn.textContent = isEditMode
+            ? 'Update Application'
+            : 'Submit Transaction';
+        }
+        if (confirmationTitle) {
+          confirmationTitle.textContent = isEditMode
+            ? 'Confirm Update'
+            : 'Confirm Submission';
+        }
+        if (confirmationMessage) {
+          confirmationMessage.textContent = isEditMode
+            ? 'Are you sure you want to update this application? This action cannot be undone.'
+            : 'Are you sure you want to submit this transaction? This action cannot be undone.';
+        }
+        if (confirmationActionBtn) {
+          confirmationActionBtn.textContent = isEditMode
+            ? 'Confirm & Update'
+            : 'Confirm & Submit';
+        }
+      }
+
+      function setApplicationFormMode(mode = 'create') {
+        isEditMode = mode === 'edit';
+        updateApplicationFormModeUi();
+      }
+
+      function resetEditModeState() {
+        isEditMode = false;
+        editingApplicationId = null;
+        pendingMotorcycleSelectionId = null;
+        updateApplicationFormModeUi();
+      }
+
+      function escapeHtml(value) {
+        if (value === null || value === undefined) return '';
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function normalizeMotorcycleStatus(status) {
+        if (!status) return null;
+        const normalized = status.toString().toLowerCase().replace(/\s|_/g, '');
+        if (normalized === 'brandnew' || normalized === 'brand-new') return 'brandnew';
+        if (normalized === 'secondhand' || normalized === 'second-hand') return 'secondhand';
+        return null;
+      }
+
+      function mapMotorcycleRecord(record = {}) {
+        const brand = record.brand || '';
+        const model = record.model || '';
+        const nameParts = [brand.trim(), model.trim()].filter(Boolean);
+        const fallbackName = record.type || 'Motorcycle';
+
+        return {
+          id: record.id,
+          brand,
+          model,
+          type: record.type || '-',
+          name: nameParts.length ? nameParts.join(' ') : fallbackName,
+          price: Number(record.price) || 0,
+          status: normalizeMotorcycleStatus(record.motorcycle_status) || 'brandnew',
+          specs: record.specs || (record.color ? `Color: ${record.color}` : '-')
+        };
+      }
+
+      function showMotorcycleSelectorLoadingState(isLoading) {
+        const selectorText = document.getElementById('motorcycle-selector-text');
+        if (!selectorText) return;
+
+        if (isLoading) {
+          selectorText.textContent = 'Loading motorcycles...';
+          selectorText.classList.add('text-slate-500');
+          selectorText.classList.remove('text-slate-900', 'font-medium');
+        } else if (!selectedMotorcycle) {
+          selectorText.textContent = 'Search and select motorcycle...';
+          selectorText.classList.add('text-slate-500');
+          selectorText.classList.remove('text-slate-900', 'font-medium');
+        }
+      }
+
+      async function fetchMotorcyclesFromServer(statusFilter = null) {
+        const normalizedFilter = normalizeMotorcycleStatus(statusFilter);
+        const query = normalizedFilter ? `?status=${encodeURIComponent(normalizedFilter)}` : '';
+        const response = await fetch(`${motorcycleApiBase}${query}`, {
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error(`Failed to fetch motorcycles (${response.status})`);
+        }
+
+        const payload = await response.json();
+        if (!payload.success || !Array.isArray(payload.data)) {
+          throw new Error('Invalid motorcycle response format');
+        }
+
+        return payload.data.map(mapMotorcycleRecord);
+      }
+
+      async function loadMotorcycles(statusFilter = null, { force } = {}) {
+        const normalizedFilter = normalizeMotorcycleStatus(statusFilter);
+
+        if (!force && normalizedFilter === currentMotorcycleFilter && motorcycleList.length) {
+          return motorcycleList;
+        }
+
+        if (motorcycleFetchInFlight) {
+          try {
+            await motorcycleFetchInFlight;
+          } catch (error) {
+            console.warn('Previous motorcycle fetch failed:', error);
+          }
+        }
+
+        showMotorcycleSelectorLoadingState(true);
+        currentMotorcycleFilter = normalizedFilter;
+        motorcycleFetchInFlight = fetchMotorcyclesFromServer(normalizedFilter);
+
+        try {
+          const data = await motorcycleFetchInFlight;
+          motorcycleList = data;
+
+          if (
+            selectedMotorcycle &&
+            normalizedFilter &&
+            selectedMotorcycle.status !== normalizedFilter
+          ) {
+            clearMotorcycleSelection();
+          }
+
+          populateMotorcycleOptions(motorcycleList);
+          populateLoanMotorcycleOptions();
+          return motorcycleList;
+        } catch (error) {
+          console.error('Failed to load motorcycles:', error);
+          motorcycleList = [];
+          populateMotorcycleOptions([]);
+          populateLoanMotorcycleOptions();
+          return [];
+        } finally {
+          showMotorcycleSelectorLoadingState(false);
+          motorcycleFetchInFlight = null;
+        }
+      }
+
+      function getPaymentBadgeClass(paymentType, size = '2xs') {
+        const sizeClass = size === 'sm' ? 'text-xs' : 'text-[10px]';
+        if (paymentType === 'Cash') {
+          return `inline-flex rounded-full bg-success/10 px-2.5 py-1 ${sizeClass} font-semibold text-success`;
+        }
+        return `inline-flex rounded-full bg-primary/10 px-2.5 py-1 ${sizeClass} font-semibold text-primary`;
+      }
+
+      function formatApplicationDate(dateStr) {
+        if (!dateStr) return '-';
+        const date = new Date(dateStr);
+        if (Number.isNaN(date.getTime())) {
+          return dateStr;
+        }
+        return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
+      function showTransactionsSkeleton(isLoading) {
+        const skeleton = document.getElementById('transactions-skeleton');
+        const tableBody = document.getElementById('transactions-table-body');
+        if (!skeleton || !tableBody) return;
+
+        if (isLoading) {
+          skeleton.classList.remove('hidden');
+          tableBody.classList.add('hidden');
+        } else {
+          skeleton.classList.add('hidden');
+          tableBody.classList.remove('hidden');
+        }
+      }
+
+      function renderTransactionsTable(data = []) {
+        const tableBody = document.getElementById('transactions-table-body');
+        if (!tableBody) return;
+
+        if (!data.length) {
+          tableBody.innerHTML = `
+            <tr>
+              <td colspan="7" class="py-12 text-center text-sm text-slate-500">
+                No applications found.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tableBody.innerHTML = data.map(tx => {
+          const mobilePhone = tx.mobilePhone || tx.contactNumber || '-';
+          const emailAddress = tx.emailAddress || tx.contactEmail || '-';
+          const paymentLabel = tx.paymentMethod === 'installment' ? 'Installment' : 'Cash';
+          const paymentBadgeClass = getPaymentBadgeClass(paymentLabel);
+          return `
+            <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+              <td class="py-3 px-4">
+                <div>
+                  <p class="text-sm font-semibold text-slate-900">${escapeHtml(tx.applicantName || '-')}</p>
+                  <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(mobilePhone)}</p>
+                  <p class="text-xs text-slate-500">${escapeHtml(emailAddress)}</p>
+                </div>
+              </td>
+              <td class="py-3 px-4">
+                <p class="text-sm font-semibold text-slate-900">${escapeHtml(tx.motorcycleName || '-')}</p>
+              </td>
+              <td class="py-3 px-4">
+                <span class="${paymentBadgeClass}">${escapeHtml(paymentLabel)}</span>
+              </td>
+              <td class="py-3 px-4 text-sm text-slate-600">${escapeHtml(formatApplicationDate(tx.dateTime))}</td>
+              <td class="py-3 px-4">
+                <div class="flex items-center gap-2">
+                  <button onclick="viewTransaction(${tx.id})" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="View">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                    <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">View</span>
+                  </button>
+                  <button onclick="editApplication(${tx.id})" class="group relative rounded-xl border border-primary/20 bg-primary/10 p-2 text-primary hover:bg-primary/20 transition-colors" title="Edit">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                    <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Edit</span>
+                  </button>
+                  <button onclick="archiveApplication(${tx.id})" class="group relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-primary transition-colors" title="Archive">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                    </svg>
+                    <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">Archive</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      async function fetchApplications() {
+        const response = await fetch(applicationApiBase, {
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+        if (!response.ok) {
+          throw new Error('Failed to fetch applications');
+        }
+        const payload = await response.json();
+        if (!payload.success || !Array.isArray(payload.data)) {
+          throw new Error('Invalid applications response');
+        }
+        return payload.data;
+      }
+
+      async function loadApplicationsTable() {
+        showTransactionsSkeleton(true);
+        try {
+          const data = await fetchApplications();
+          applicationTransactions = Array.isArray(data) ? data : [];
+          renderTransactionsTable(applicationTransactions);
+        } catch (error) {
+          console.error('Failed to load applications:', error);
+          applicationTransactions = [];
+          renderTransactionsTable([]);
+          showErrorModal('Failed to load applications');
+        } finally {
+          showTransactionsSkeleton(false);
+        }
+      }
 
       // Motorcycle Dropdown Functions
       function toggleMotorcycleDropdown() {
@@ -365,7 +694,7 @@
         }
       }
 
-      function populateMotorcycleOptions(motorcycles) {
+      function populateMotorcycleOptions(motorcycles = motorcycleList) {
         const optionsContainer = document.getElementById('motorcycle-options');
         const noResults = document.getElementById('motorcycle-no-results');
         
@@ -426,15 +755,18 @@
         document.getElementById('motorcycle-type').value = motorcycle.type;
         document.getElementById('motorcycle-name').value = motorcycle.name;
         document.getElementById('motorcycle-specs').value = motorcycle.specs;
+        document.getElementById('motorcycle-status').value = motorcycle.status || 'brandnew';
         
         // Show selected motorcycle display
         document.getElementById('selected-motorcycle-display').classList.remove('hidden');
         document.getElementById('display-brand').textContent = motorcycle.brand;
         document.getElementById('display-model').textContent = motorcycle.model;
         document.getElementById('display-type').textContent = motorcycle.type;
+        document.getElementById('display-status').textContent = formatMotorcycleStatusLabel(motorcycle.status);
         document.getElementById('display-name').textContent = motorcycle.name;
         document.getElementById('display-price').textContent = formatCurrency(motorcycle.price);
         document.getElementById('display-specs').textContent = motorcycle.specs || '-';
+        updateLoanMotorcycleMetaDisplay();
         
         // Show payment information section
         document.getElementById('payment-information-section').classList.remove('hidden');
@@ -478,6 +810,7 @@
         document.getElementById('motorcycle-type').value = '';
         document.getElementById('motorcycle-name').value = '';
         document.getElementById('motorcycle-specs').value = '';
+        document.getElementById('motorcycle-status').value = '';
         
         // Clear installment amount if no motorcycle selected
         const paymentMethod = document.querySelector('input[name="payment-method"]:checked');
@@ -489,6 +822,15 @@
         
         // Hide display
         document.getElementById('selected-motorcycle-display').classList.add('hidden');
+        document.getElementById('display-brand').textContent = '-';
+        document.getElementById('display-model').textContent = '-';
+        document.getElementById('display-type').textContent = '-';
+        document.getElementById('display-status').textContent = '-';
+        document.getElementById('display-name').textContent = '-';
+        document.getElementById('display-price').textContent = formatCurrency(0);
+        document.getElementById('display-specs').textContent = '-';
+        updateLoanMotorcycleMetaDisplay();
+        handleLoanPaymentTypeChange();
         
         // Hide payment information section
         document.getElementById('payment-information-section').classList.add('hidden');
@@ -516,6 +858,9 @@
         // Hide payment section until motorcycle is selected
         document.getElementById('payment-information-section').classList.add('hidden');
         toggleInstallmentFields();
+        if (!motorcycleList.length) {
+          loadMotorcycles(null, { force: true });
+        }
       }
 
       function closeMotorcycleDetailsModal() {
@@ -590,6 +935,725 @@
           minimumFractionDigits: 2,
           maximumFractionDigits: 2
         });
+      }
+
+      const hasValue = (value) =>
+        !(value === null || value === undefined || value === '');
+
+      function formatValueOrDash(value) {
+        if (!hasValue(value)) return '-';
+        if (value instanceof Date) {
+          return value.toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric'
+          });
+        }
+        return String(value);
+      }
+
+      function formatDateDisplay(value) {
+        if (!hasValue(value)) return '-';
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) {
+          return formatValueOrDash(value);
+        }
+        return date.toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+      }
+
+      function formatDateTimeDisplay(value) {
+        if (!hasValue(value)) return '-';
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) {
+          return formatValueOrDash(value);
+        }
+        return date.toLocaleString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit'
+        });
+      }
+
+      function formatCurrencyOrDash(value) {
+        if (!hasValue(value)) return '-';
+        const amount = Number(value);
+        if (Number.isNaN(amount)) {
+          return formatValueOrDash(value);
+        }
+        return formatCurrency(amount);
+      }
+
+      function formatPercentageOrDash(value) {
+        if (!hasValue(value)) return '-';
+        const numeric = Number(value);
+        if (Number.isNaN(numeric)) {
+          return formatValueOrDash(value);
+        }
+        return `${numeric.toFixed(2)}%`;
+      }
+
+      function capitalizeText(value) {
+        if (!hasValue(value)) return '-';
+        const stringValue = String(value);
+        return stringValue.charAt(0).toUpperCase() + stringValue.slice(1);
+      }
+
+      function formatLoanTermDisplay(value) {
+        if (!hasValue(value)) return '-';
+        return `${value} month${Number(value) === 1 ? '' : 's'}`;
+      }
+
+      function resolveFieldValue(data, field) {
+        if (!data) return null;
+        if (typeof field.getter === 'function') {
+          return field.getter(data);
+        }
+        if (Array.isArray(field.path)) {
+          return field.path.reduce(
+            (acc, key) =>
+              acc !== null && acc !== undefined ? acc[key] ?? null : null,
+            data
+          );
+        }
+        return data[field.key];
+      }
+
+      function renderKeyValueSection(title, data, fields = []) {
+        const content =
+          data && fields.length
+            ? fields
+                .map((field) => {
+                  const rawValue = resolveFieldValue(data, field);
+                  const formatted = field.formatter
+                    ? field.formatter(rawValue)
+                    : formatValueOrDash(rawValue);
+                  return `
+                    <div class="flex items-start justify-between gap-3 py-1 border-b border-slate-100 last:border-b-0">
+                      <span class="text-[11px] font-semibold text-slate-600">${escapeHtml(field.label)}</span>
+                      <span class="text-[11px] text-slate-900 text-right">${escapeHtml(formatted)}</span>
+                    </div>
+                  `;
+                })
+                .join('')
+            : '<p class="text-xs text-slate-500">No data provided.</p>';
+
+        return `
+          <section class="rounded-2xl border border-slate-200 p-4 bg-white">
+            <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">${escapeHtml(
+              title
+            )}</h4>
+            ${content}
+          </section>
+        `;
+      }
+
+      function setViewModalLoadingState() {
+        const body = document.getElementById('view-modal-body');
+        if (body) {
+          body.innerHTML = `
+            <div class="py-10 text-center text-sm text-slate-500">
+              Loading application details...
+            </div>
+          `;
+        }
+      }
+
+      function setViewModalErrorState(message) {
+        const body = document.getElementById('view-modal-body');
+        if (body) {
+          body.innerHTML = `
+            <div class="py-10 text-center text-sm text-danger">
+              ${escapeHtml(message || 'Failed to load application details.')}
+            </div>
+          `;
+        }
+      }
+
+      const referralDetailFields = [
+        { key: 'name', label: 'Name' },
+        { key: 'dealer', label: 'Dealer' },
+        { key: 'dealerCode', label: 'Dealer Code' },
+        { key: 'dateTime', label: 'Date / Time', formatter: formatDateTimeDisplay },
+        { key: 'borrowerType', label: 'Borrower Type' },
+        { key: 'loanPurpose', label: 'Loan Purpose' },
+        { key: 'loanType', label: 'Loan Type' },
+        { key: 'loanAmount', label: 'Loan Amount', formatter: formatCurrencyOrDash },
+        { key: 'term', label: 'Term', formatter: formatLoanTermDisplay },
+        { key: 'downpayment', label: 'Downpayment', formatter: formatCurrencyOrDash }
+      ];
+
+      const motorcycleDetailFields = [
+        { key: 'name', label: 'Motorcycle Name' },
+        { key: 'brand', label: 'Brand' },
+        { key: 'model', label: 'Model' },
+        { key: 'type', label: 'Type' },
+        {
+          key: 'status',
+          label: 'Status',
+          formatter: (value) => {
+            if (!hasValue(value)) return '-';
+            const normalized = value.replace(/[_-]/g, ' ');
+            return capitalizeText(normalized);
+          }
+        },
+        { key: 'specs', label: 'Specifications' },
+        { key: 'price', label: 'Price', formatter: formatCurrencyOrDash },
+        {
+          key: 'paymentMethod',
+          label: 'Payment Method',
+          formatter: (value) => {
+            if (!hasValue(value)) return '-';
+            return value === 'installment' ? 'Installment' : 'Cash';
+          }
+        },
+        { key: 'terms', label: 'Terms', formatter: formatLoanTermDisplay },
+        { key: 'startDate', label: 'Start Date', formatter: formatDateDisplay },
+        { key: 'endDate', label: 'End Date', formatter: formatDateDisplay },
+        { key: 'loanAmount', label: 'Loan Amount', formatter: formatCurrencyOrDash },
+        { key: 'downpayment', label: 'Downpayment', formatter: formatCurrencyOrDash }
+      ];
+
+      const personalDetailFields = [
+        { key: 'firstName', label: 'First Name' },
+        { key: 'middleName', label: 'Middle Name' },
+        { key: 'lastName', label: 'Last Name' },
+        { key: 'nickname', label: 'Nickname' },
+        { key: 'gender', label: 'Gender', formatter: capitalizeText },
+        { key: 'nationality', label: 'Nationality' },
+        { key: 'age', label: 'Age' },
+        { key: 'birthdate', label: 'Birthdate', formatter: formatDateDisplay },
+        { key: 'tin', label: 'TIN' },
+        { key: 'maritalStatus', label: 'Marital Status', formatter: capitalizeText },
+        { key: 'birthplace', label: 'Birthplace' },
+        { key: 'sssGsis', label: 'SSS / GSIS' },
+        { key: 'children', label: 'No. of Children & Ages' },
+        { key: 'education', label: 'Educational Attainment' },
+        { key: 'motherFirstName', label: "Mother's First Name" },
+        { key: 'motherMiddleName', label: "Mother's Middle Name" },
+        { key: 'motherLastName', label: "Mother's Last Name" },
+        { key: 'dependents', label: 'No. of Dependents' }
+      ];
+
+      const addressDetailFields = [
+        { key: 'presentStreet', label: 'Present Street' },
+        { key: 'presentBrgy', label: 'Present Barangay' },
+        { key: 'presentCity', label: 'Present City / Municipality' },
+        { key: 'presentProvince', label: 'Present Province' },
+        { key: 'presentZipCode', label: 'Present Zip Code' },
+        {
+          key: 'residenceOwnership',
+          label: 'Residence Ownership',
+          formatter: capitalizeText
+        },
+        { key: 'residenceOthersSpecify', label: 'Residence - Others Specify' },
+        { key: 'homeTelNo', label: 'Home Tel. No.' },
+        { key: 'homeFaxNo', label: 'Home Fax No.' },
+        { key: 'lengthOfStayYears', label: 'Length of Stay (Years)' },
+        { key: 'lengthOfStayMonths', label: 'Length of Stay (Months)' },
+        { key: 'mobilePhone', label: 'Mobile Phone' },
+        {
+          key: 'mobilePhoneType',
+          label: 'Mobile Type',
+          formatter: capitalizeText
+        },
+        { key: 'emailAddress', label: 'Email Address' },
+        { key: 'permanentStreet', label: 'Permanent Street' },
+        { key: 'permanentBrgy', label: 'Permanent Barangay' },
+        { key: 'permanentCity', label: 'Permanent City / Municipality' },
+        { key: 'permanentProvince', label: 'Permanent Province' },
+        { key: 'permanentZipCode', label: 'Permanent Zip Code' },
+        { key: 'previousStreet', label: 'Previous Street' },
+        { key: 'previousBrgy', label: 'Previous Barangay' },
+        { key: 'previousCity', label: 'Previous City / Municipality' },
+        { key: 'previousProvince', label: 'Previous Province' },
+        { key: 'previousZipCode', label: 'Previous Zip Code' },
+        { key: 'facebook', label: 'Facebook' },
+        { key: 'instagram', label: 'Instagram' },
+        { key: 'socialMediaOthers', label: 'Other Social Media' }
+      ];
+
+      const beneficialOwnerDetailFields = [
+        { key: 'branchUnit', label: 'Branch Unit' },
+        { key: 'accountName', label: 'Account Name' },
+        { key: 'accountNo', label: 'Account Number' },
+        { key: 'cifNo', label: 'CIF Number' },
+        { key: 'beneficiaryName', label: 'Beneficiary Name' },
+        { key: 'beneficiaryAddress', label: 'Beneficiary Address' },
+        {
+          key: 'beneficiaryBirth',
+          label: 'Beneficiary Birth Date',
+          formatter: formatDateDisplay
+        },
+        { key: 'beneficiaryBirthplace', label: 'Beneficiary Birthplace' },
+        { key: 'beneficiaryContact', label: 'Beneficiary Contact' },
+        {
+          key: 'beneficiaryNationality',
+          label: 'Beneficiary Nationality'
+        },
+        {
+          key: 'beneficiaryOwnership',
+          label: 'Beneficiary Ownership',
+          formatter: formatPercentageOrDash
+        }
+      ];
+
+      const businessDetailFields = [
+        { key: 'employerName', label: 'Present Employer / Business Name' },
+        { key: 'natureBusiness', label: 'Nature of Business' },
+        { key: 'yearsBusiness', label: 'Years in Business' },
+        { key: 'employerStreet', label: 'Business Street' },
+        { key: 'employerBrgy', label: 'Business Barangay' },
+        {
+          key: 'employerCity',
+          label: 'Business City / Municipality / Province'
+        },
+        { key: 'employerZip', label: 'Business Zip Code' },
+        {
+          key: 'businessRegistered',
+          label: 'Business Registered',
+          formatter: capitalizeText
+        },
+        {
+          key: 'employmentStatus',
+          label: 'Employment Status',
+          formatter: capitalizeText
+        },
+        {
+          key: 'employmentOthersSpecify',
+          label: 'Employment Status - Others Specify'
+        },
+        { key: 'employmentEmail', label: 'Employment Email' },
+        { key: 'natureWork', label: 'Nature of Work' },
+        { key: 'employmentTelFax', label: 'Employment Tel/Fax' },
+        { key: 'rankPosition', label: 'Rank / Position / % Ownership' },
+        { key: 'previousEmployerName', label: 'Previous Employer Name' },
+        { key: 'previousEmployerTel', label: 'Previous Employer Tel.' },
+        { key: 'previousServiceYears', label: 'Previous Service (Years)' },
+        { key: 'previousServiceMonths', label: 'Previous Service (Months)' },
+        { key: 'previousEmployerStreet', label: 'Previous Employer Street' },
+        { key: 'previousEmployerBrgy', label: 'Previous Employer Barangay' },
+        {
+          key: 'previousEmployerCity',
+          label: 'Previous Employer City / Municipality'
+        },
+        { key: 'previousEmployerZip', label: 'Previous Employer Zip Code' },
+        {
+          key: 'previousRankPosition',
+          label: 'Previous Rank / Position'
+        }
+      ];
+
+      const spouseDetailFields = [
+        { key: 'spouseFirstName', label: 'First Name' },
+        { key: 'spouseMiddleName', label: 'Middle Name' },
+        { key: 'spouseLastName', label: 'Last Name' },
+        { key: 'spouseNickname', label: 'Nickname' },
+        { key: 'spouseMobile', label: 'Mobile Phone' },
+        { key: 'spouseNationality', label: 'Nationality' },
+        { key: 'spouseAcrNo', label: 'ACR Number' },
+        { key: 'spouseAge', label: 'Age' },
+        { key: 'spouseBirthdate', label: 'Birthdate', formatter: formatDateDisplay },
+        { key: 'spouseBirthplace', label: 'Birthplace' },
+        { key: 'spouseStreet', label: 'Street' },
+        { key: 'spouseBrgy', label: 'Barangay' },
+        { key: 'spouseCity', label: 'City / Municipality' },
+        { key: 'spouseZip', label: 'Zip Code' },
+        { key: 'spouseTel', label: 'Telephone Number' }
+      ];
+
+      const monthlyIncomeDetailFields = [
+        {
+          key: 'sourceOfFund',
+          label: 'Source of Fund',
+          formatter: capitalizeText
+        },
+        { key: 'incomeOthersSpecify', label: 'Source of Fund - Others' },
+        { key: 'salary', label: 'Salary', formatter: formatCurrencyOrDash },
+        {
+          key: 'businessIncome',
+          label: 'Business Income',
+          formatter: formatCurrencyOrDash
+        },
+        {
+          key: 'otherIncome',
+          label: 'Other Income',
+          formatter: formatCurrencyOrDash
+        },
+        {
+          key: 'grossIncome',
+          label: 'Gross Income',
+          formatter: formatCurrencyOrDash
+        }
+      ];
+
+      const personalReferenceDetailFields = [
+        { key: 'referenceName', label: 'Name' },
+        { key: 'referenceStreet', label: 'Street' },
+        { key: 'referenceBrgy', label: 'Barangay' },
+        { key: 'referenceCity', label: 'City / Municipality' },
+        { key: 'referenceProvince', label: 'Province' },
+        { key: 'referenceZip', label: 'Zip Code' },
+        { key: 'referenceContact', label: 'Contact Details' },
+        { key: 'referenceRelationship', label: 'Relationship' }
+      ];
+
+      const applicationDetailSectionsConfig = [
+        {
+          title: 'Referral Information',
+          getData: (details) => details.referralInfo,
+          fields: referralDetailFields
+        },
+        {
+          title: 'Motorcycle & Billing Details',
+          getData: (details) => {
+            const motorcycle = details.motorcycle || {};
+            const billing = details.billing || {};
+            const composedName = [motorcycle.brand, motorcycle.model]
+              .filter(Boolean)
+              .join(' ')
+              .trim();
+            return {
+              name: composedName || motorcycle.name || '-',
+              brand: motorcycle.brand,
+              model: motorcycle.model,
+              type: motorcycle.type,
+              status: motorcycle.status || motorcycle.motorcycle_status,
+              specs: motorcycle.specs,
+              price: motorcycle.price,
+              paymentMethod: billing.paymentMethod,
+              terms: billing.terms,
+              startDate: billing.startDate,
+              endDate: billing.endDate,
+              loanAmount: billing.loanAmount,
+              downpayment: billing.downpayment
+            };
+          },
+          fields: motorcycleDetailFields
+        },
+        {
+          title: 'Personal Details',
+          getData: (details) => details.personalDetails,
+          fields: personalDetailFields
+        },
+        {
+          title: 'Address & Contact Details',
+          getData: (details) => details.addressDetails,
+          fields: addressDetailFields
+        },
+        {
+          title: 'Beneficial Owner Details',
+          getData: (details) => details.beneficialOwnerDetails,
+          fields: beneficialOwnerDetailFields
+        },
+        {
+          title: 'Business / Employment Details',
+          getData: (details) => details.businessEmploymentDetails,
+          fields: businessDetailFields
+        },
+        {
+          title: 'Spouse Details',
+          getData: (details) => details.spouseDetails,
+          fields: spouseDetailFields
+        },
+        {
+          title: 'Monthly Income',
+          getData: (details) => details.monthlyIncome,
+          fields: monthlyIncomeDetailFields
+        },
+        {
+          title: 'Personal References',
+          getData: (details) => details.personalReferences,
+          fields: personalReferenceDetailFields
+        }
+      ];
+
+      function renderViewDetailSections(details) {
+        const body = document.getElementById('view-modal-body');
+        if (!body) return;
+        const sectionsHtml = applicationDetailSectionsConfig
+          .map((section) => {
+            const sectionData = section.getData
+              ? section.getData(details)
+              : details[section.dataKey];
+            return renderKeyValueSection(
+              section.title,
+              sectionData,
+              section.fields || []
+            );
+          })
+          .join('');
+        body.innerHTML = sectionsHtml;
+      }
+
+      function formatMotorcycleStatusLabel(status) {
+        return status === 'secondhand' ? 'Second Hand' : 'Brand New';
+      }
+
+      let loanTypeListenersInitialized = false;
+
+      function getSelectedLoanTypeStatus() {
+        const loanTypeRadio = document.querySelector('input[name="loan-type"]:checked');
+        if (!loanTypeRadio) return null;
+        if (loanTypeRadio.value === 'second-hand') return 'secondhand';
+        if (loanTypeRadio.value === 'brand-new') return 'brandnew';
+        return null;
+      }
+
+      function populateLoanMotorcycleOptions() {
+        const select = document.getElementById('add-motorcycle-select');
+        if (!select) return;
+        const desiredStatus = getSelectedLoanTypeStatus();
+        const filteredList = desiredStatus ? motorcycleList.filter(mc => mc.status === desiredStatus) : motorcycleList;
+        const currentValue = select.value;
+        select.innerHTML = `
+          <option value="">Select motorcycle</option>
+          ${filteredList.map(mc => `<option value="${mc.id}">${escapeHtml(mc.name)} • ${formatCurrency(mc.price)}</option>`).join('')}
+        `;
+        if (currentValue && filteredList.some(mc => String(mc.id) === currentValue)) {
+          select.value = currentValue;
+        } else {
+          select.value = '';
+          handleLoanMotorcycleSelect('');
+        }
+      }
+
+      function ensureMotorcycleDetailsData() {
+        if (motorcycleDetailsData) return motorcycleDetailsData;
+        if (selectedMotorcycle) {
+          motorcycleDetailsData = {
+            brand: selectedMotorcycle.brand,
+            model: selectedMotorcycle.model,
+            type: selectedMotorcycle.type,
+            name: selectedMotorcycle.name,
+            price: selectedMotorcycle.price,
+            specs: selectedMotorcycle.specs || '',
+            motorcycleStatus: selectedMotorcycle.status || 'brandnew',
+            motorcycleId: selectedMotorcycle.id
+          };
+          return motorcycleDetailsData;
+        }
+        return null;
+      }
+
+      function handleLoanMotorcycleSelect(value) {
+        const selected = motorcycleList.find(mc => String(mc.id) === String(value));
+        if (!selected) {
+          selectedMotorcycle = null;
+          motorcycleDetailsData = null;
+          updateLoanMotorcycleMetaDisplay();
+          handleLoanPaymentTypeChange();
+          return;
+        }
+        selectedMotorcycle = selected;
+        const data = ensureMotorcycleDetailsData() || {};
+        motorcycleDetailsData = {
+          ...data,
+          brand: selected.brand,
+          model: selected.model,
+          type: selected.type,
+          name: selected.name,
+          price: selected.price,
+          specs: selected.specs || '',
+          motorcycleStatus: selected.status || 'brandnew',
+          motorcycleId: selected.id
+        };
+        updateLoanMotorcycleMetaDisplay();
+        handleLoanPaymentTypeChange();
+      }
+
+      function initLoanTypeMotorcycleListeners() {
+        if (loanTypeListenersInitialized) return;
+        const loanTypeRadios = document.querySelectorAll('input[name="loan-type"]');
+        loanTypeRadios.forEach(radio => {
+          radio.addEventListener('change', () => {
+            loadMotorcycles(getSelectedLoanTypeStatus());
+          });
+        });
+        loanTypeListenersInitialized = true;
+      }
+
+      function getSelectedMotorcyclePrice() {
+        if (selectedMotorcycle && selectedMotorcycle.price) {
+          return Number(selectedMotorcycle.price);
+        }
+        if (motorcycleDetailsData && motorcycleDetailsData.price) {
+          return Number(motorcycleDetailsData.price);
+        }
+        return 0;
+      }
+
+      function updateLoanTypeByStatus(status) {
+        if (!status) return;
+        const normalized = status === 'secondhand' ? 'second-hand' : 'brand-new';
+        const radio = document.querySelector(`input[name="loan-type"][value="${normalized}"]`);
+        if (radio) {
+          radio.checked = true;
+        }
+      }
+
+      function updateLoanMotorcycleMetaDisplay() {
+        const summary = document.getElementById('selected-motorcycle-summary');
+        if (!summary) return;
+        if (!selectedMotorcycle) {
+          summary.textContent = 'Select a motorcycle to auto-fill status, type, and price.';
+          return;
+        }
+        const statusLabel = formatMotorcycleStatusLabel(selectedMotorcycle.status);
+        const typeLabel = selectedMotorcycle.type || '-';
+        const priceLabel = formatCurrency(selectedMotorcycle.price || 0);
+        summary.textContent = `${selectedMotorcycle.name} • ${statusLabel} • ${typeLabel} • ${priceLabel}`;
+        updateLoanTypeByStatus(selectedMotorcycle.status);
+      }
+
+      function handleLoanPaymentTypeChange() {
+        const loanAmountInput = document.getElementById('add-loan-amount');
+        const termInput = document.getElementById('add-term');
+        const downpaymentInput = document.getElementById('add-downpayment');
+        const termGroup = document.getElementById('loan-term-group');
+        const downpaymentGroup = document.getElementById('loan-downpayment-group');
+        const borrowerTypeRadios = document.querySelectorAll('input[name="borrower-type"]');
+        const loanPurposeSelect = document.getElementById('add-loan-purpose');
+        if (!loanAmountInput || !termInput || !downpaymentInput) return;
+
+        const paymentTypeRadio = document.querySelector('input[name="loan-payment-type"]:checked');
+        const paymentType = paymentTypeRadio ? paymentTypeRadio.value : null;
+
+        if (paymentType === 'cash') {
+          const price = getSelectedMotorcyclePrice();
+          if (price) {
+            loanAmountInput.value = price;
+          }
+          loanAmountInput.readOnly = true;
+          termGroup?.classList.add('hidden');
+          downpaymentGroup?.classList.add('hidden');
+          termInput.required = false;
+          downpaymentInput.required = false;
+          termInput.value = '';
+          downpaymentInput.value = '';
+        } else if (paymentType === 'installment') {
+          loanAmountInput.readOnly = false;
+          termGroup?.classList.remove('hidden');
+          downpaymentGroup?.classList.remove('hidden');
+          termInput.required = true;
+          downpaymentInput.required = true;
+          if (!loanAmountInput.value) {
+            loanAmountInput.value = motorcycleDetailsData?.loanAmount || getSelectedMotorcyclePrice() || '';
+          }
+          if (motorcycleDetailsData?.terms && !termInput.value) {
+            termInput.value = motorcycleDetailsData.terms;
+          }
+          if (motorcycleDetailsData?.downpayment && !downpaymentInput.value) {
+            downpaymentInput.value = motorcycleDetailsData.downpayment;
+          }
+        } else {
+          loanAmountInput.readOnly = false;
+          termGroup?.classList.add('hidden');
+          downpaymentGroup?.classList.add('hidden');
+          termInput.required = false;
+          downpaymentInput.required = false;
+        }
+
+        const details = ensureMotorcycleDetailsData();
+        if (details) {
+          if (paymentType) {
+            details.paymentMethod = paymentType;
+          }
+          if (paymentType === 'cash') {
+            const price = parseFloat(loanAmountInput.value) || getSelectedMotorcyclePrice();
+            details.amount = price;
+            details.loanAmount = price;
+            details.terms = null;
+            details.downpayment = null;
+          } else if (paymentType === 'installment') {
+            details.loanAmount = parseFloat(loanAmountInput.value) || getSelectedMotorcyclePrice();
+            details.terms = termInput.value ? parseInt(termInput.value, 10) : details.terms;
+            details.downpayment = downpaymentInput.value ? parseFloat(downpaymentInput.value) : details.downpayment;
+          }
+          motorcycleDetailsData = details;
+        } else {
+          motorcycleDetailsData = null;
+        }
+
+        const borrowerTypeRequired = paymentType !== 'cash';
+        borrowerTypeRadios.forEach(radio => {
+          radio.required = borrowerTypeRequired;
+        });
+        if (!borrowerTypeRequired) {
+          clearRadioGroupError('borrower-type');
+        }
+
+        const loanPurposeRequired = paymentType !== 'cash';
+        if (loanPurposeSelect) {
+          loanPurposeSelect.required = loanPurposeRequired;
+          if (!loanPurposeRequired) {
+            clearFieldError('add-loan-purpose');
+          }
+        }
+      }
+
+      function prefillLoanFieldsFromMotorcycleDetails() {
+        populateLoanMotorcycleOptions();
+        updateLoanMotorcycleMetaDisplay();
+        const loanAmountInput = document.getElementById('add-loan-amount');
+        const termInput = document.getElementById('add-term');
+        const downpaymentInput = document.getElementById('add-downpayment');
+        const select = document.getElementById('add-motorcycle-select');
+        if (!loanAmountInput || !termInput || !downpaymentInput) return;
+
+        let paymentType = motorcycleDetailsData?.paymentMethod || (selectedMotorcycle ? 'cash' : null);
+        if (motorcycleDetailsData && !motorcycleDetailsData.paymentMethod && paymentType) {
+          motorcycleDetailsData.paymentMethod = paymentType;
+        }
+        if (paymentType) {
+          const radio = document.querySelector(`input[name="loan-payment-type"][value="${paymentType}"]`);
+          if (radio) {
+            radio.checked = true;
+          }
+        } else {
+          const checked = document.querySelector('input[name="loan-payment-type"]:checked');
+          if (checked) {
+            checked.checked = false;
+          }
+        }
+
+        if (select) {
+          const desiredValue =
+            pendingMotorcycleSelectionId ||
+            (motorcycleDetailsData?.motorcycleId
+              ? String(motorcycleDetailsData.motorcycleId)
+              : selectedMotorcycle
+              ? String(selectedMotorcycle.id)
+              : '');
+          select.value = desiredValue || '';
+          if (select.value) {
+            handleLoanMotorcycleSelect(select.value);
+          } else {
+            handleLoanMotorcycleSelect('');
+          }
+          pendingMotorcycleSelectionId = null;
+        }
+
+        if (paymentType === 'cash') {
+          loanAmountInput.value = motorcycleDetailsData?.amount || motorcycleDetailsData?.price || getSelectedMotorcyclePrice() || '';
+          termInput.value = '';
+          downpaymentInput.value = '';
+        } else if (paymentType === 'installment') {
+          loanAmountInput.value = motorcycleDetailsData?.loanAmount || getSelectedMotorcyclePrice() || '';
+          termInput.value = motorcycleDetailsData?.terms || '';
+          downpaymentInput.value = motorcycleDetailsData?.downpayment || '';
+        } else {
+          loanAmountInput.value = getSelectedMotorcyclePrice() || '';
+          termInput.value = '';
+          downpaymentInput.value = '';
+        }
+
+        handleLoanPaymentTypeChange();
       }
 
       function toggleInstallmentFields() {
@@ -780,6 +1844,7 @@
           name: selectedMotorcycle.name,
           price: selectedMotorcycle.price,
           specs: selectedMotorcycle.specs || '',
+          motorcycleStatus: selectedMotorcycle.status || 'brandnew',
           paymentMethod: paymentMethod,
           amount: paymentMethod === 'cash' ? parseFloat(document.getElementById('cash-amount').value) : null,
           terms: paymentMethod === 'installment' ? parseInt(document.getElementById('installment-terms').value) : null,
@@ -828,7 +1893,21 @@
       }
 
       // Modal Functions
-      function openAddApplicationModal() {
+      function openAddApplicationModal(mode = 'create') {
+        if (mode === 'edit') {
+          setApplicationFormMode('edit');
+        } else {
+          resetEditModeState();
+          const form = document.getElementById('add-application-form');
+          if (form) {
+            form.reset();
+          }
+          motorcycleDetailsData = null;
+          selectedMotorcycle = null;
+          pendingMotorcycleSelectionId = null;
+          handleLoanMotorcycleSelect('');
+          handleLoanPaymentTypeChange();
+        }
         currentStep = 1;
         clearAllErrors();
         updateStepDisplay();
@@ -842,6 +1921,11 @@
           initEmploymentStatusListeners();
           initSourceOfFundListeners();
           initFieldValidators();
+          initLoanTypeMotorcycleListeners();
+          const desiredStatus = getSelectedLoanTypeStatus();
+          loadMotorcycles(desiredStatus).finally(() => {
+            prefillLoanFieldsFromMotorcycleDetails();
+          });
         }, 100);
       }
 
@@ -863,7 +1947,7 @@
         });
 
         // Add change event listeners to radio buttons
-        const radioGroups = ['borrower-type', 'loan-type', 'residence-ownership', 'mobile-phone-type', 'source-of-fund'];
+        const radioGroups = ['borrower-type', 'loan-type', 'loan-payment-type', 'residence-ownership', 'mobile-phone-type', 'source-of-fund'];
         radioGroups.forEach(groupName => {
           const radios = document.querySelectorAll(`input[name="${groupName}"]`);
           radios.forEach(radio => {
@@ -880,6 +1964,13 @@
         document.body.style.overflow = 'auto';
         // Reset form
         document.getElementById('add-application-form').reset();
+        motorcycleDetailsData = null;
+        selectedMotorcycle = null;
+        const loanMotorcycleSelect = document.getElementById('add-motorcycle-select');
+        if (loanMotorcycleSelect) {
+          loanMotorcycleSelect.value = '';
+          handleLoanMotorcycleSelect('');
+        }
         // Destroy date picker instances
         if (dateTimePicker) {
           dateTimePicker.destroy();
@@ -899,6 +1990,7 @@
         }
         currentStep = 1;
         updateStepDisplay();
+        resetEditModeState();
       }
 
       function updateStepDisplay() {
@@ -1059,12 +2151,25 @@
           isValid = validateField('add-dealer', 'Dealer') && isValid;
           isValid = validateField('add-dealer-code', 'Dealer Code') && isValid;
           isValid = validateField('add-date-time', 'Date/Time') && isValid;
-          isValid = validateRadioGroup('borrower-type', 'Borrower Type') && isValid;
-          isValid = validateField('add-loan-purpose', 'Loan Purpose') && isValid;
+          const borrowerTypeRadios = document.querySelectorAll('input[name="borrower-type"]');
+          const borrowerTypeRequired = Array.from(borrowerTypeRadios).some(radio => radio.required);
+          if (borrowerTypeRequired) {
+            isValid = validateRadioGroup('borrower-type', 'Borrower Type') && isValid;
+          }
+          const loanPurposeField = document.getElementById('add-loan-purpose');
+          if (!loanPurposeField || loanPurposeField.required) {
+            isValid = validateField('add-loan-purpose', 'Loan Purpose') && isValid;
+          }
           isValid = validateRadioGroup('loan-type', 'Loan Type') && isValid;
+          isValid = validateField('add-motorcycle-select', 'Motorcycle') && isValid;
+          isValid = validateRadioGroup('loan-payment-type', 'Payment Option') && isValid;
           isValid = validateField('add-loan-amount', 'Loan Amount') && isValid;
+          const paymentSelection = document.querySelector('input[name="loan-payment-type"]:checked');
+          const validateInstallmentFields = paymentSelection && paymentSelection.value === 'installment';
+          if (validateInstallmentFields) {
           isValid = validateField('add-term', 'Term') && isValid;
           isValid = validateField('add-downpayment', 'Downpayment') && isValid;
+          }
           
           if (!isValid) {
             // Scroll to first error
@@ -1101,7 +2206,11 @@
           isValid = validateField('add-present-province', 'Present Address - Province') && isValid;
           isValid = validateField('add-present-zip', 'Present Address - Zip Code') && isValid;
           isValid = validateRadioGroup('residence-ownership', 'Residence Ownership') && isValid;
-          isValid = validateRadioGroup('mobile-phone-type', 'Mobile Phone Type') && isValid;
+          const mobileTypeRadios = document.querySelectorAll('input[name="mobile-phone-type"]');
+          const mobileTypeRequired = Array.from(mobileTypeRadios).some(radio => radio.required);
+          if (mobileTypeRequired) {
+            isValid = validateRadioGroup('mobile-phone-type', 'Mobile Phone Type') && isValid;
+          }
 
           // Check if "others" is selected for residence ownership and require specification
           const residenceOwnership = document.querySelector('input[name="residence-ownership"]:checked');
@@ -1248,6 +2357,7 @@
       function populateReviewModal() {
         const borrowerType = document.querySelector('input[name="borrower-type"]:checked');
         const loanType = document.querySelector('input[name="loan-type"]:checked');
+        const loanPaymentType = document.querySelector('input[name="loan-payment-type"]:checked');
         const residenceOwnership = document.querySelector('input[name="residence-ownership"]:checked');
         const mobilePhoneType = document.querySelector('input[name="mobile-phone-type"]:checked');
         const businessRegistered = document.querySelector('input[name="business-registered"]:checked');
@@ -1262,6 +2372,7 @@
           document.getElementById('review-motorcycle-brand').textContent = display(motorcycleDetailsData.brand);
           document.getElementById('review-motorcycle-model').textContent = display(motorcycleDetailsData.model);
           document.getElementById('review-motorcycle-type').textContent = display(motorcycleDetailsData.type);
+          document.getElementById('review-motorcycle-status').textContent = display(motorcycleDetailsData.motorcycleStatus ? formatMotorcycleStatusLabel(motorcycleDetailsData.motorcycleStatus) : '');
           document.getElementById('review-motorcycle-name').textContent = display(motorcycleDetailsData.name);
           document.getElementById('review-motorcycle-specs').textContent = display(motorcycleDetailsData.specs);
           document.getElementById('review-payment-method').textContent = display(motorcycleDetailsData.paymentMethod === 'cash' ? 'Cash' : 'Installment');
@@ -1300,6 +2411,7 @@
         document.getElementById('review-borrower-type').textContent = display(borrowerType ? borrowerType.value : '');
         document.getElementById('review-loan-purpose').textContent = display(document.getElementById('add-loan-purpose').value);
         document.getElementById('review-loan-type').textContent = display(loanType ? loanType.value : '');
+        document.getElementById('review-loan-payment-type').textContent = display(loanPaymentType ? (loanPaymentType.value === 'cash' ? 'Cash' : 'Installment') : '');
         document.getElementById('review-loan-amount').textContent = display(document.getElementById('add-loan-amount').value);
         document.getElementById('review-term').textContent = display(document.getElementById('add-term').value);
         document.getElementById('review-downpayment').textContent = display(document.getElementById('add-downpayment').value);
@@ -1441,171 +2553,280 @@
 
       function confirmSubmit() {
         closeConfirmationModal();
-        closeReviewModal();
-        submitAddApplication();
+        if (isEditMode && editingApplicationId) {
+          submitUpdateApplication();
+        } else {
+          submitAddApplication();
+        }
       }
 
-      function submitAddApplication() {
-        // Step 4 validation is optional - all fields are optional for beneficial owner details
-        // No validation needed as per requirements
+      function getFieldValue(id) {
+        const el = document.getElementById(id);
+        return el ? el.value.trim() : '';
+      }
 
-        // TODO: Implement API call to add application
-        const borrowerType = document.querySelector('input[name="borrower-type"]:checked');
-        const loanType = document.querySelector('input[name="loan-type"]:checked');
-        const residenceOwnership = document.querySelector('input[name="residence-ownership"]:checked');
-        const mobilePhoneType = document.querySelector('input[name="mobile-phone-type"]:checked');
-        
-        const formData = {
-          // Motorcycle Details (from first modal)
-          motorcycleDetails: motorcycleDetailsData || null,
-          // Step 1: Referral Information
-          name: document.getElementById('add-name').value,
-          dealer: document.getElementById('add-dealer').value,
-          dealerCode: document.getElementById('add-dealer-code').value,
-          dateTime: document.getElementById('add-date-time').value,
-          borrowerType: borrowerType ? borrowerType.value : '',
-          loanPurpose: document.getElementById('add-loan-purpose').value,
-          loanType: loanType ? loanType.value : '',
-          loanAmount: document.getElementById('add-loan-amount').value,
-          term: document.getElementById('add-term').value,
-          downpayment: document.getElementById('add-downpayment').value,
-          // Step 2: Personal Details
-          firstName: document.getElementById('add-first-name').value,
-          middleName: document.getElementById('add-middle-name').value,
-          lastName: document.getElementById('add-last-name').value,
-          nickname: document.getElementById('add-nickname').value,
-          gender: document.getElementById('add-gender').value,
-          nationality: document.getElementById('add-nationality').value,
-          age: document.getElementById('add-age').value,
-          birthdate: document.getElementById('add-birthdate').value,
-          tin: document.getElementById('add-tin').value,
-          maritalStatus: document.getElementById('add-marital-status').value,
-          birthplace: document.getElementById('add-birthplace').value,
-          sssGsis: document.getElementById('add-sss-gsis').value,
-          children: document.getElementById('add-children').value,
-          education: document.getElementById('add-education').value,
-          motherFirstName: document.getElementById('add-mother-first').value,
-          motherMiddleName: document.getElementById('add-mother-middle').value,
-          motherLastName: document.getElementById('add-mother-last').value,
-          dependents: document.getElementById('add-dependents').value,
-          // Step 3: Address Details
-          presentStreet: document.getElementById('add-present-street').value,
-          presentBrgy: document.getElementById('add-present-brgy').value,
-          presentCity: document.getElementById('add-present-city').value,
-          presentProvince: document.getElementById('add-present-province').value,
-          presentZipCode: document.getElementById('add-present-zip').value,
-          residenceOwnership: residenceOwnership ? residenceOwnership.value : '',
-          residenceOthersSpecify: document.getElementById('add-residence-others-specify').value,
-          homeTelNo: document.getElementById('add-home-tel').value,
-          homeFaxNo: document.getElementById('add-home-fax').value,
-          lengthOfStayYears: document.getElementById('add-length-stay-years').value,
-          lengthOfStayMonths: document.getElementById('add-length-stay-months').value,
-          mobilePhone: document.getElementById('add-mobile-phone').value,
-          mobilePhoneType: mobilePhoneType ? mobilePhoneType.value : '',
-          emailAddress: document.getElementById('add-email').value,
-          permanentStreet: document.getElementById('add-permanent-street').value,
-          permanentBrgy: document.getElementById('add-permanent-brgy').value,
-          permanentCity: document.getElementById('add-permanent-city').value,
-          permanentProvince: document.getElementById('add-permanent-province').value,
-          permanentZipCode: document.getElementById('add-permanent-zip').value,
-          previousStreet: document.getElementById('add-previous-street').value,
-          previousBrgy: document.getElementById('add-previous-brgy').value,
-          previousCity: document.getElementById('add-previous-city').value,
-          previousProvince: document.getElementById('add-previous-province').value,
-          previousZipCode: document.getElementById('add-previous-zip').value,
-          facebook: document.getElementById('add-facebook').value,
-          instagram: document.getElementById('add-instagram').value,
-          socialMediaOthers: document.getElementById('add-social-others').value,
-          // Step 4: Beneficial Owner Details
-          branchUnit: document.getElementById('add-branch-unit').value,
-          accountName: document.getElementById('add-account-name').value,
-          accountNo: document.getElementById('add-account-no').value,
-          cifNo: document.getElementById('add-cif-no').value,
-          // Beneficiary
-          beneficiaryName: document.getElementById('add-beneficiary1-name').value,
-          beneficiaryAddress: document.getElementById('add-beneficiary1-address').value,
-          beneficiaryBirth: document.getElementById('add-beneficiary1-birth').value,
-          beneficiaryBirthplace: document.getElementById('add-beneficiary1-birthplace').value,
-          beneficiaryContact: document.getElementById('add-beneficiary1-contact').value,
-          beneficiaryNationality: document.getElementById('add-beneficiary1-nationality').value,
-          beneficiaryOwnership: document.getElementById('add-beneficiary1-ownership').value,
-          // Step 5: Business / Employment Details
-          employerName: document.getElementById('add-employer-name').value,
-          natureBusiness: document.getElementById('add-nature-business').value,
-          yearsBusiness: document.getElementById('add-years-business').value,
-          employerStreet: document.getElementById('add-employer-street').value,
-          employerBrgy: document.getElementById('add-employer-brgy').value,
-          employerCity: document.getElementById('add-employer-city').value,
-          employerZip: document.getElementById('add-employer-zip').value,
-          businessRegistered: document.querySelector('input[name="business-registered"]:checked') ? document.querySelector('input[name="business-registered"]:checked').value : '',
-          employmentStatus: document.querySelector('input[name="employment-status"]:checked') ? document.querySelector('input[name="employment-status"]:checked').value : '',
-          employmentOthersSpecify: document.getElementById('add-employment-others-specify').value,
-          employmentEmail: document.getElementById('add-employment-email').value,
-          natureWork: document.getElementById('add-nature-work').value,
-          employmentTelFax: document.getElementById('add-employment-tel-fax').value,
-          rankPosition: document.getElementById('add-rank-position').value,
-          previousEmployerName: document.getElementById('add-previous-employer-name').value,
-          previousEmployerTel: document.getElementById('add-previous-employer-tel').value,
-          previousServiceYears: document.getElementById('add-previous-service-years').value,
-          previousServiceMonths: document.getElementById('add-previous-service-months').value,
-          previousEmployerStreet: document.getElementById('add-previous-employer-street').value,
-          previousEmployerBrgy: document.getElementById('add-previous-employer-brgy').value,
-          previousEmployerCity: document.getElementById('add-previous-employer-city').value,
-          previousEmployerZip: document.getElementById('add-previous-employer-zip').value,
-          previousRankPosition: document.getElementById('add-previous-rank-position').value,
-          // Step 6: Spouse Details
-          spouseFirstName: document.getElementById('add-spouse-first-name').value,
-          spouseMiddleName: document.getElementById('add-spouse-middle-name').value,
-          spouseLastName: document.getElementById('add-spouse-last-name').value,
-          spouseNickname: document.getElementById('add-spouse-nickname').value,
-          spouseMobile: document.getElementById('add-spouse-mobile').value,
-          spouseNationality: document.getElementById('add-spouse-nationality').value,
-          spouseAcrNo: document.getElementById('add-spouse-acr-no').value,
-          spouseAge: document.getElementById('add-spouse-age').value,
-          spouseBirthdate: document.getElementById('add-spouse-birthdate').value,
-          spouseBirthplace: document.getElementById('add-spouse-birthplace').value,
-          spouseStreet: document.getElementById('add-spouse-street').value,
-          spouseBrgy: document.getElementById('add-spouse-brgy').value,
-          spouseCity: document.getElementById('add-spouse-city').value,
-          spouseZip: document.getElementById('add-spouse-zip').value,
-          spouseTel: document.getElementById('add-spouse-tel').value,
-          // Step 7: Monthly Income Computation
-          sourceOfFund: document.querySelector('input[name="source-of-fund"]:checked') ? document.querySelector('input[name="source-of-fund"]:checked').value : '',
-          incomeOthersSpecify: document.getElementById('add-income-others-specify').value,
-          salary: document.getElementById('add-salary').value,
-          businessIncome: document.getElementById('add-business-income').value,
-          otherIncome: document.getElementById('add-other-income').value,
-          grossIncome: document.getElementById('add-gross-income').value,
-          // Step 8: Personal References
-          referenceName: document.getElementById('add-reference-name').value,
-          referenceStreet: document.getElementById('add-reference-street').value,
-          referenceBrgy: document.getElementById('add-reference-brgy').value,
-          referenceCity: document.getElementById('add-reference-city').value,
-          referenceProvince: document.getElementById('add-reference-province').value,
-          referenceZip: document.getElementById('add-reference-zip').value,
-          referenceContact: document.getElementById('add-reference-contact').value,
-          referenceRelationship: document.getElementById('add-reference-relationship').value
+      function getNumberFieldValue(id) {
+        const value = getFieldValue(id);
+        if (!value) return null;
+        const parsed = Number(value);
+        return Number.isNaN(parsed) ? null : parsed;
+      }
+
+      function getRadioValue(name) {
+        const checked = document.querySelector(`input[name="${name}"]:checked`);
+        return checked ? checked.value : null;
+      }
+
+      function buildApplicationPayload() {
+        const selectedMotorcycleOption = document.getElementById('add-motorcycle-select');
+        const selectedMotorcycleValue = selectedMotorcycleOption ? selectedMotorcycleOption.value : '';
+        const motorcycleIdValue = selectedMotorcycleValue ? Number(selectedMotorcycleValue) : null;
+        const currentMotorcycleData = motorcycleDetailsData || {};
+        const currentSelectedMotorcycle = selectedMotorcycle || null;
+
+        const loanPaymentType = getRadioValue('loan-payment-type');
+        const loanType = getRadioValue('loan-type');
+        const borrowerType = getRadioValue('borrower-type');
+
+        const motorcycleDetailsPayload = {
+          motorcycleId:
+            motorcycleIdValue ||
+            currentMotorcycleData.motorcycleId ||
+            (currentSelectedMotorcycle ? currentSelectedMotorcycle.id : null) ||
+            null,
+          paymentMethod: loanPaymentType || currentMotorcycleData.paymentMethod || null,
+          loanAmount:
+            getNumberFieldValue('add-loan-amount') ??
+            currentMotorcycleData.loanAmount ??
+            null,
+          amount:
+            getNumberFieldValue('add-loan-amount') ??
+            currentMotorcycleData.amount ??
+            null,
+          terms: getFieldValue('add-term') || currentMotorcycleData.terms || null,
+          downpayment:
+            getNumberFieldValue('add-downpayment') ??
+            currentMotorcycleData.downpayment ??
+            null,
+          startDate:
+            (document.getElementById('installment-start-date')
+              ? document.getElementById('installment-start-date').value
+              : '') ||
+            currentMotorcycleData.startDate ||
+            null,
+          endDate: currentMotorcycleData.endDate || null
         };
-        
-        console.log('Add transaction:', formData);
-        // Example: fetch('/api/transactions', {
-        //   method: 'POST',
-        //   headers: { 'Content-Type': 'application/json' },
-        //   body: JSON.stringify(formData)
-        // })
-        
-        closeAddApplicationModal();
-        // Reload table data
+
+        return {
+          motorcycleDetails: motorcycleDetailsPayload,
+          referralInfo: {
+            name: getFieldValue('add-name'),
+            dealer: getFieldValue('add-dealer'),
+            dealerCode: getFieldValue('add-dealer-code'),
+            dateTime: getFieldValue('add-date-time'),
+            borrowerType,
+            loanPurpose: getFieldValue('add-loan-purpose'),
+            loanType,
+            loanAmount: getNumberFieldValue('add-loan-amount'),
+            term: getNumberFieldValue('add-term'),
+            downpayment: getNumberFieldValue('add-downpayment')
+          },
+          personalDetails: {
+            firstName: getFieldValue('add-first-name'),
+            middleName: getFieldValue('add-middle-name'),
+            lastName: getFieldValue('add-last-name'),
+            nickname: getFieldValue('add-nickname'),
+            gender: getFieldValue('add-gender'),
+            nationality: getFieldValue('add-nationality'),
+            age: getNumberFieldValue('add-age'),
+            birthdate: getFieldValue('add-birthdate'),
+            tin: getFieldValue('add-tin'),
+            maritalStatus: getFieldValue('add-marital-status'),
+            birthplace: getFieldValue('add-birthplace'),
+            sssGsis: getFieldValue('add-sss-gsis'),
+            children: getFieldValue('add-children'),
+            education: getFieldValue('add-education'),
+            motherFirstName: getFieldValue('add-mother-first'),
+            motherMiddleName: getFieldValue('add-mother-middle'),
+            motherLastName: getFieldValue('add-mother-last'),
+            dependents: getNumberFieldValue('add-dependents')
+          },
+          addressDetails: {
+            presentStreet: getFieldValue('add-present-street'),
+            presentBrgy: getFieldValue('add-present-brgy'),
+            presentCity: getFieldValue('add-present-city'),
+            presentProvince: getFieldValue('add-present-province'),
+            presentZipCode: getFieldValue('add-present-zip'),
+            residenceOwnership: getRadioValue('residence-ownership'),
+            residenceOthersSpecify: getFieldValue('add-residence-others-specify'),
+            homeTelNo: getFieldValue('add-home-tel'),
+            homeFaxNo: getFieldValue('add-home-fax'),
+            lengthOfStayYears: getNumberFieldValue('add-length-stay-years'),
+            lengthOfStayMonths: getNumberFieldValue('add-length-stay-months'),
+            mobilePhone: getFieldValue('add-mobile-phone'),
+            mobilePhoneType: getRadioValue('mobile-phone-type'),
+            emailAddress: getFieldValue('add-email'),
+            permanentStreet: getFieldValue('add-permanent-street'),
+            permanentBrgy: getFieldValue('add-permanent-brgy'),
+            permanentCity: getFieldValue('add-permanent-city'),
+            permanentProvince: getFieldValue('add-permanent-province'),
+            permanentZipCode: getFieldValue('add-permanent-zip'),
+            previousStreet: getFieldValue('add-previous-street'),
+            previousBrgy: getFieldValue('add-previous-brgy'),
+            previousCity: getFieldValue('add-previous-city'),
+            previousProvince: getFieldValue('add-previous-province'),
+            previousZipCode: getFieldValue('add-previous-zip'),
+            facebook: getFieldValue('add-facebook'),
+            instagram: getFieldValue('add-instagram'),
+            socialMediaOthers: getFieldValue('add-social-others')
+          },
+          beneficialOwnerDetails: {
+            branchUnit: getFieldValue('add-branch-unit'),
+            accountName: getFieldValue('add-account-name'),
+            accountNo: getFieldValue('add-account-no'),
+            cifNo: getFieldValue('add-cif-no'),
+            beneficiaryName: getFieldValue('add-beneficiary1-name'),
+            beneficiaryAddress: getFieldValue('add-beneficiary1-address'),
+            beneficiaryBirth: getFieldValue('add-beneficiary1-birth'),
+            beneficiaryBirthplace: getFieldValue('add-beneficiary1-birthplace'),
+            beneficiaryContact: getFieldValue('add-beneficiary1-contact'),
+            beneficiaryNationality: getFieldValue('add-beneficiary1-nationality'),
+            beneficiaryOwnership: getNumberFieldValue('add-beneficiary1-ownership')
+          },
+          businessEmploymentDetails: {
+            employerName: getFieldValue('add-employer-name'),
+            natureBusiness: getFieldValue('add-nature-business'),
+            yearsBusiness: getNumberFieldValue('add-years-business'),
+            employerStreet: getFieldValue('add-employer-street'),
+            employerBrgy: getFieldValue('add-employer-brgy'),
+            employerCity: getFieldValue('add-employer-city'),
+            employerZip: getFieldValue('add-employer-zip'),
+            businessRegistered: getRadioValue('business-registered'),
+            employmentStatus: getRadioValue('employment-status'),
+            employmentOthersSpecify: getFieldValue('add-employment-others-specify'),
+            employmentEmail: getFieldValue('add-employment-email'),
+            natureWork: getFieldValue('add-nature-work'),
+            employmentTelFax: getFieldValue('add-employment-tel-fax'),
+            rankPosition: getFieldValue('add-rank-position'),
+            previousEmployerName: getFieldValue('add-previous-employer-name'),
+            previousEmployerTel: getFieldValue('add-previous-employer-tel'),
+            previousServiceYears: getNumberFieldValue('add-previous-service-years'),
+            previousServiceMonths: getNumberFieldValue('add-previous-service-months'),
+            previousEmployerStreet: getFieldValue('add-previous-employer-street'),
+            previousEmployerBrgy: getFieldValue('add-previous-employer-brgy'),
+            previousEmployerCity: getFieldValue('add-previous-employer-city'),
+            previousEmployerZip: getFieldValue('add-previous-employer-zip'),
+            previousRankPosition: getFieldValue('add-previous-rank-position')
+          },
+          spouseDetails: {
+            spouseFirstName: getFieldValue('add-spouse-first-name'),
+            spouseMiddleName: getFieldValue('add-spouse-middle-name'),
+            spouseLastName: getFieldValue('add-spouse-last-name'),
+            spouseNickname: getFieldValue('add-spouse-nickname'),
+            spouseMobile: getFieldValue('add-spouse-mobile'),
+            spouseNationality: getFieldValue('add-spouse-nationality'),
+            spouseAcrNo: getFieldValue('add-spouse-acr-no'),
+            spouseAge: getNumberFieldValue('add-spouse-age'),
+            spouseBirthdate: getFieldValue('add-spouse-birthdate'),
+            spouseBirthplace: getFieldValue('add-spouse-birthplace'),
+            spouseStreet: getFieldValue('add-spouse-street'),
+            spouseBrgy: getFieldValue('add-spouse-brgy'),
+            spouseCity: getFieldValue('add-spouse-city'),
+            spouseZip: getFieldValue('add-spouse-zip'),
+            spouseTel: getFieldValue('add-spouse-tel')
+          },
+          monthlyIncomeComputation: {
+            sourceOfFund: getRadioValue('source-of-fund'),
+            incomeOthersSpecify: getFieldValue('add-income-others-specify'),
+            salary: getNumberFieldValue('add-salary'),
+            businessIncome: getNumberFieldValue('add-business-income'),
+            otherIncome: getNumberFieldValue('add-other-income'),
+            grossIncome: getNumberFieldValue('add-gross-income')
+          },
+          personalReferences: {
+            referenceName: getFieldValue('add-reference-name'),
+            referenceStreet: getFieldValue('add-reference-street'),
+            referenceBrgy: getFieldValue('add-reference-brgy'),
+            referenceCity: getFieldValue('add-reference-city'),
+            referenceProvince: getFieldValue('add-reference-province'),
+            referenceZip: getFieldValue('add-reference-zip'),
+            referenceContact: getFieldValue('add-reference-contact'),
+            referenceRelationship: getFieldValue('add-reference-relationship')
+          }
+        };
+      }
+
+      async function submitAddApplication() {
+        try {
+          const payload = buildApplicationPayload();
+          const response = await fetch(applicationApiBase, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json();
+          if (!response.ok || !result.success) {
+            throw new Error(result.message || 'Failed to create application');
+          }
+          showSuccessModal(result.message || 'Application created successfully');
+          closeReviewModal();
+          closeAddApplicationModal();
+          loadApplicationsTable();
+        } catch (error) {
+          console.error('Failed to submit application:', error);
+          showErrorModal(error.message || 'Failed to create application');
+        }
+      }
+
+      async function submitUpdateApplication() {
+        if (!editingApplicationId) {
+          showErrorModal('Unable to determine which application to update.');
+          return;
+        }
+        try {
+          const payload = buildApplicationPayload();
+          const response = await fetch(`${applicationApiBase}/${editingApplicationId}`, {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json();
+          if (!response.ok || !result.success) {
+            throw new Error(result.message || 'Failed to update application');
+          }
+          const updatedId = editingApplicationId;
+          showSuccessModal(result.message || 'Application updated successfully');
+          closeReviewModal();
+          closeAddApplicationModal();
+          if (updatedId) {
+            applicationDetailsCache.delete(updatedId);
+          }
+          await loadApplicationsTable();
+        } catch (error) {
+          console.error('Failed to update application:', error);
+          showErrorModal(error.message || 'Failed to update application');
+        }
       }
 
       // View transaction function
       let transactionToView = null;
 
-      function viewTransaction(id) {
+      async function viewTransaction(id) {
         transactionToView = id;
         openViewModal();
-        // Populate modal with transaction data
-        populateViewModal(id);
+        setViewModalLoadingState();
+        try {
+          const details = await fetchApplicationDetails(id);
+          populateViewModal(details);
+        } catch (error) {
+          console.error('Failed to load application details:', error);
+          setViewModalErrorState('Failed to load application details.');
+          showErrorModal('Failed to load application details');
+        }
       }
 
       function openViewModal() {
@@ -1619,61 +2840,334 @@
         transactionToView = null;
       }
 
-      function populateViewModal(transactionId) {
-        // Sample transaction data - in real app, fetch from backend
-        const transactions = {
-          1: { 
-            name: 'John Doe', 
-            phone: '+63 912 345 6789', 
-            item: 'Honda CBR 150R',
-            payment: 'Installment',
-            downpayment: '₱15,000.00',
-            loanAmount: '₱85,000.00',
-            date: 'Jan 15, 2024'
-          },
-          2: { 
-            name: 'Jane Smith', 
-            phone: '+63 923 456 7890', 
-            item: 'Yamaha MT-07',
-            payment: 'Cash',
-            downpayment: '₱100,000.00',
-            loanAmount: '₱0.00',
-            date: 'Jan 12, 2024'
-          },
-          3: { 
-            name: 'Michael Johnson', 
-            phone: '+63 934 567 8901', 
-            item: 'Kawasaki Ninja 400',
-            payment: 'Installment',
-            downpayment: '₱20,000.00',
-            loanAmount: '₱180,000.00',
-            date: 'Jan 10, 2024'
-          }
-        };
-
-        const transaction = transactions[transactionId];
-        if (transaction) {
-          document.getElementById('view-name').textContent = transaction.name;
-          document.getElementById('view-phone').textContent = transaction.phone;
-          document.getElementById('view-item').textContent = transaction.item;
-          document.getElementById('view-payment').textContent = transaction.payment;
-          document.getElementById('view-downpayment').textContent = transaction.downpayment;
-          document.getElementById('view-loan-amount').textContent = transaction.loanAmount;
-          document.getElementById('view-date').textContent = transaction.date;
-          
-          // Update payment badge color
-          const paymentElement = document.getElementById('view-payment');
-          if (transaction.payment === 'Cash') {
-            paymentElement.className = 'inline-flex rounded-full bg-success/10 px-2.5 py-1 text-xs font-semibold text-success';
-          } else {
-            paymentElement.className = 'inline-flex rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary';
-          }
+      async function fetchApplicationDetails(id) {
+        if (applicationDetailsCache.has(id)) {
+          return applicationDetailsCache.get(id);
         }
+        const response = await fetch(`${applicationApiBase}/${id}`, {
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+        if (!response.ok) {
+          throw new Error('Failed to fetch application details');
+        }
+        const payload = await response.json();
+        if (!payload.success || !payload.data) {
+          throw new Error('Invalid application details response');
+        }
+        applicationDetailsCache.set(id, payload.data);
+        return payload.data;
       }
 
-      function editApplication(id) {
-        console.log('Edit application:', id);
-        // TODO: Implement edit functionality
+      function populateViewModal(details) {
+        if (!details) {
+          setViewModalErrorState('No application details available.');
+          return;
+        }
+
+        const paymentElement = document.getElementById('view-payment');
+        const billing = details.billing || {};
+        const referralInfo = details.referralInfo || {};
+        const addressDetails = details.addressDetails || {};
+        const contact = details.contact || {};
+        const motorcycle = details.motorcycle || {};
+
+        const downpaymentText = formatCurrencyOrDash(billing.downpayment);
+        const loanAmountText = formatCurrencyOrDash(billing.loanAmount);
+        const paymentLabel =
+          billing.paymentMethod === 'installment' ? 'Installment' : 'Cash';
+
+        const viewPhone =
+          contact.mobilePhone ||
+          addressDetails.mobilePhone ||
+          contact.homeTelNo ||
+          '-';
+        const viewEmail =
+          contact.emailAddress || addressDetails.emailAddress || '-';
+        const motorcycleName = [motorcycle.brand, motorcycle.model]
+          .filter(Boolean)
+          .join(' ')
+          .trim() || motorcycle.name || '-';
+        const dateDisplay =
+          referralInfo.dateTime || details.createdAt || details.updatedAt;
+
+        document.getElementById('view-name').textContent =
+          details.applicantName || '-';
+        document.getElementById('view-phone').textContent = viewPhone;
+        document.getElementById('view-item').textContent = motorcycleName;
+        document.getElementById('view-downpayment').textContent =
+          downpaymentText;
+        document.getElementById('view-loan-amount').textContent =
+          loanAmountText;
+        document.getElementById('view-date').textContent =
+          formatDateTimeDisplay(dateDisplay);
+
+        const emailDisplay = document.getElementById('view-email');
+        if (emailDisplay) {
+          emailDisplay.textContent = viewEmail;
+        }
+
+        if (paymentElement) {
+          paymentElement.className = getPaymentBadgeClass(paymentLabel, 'sm');
+          paymentElement.textContent = paymentLabel;
+        }
+
+        renderViewDetailSections(details);
+      }
+
+      function deriveLoanTypeValue(details, referral = {}) {
+        if (referral.loanType) return referral.loanType;
+        const status = details?.motorcycle?.status;
+        if (status === 'secondhand') return 'second-hand';
+        if (status === 'brandnew') return 'brand-new';
+        return 'brand-new';
+      }
+
+      function buildMotorcycleDetailsFromApplication(details, referral = {}, billing = {}) {
+        const motorcycle = details?.motorcycle || {};
+        const paymentMethod =
+          billing.paymentMethod ||
+          referral.paymentMethod ||
+          (billing.terms || billing.downpayment ? 'installment' : 'cash');
+        const fallbackAmount =
+          billing.loanAmount ??
+          referral.loanAmount ??
+          motorcycle.price ??
+          null;
+        return {
+          motorcycleId: motorcycle.id || null,
+          paymentMethod,
+          loanAmount: billing.loanAmount ?? fallbackAmount,
+          amount: fallbackAmount,
+          terms: billing.terms ?? referral.term ?? null,
+          downpayment: billing.downpayment ?? referral.downpayment ?? null,
+          startDate: billing.startDate ? formatDateForInput(billing.startDate) : null,
+          endDate: billing.endDate ? formatDateForInput(billing.endDate) : null
+        };
+      }
+
+      function populateApplicationForm(details) {
+        if (!details) return;
+        const referral = details.referralInfo || {};
+        const personal = details.personalDetails || {};
+        const address = details.addressDetails || {};
+        const beneficialOwner = details.beneficialOwnerDetails || {};
+        const business = details.businessEmploymentDetails || {};
+        const spouse = details.spouseDetails || {};
+        const monthlyIncome = details.monthlyIncome || {};
+        const references = details.personalReferences || {};
+        const billing = details.billing || {};
+        const paymentMethod =
+          billing.paymentMethod ||
+          referral.paymentMethod ||
+          (billing.terms || billing.downpayment ? 'installment' : 'cash');
+
+        setFieldsFromMap(
+          {
+            'add-name': 'name',
+            'add-dealer': 'dealer',
+            'add-dealer-code': 'dealerCode',
+            'add-loan-purpose': 'loanPurpose'
+          },
+          referral
+        );
+        setDateTimeFieldValue(
+          'add-date-time',
+          referral.dateTime || details.createdAt || details.updatedAt
+        );
+        setRadioValue('borrower-type', referral.borrowerType);
+        setRadioValue('loan-type', deriveLoanTypeValue(details, referral));
+        setRadioValue('loan-payment-type', paymentMethod);
+        setInputValue(
+          'add-loan-amount',
+          billing.loanAmount ?? referral.loanAmount ?? ''
+        );
+        setInputValue('add-term', billing.terms ?? referral.term ?? '');
+        setInputValue(
+          'add-downpayment',
+          billing.downpayment ?? referral.downpayment ?? ''
+        );
+        setInputValue('installment-terms', billing.terms ?? '');
+        setInputValue('installment-amount', billing.loanAmount ?? '');
+        setInputValue('installment-downpayment', billing.downpayment ?? '');
+        setDateFieldValue('installment-start-date', billing.startDate);
+
+        const motorcyclePayload = buildMotorcycleDetailsFromApplication(
+          details,
+          referral,
+          billing
+        );
+        motorcycleDetailsData = motorcyclePayload;
+        queueMotorcycleSelection(motorcyclePayload?.motorcycleId || null);
+        if (motorcyclePayload?.motorcycleId && motorcycleList.length) {
+          const existing = motorcycleList.find(
+            (mc) => String(mc.id) === String(motorcyclePayload.motorcycleId)
+          );
+          if (existing) {
+            selectedMotorcycle = existing;
+            updateLoanMotorcycleMetaDisplay();
+          }
+        }
+
+        const personalFieldMap = {
+          'add-first-name': 'firstName',
+          'add-middle-name': 'middleName',
+          'add-last-name': 'lastName',
+          'add-nickname': 'nickname',
+          'add-gender': 'gender',
+          'add-nationality': 'nationality',
+          'add-age': 'age',
+          'add-birthplace': 'birthplace',
+          'add-tin': 'tin',
+          'add-marital-status': 'maritalStatus',
+          'add-sss-gsis': 'sssGsis',
+          'add-children': 'children',
+          'add-education': 'education',
+          'add-mother-first': 'motherFirstName',
+          'add-mother-middle': 'motherMiddleName',
+          'add-mother-last': 'motherLastName',
+          'add-dependents': 'dependents'
+        };
+        setFieldsFromMap(personalFieldMap, personal);
+        setDateFieldValue('add-birthdate', personal.birthdate);
+
+        const addressFieldMap = {
+          'add-present-street': 'presentStreet',
+          'add-present-brgy': 'presentBrgy',
+          'add-present-city': 'presentCity',
+          'add-present-province': 'presentProvince',
+          'add-present-zip': 'presentZipCode',
+          'add-home-tel': 'homeTelNo',
+          'add-home-fax': 'homeFaxNo',
+          'add-length-stay-years': 'lengthOfStayYears',
+          'add-length-stay-months': 'lengthOfStayMonths',
+          'add-mobile-phone': 'mobilePhone',
+          'add-email': 'emailAddress',
+          'add-permanent-street': 'permanentStreet',
+          'add-permanent-brgy': 'permanentBrgy',
+          'add-permanent-city': 'permanentCity',
+          'add-permanent-province': 'permanentProvince',
+          'add-permanent-zip': 'permanentZipCode',
+          'add-previous-street': 'previousStreet',
+          'add-previous-brgy': 'previousBrgy',
+          'add-previous-city': 'previousCity',
+          'add-previous-province': 'previousProvince',
+          'add-previous-zip': 'previousZipCode',
+          'add-facebook': 'facebook',
+          'add-instagram': 'instagram',
+          'add-social-others': 'socialMediaOthers'
+        };
+        setFieldsFromMap(addressFieldMap, address);
+        setRadioValue('residence-ownership', address.residenceOwnership);
+        setInputValue('add-residence-others-specify', address.residenceOthersSpecify);
+        setRadioValue('mobile-phone-type', address.mobilePhoneType);
+
+        const beneficiaryFieldMap = {
+          'add-branch-unit': 'branchUnit',
+          'add-account-name': 'accountName',
+          'add-account-no': 'accountNo',
+          'add-cif-no': 'cifNo',
+          'add-beneficiary1-name': 'beneficiaryName',
+          'add-beneficiary1-address': 'beneficiaryAddress',
+          'add-beneficiary1-birthplace': 'beneficiaryBirthplace',
+          'add-beneficiary1-contact': 'beneficiaryContact',
+          'add-beneficiary1-nationality': 'beneficiaryNationality',
+          'add-beneficiary1-ownership': 'beneficiaryOwnership'
+        };
+        setFieldsFromMap(beneficiaryFieldMap, beneficialOwner);
+        setDateFieldValue('add-beneficiary1-birth', beneficialOwner.beneficiaryBirth);
+
+        const businessFieldMap = {
+          'add-employer-name': 'employerName',
+          'add-nature-business': 'natureBusiness',
+          'add-years-business': 'yearsBusiness',
+          'add-employer-street': 'employerStreet',
+          'add-employer-brgy': 'employerBrgy',
+          'add-employer-city': 'employerCity',
+          'add-employer-zip': 'employerZip',
+          'add-employment-email': 'employmentEmail',
+          'add-nature-work': 'natureWork',
+          'add-employment-tel-fax': 'employmentTelFax',
+          'add-rank-position': 'rankPosition',
+          'add-previous-employer-name': 'previousEmployerName',
+          'add-previous-employer-tel': 'previousEmployerTel',
+          'add-previous-service-years': 'previousServiceYears',
+          'add-previous-service-months': 'previousServiceMonths',
+          'add-previous-employer-street': 'previousEmployerStreet',
+          'add-previous-employer-brgy': 'previousEmployerBrgy',
+          'add-previous-employer-city': 'previousEmployerCity',
+          'add-previous-employer-zip': 'previousEmployerZip',
+          'add-previous-rank-position': 'previousRankPosition',
+          'add-employment-others-specify': 'employmentOthersSpecify'
+        };
+        setFieldsFromMap(businessFieldMap, business);
+        setRadioValue('business-registered', business.businessRegistered);
+        setRadioValue('employment-status', business.employmentStatus);
+
+        const spouseFieldMap = {
+          'add-spouse-first-name': 'spouseFirstName',
+          'add-spouse-middle-name': 'spouseMiddleName',
+          'add-spouse-last-name': 'spouseLastName',
+          'add-spouse-nickname': 'spouseNickname',
+          'add-spouse-mobile': 'spouseMobile',
+          'add-spouse-nationality': 'spouseNationality',
+          'add-spouse-acr-no': 'spouseAcrNo',
+          'add-spouse-age': 'spouseAge',
+          'add-spouse-birthplace': 'spouseBirthplace',
+          'add-spouse-street': 'spouseStreet',
+          'add-spouse-brgy': 'spouseBrgy',
+          'add-spouse-city': 'spouseCity',
+          'add-spouse-zip': 'spouseZip',
+          'add-spouse-tel': 'spouseTel'
+        };
+        setFieldsFromMap(spouseFieldMap, spouse);
+        setDateFieldValue('add-spouse-birthdate', spouse.spouseBirthdate);
+
+        const incomeFieldMap = {
+          'add-income-others-specify': 'incomeOthersSpecify',
+          'add-salary': 'salary',
+          'add-business-income': 'businessIncome',
+          'add-other-income': 'otherIncome',
+          'add-gross-income': 'grossIncome'
+        };
+        setFieldsFromMap(incomeFieldMap, monthlyIncome);
+        setRadioValue('source-of-fund', monthlyIncome.sourceOfFund);
+
+        const referenceFieldMap = {
+          'add-reference-name': 'referenceName',
+          'add-reference-street': 'referenceStreet',
+          'add-reference-brgy': 'referenceBrgy',
+          'add-reference-city': 'referenceCity',
+          'add-reference-province': 'referenceProvince',
+          'add-reference-zip': 'referenceZip',
+          'add-reference-contact': 'referenceContact',
+          'add-reference-relationship': 'referenceRelationship'
+        };
+        setFieldsFromMap(referenceFieldMap, references);
+
+        handleLoanPaymentTypeChange();
+        toggleResidenceOthersSpecify();
+        toggleEmploymentOthersSpecify();
+        toggleIncomeOthersSpecify();
+        calculateGrossIncome();
+        calculateInstallment();
+      }
+
+      async function editApplication(id) {
+        try {
+          const details = await fetchApplicationDetails(id);
+          editingApplicationId = id;
+          populateApplicationForm(details);
+          openAddApplicationModal('edit');
+          setTimeout(() => {
+            populateApplicationForm(details);
+            prefillLoanFieldsFromMotorcycleDetails();
+          }, 200);
+        } catch (error) {
+          console.error('Failed to load application for editing:', error);
+          showErrorModal('Failed to load application for editing');
+        }
       }
 
       // Archive application function
@@ -1831,6 +3325,17 @@
             minuteIncrement: 1,
             defaultDate: new Date()
           });
+        }
+      }
+
+      function clearRadioGroupError(name) {
+        const firstRadio = document.querySelector(`input[name="${name}"]`);
+        if (!firstRadio) return;
+        const container = firstRadio.closest('div')?.parentElement;
+        if (!container) return;
+        const existingError = container.querySelector(`[id="${name}-error"]`);
+        if (existingError) {
+          existingError.remove();
         }
       }
 
@@ -2004,6 +3509,9 @@
 
       // Initialize on page load
       document.addEventListener('DOMContentLoaded', function() {
+        loadMotorcycles();
+        loadApplicationsTable();
+
         // Sidebar toggle for mobile
         const sidebarToggle = document.querySelector('[data-sidebar-toggle]');
         const sidebar = document.getElementById('admin-sidebar');
@@ -2169,6 +3677,10 @@
                         <span class="ml-2 text-slate-900" id="display-type">-</span>
                       </div>
                       <div>
+                        <span class="font-semibold text-slate-600">Status:</span>
+                        <span class="ml-2 text-slate-900" id="display-status">-</span>
+                      </div>
+                      <div>
                         <span class="font-semibold text-slate-600">Name:</span>
                         <span class="ml-2 text-slate-900" id="display-name">-</span>
                       </div>
@@ -2191,6 +3703,7 @@
                   <input type="hidden" id="motorcycle-type" />
                   <input type="hidden" id="motorcycle-name" />
                   <input type="hidden" id="motorcycle-specs" />
+                  <input type="hidden" id="motorcycle-status" />
                 </div>
               </div>
 
@@ -2386,8 +3899,8 @@
 
           <!-- Title -->
           <div class="text-center mb-6">
-            <h2 class="text-2xl font-bold text-slate-900 mb-2">Add Application</h2>
-            <p class="text-sm text-slate-600">Create a new application record</p>
+            <h2 id="application-form-title" class="text-2xl font-bold text-slate-900 mb-2">Add Application</h2>
+            <p id="application-form-subtitle" class="text-sm text-slate-600">Create a new application record</p>
           </div>
 
           <!-- Progress Indicator -->
@@ -2520,6 +4033,35 @@
                   </div>
                 </div>
 
+                <!-- Payment Option -->
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-600 mb-1.5">Payment Option <span class="text-danger">*</span></label>
+                  <div class="flex gap-4">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="radio"
+                        name="loan-payment-type"
+                        value="cash"
+                        required
+                        class="h-3.5 w-3.5 text-primary focus:ring-primary border-slate-300"
+                        onchange="handleLoanPaymentTypeChange()"
+                      />
+                      <span class="text-[11px] text-slate-700">Cash</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="radio"
+                        name="loan-payment-type"
+                        value="installment"
+                        required
+                        class="h-3.5 w-3.5 text-primary focus:ring-primary border-slate-300"
+                        onchange="handleLoanPaymentTypeChange()"
+                      />
+                      <span class="text-[11px] text-slate-700">Installment</span>
+                    </label>
+                  </div>
+                </div>
+
                 <!-- Principal Borrower / Co-Borrower -->
                 <div>
                   <label class="block text-[10px] font-semibold text-slate-600 mb-1.5">Please check one: <span class="text-danger">*</span></label>
@@ -2559,7 +4101,7 @@
                     <option value="">Select loan purpose</option>
                     <option value="motorcycle">Motorcycle Purchase</option>
                     <option value="parts">Parts Purchase</option>
-                    <option value="repair">Repair Service</option>
+                    <option value="service">Service</option>
                     <option value="other">Other</option>
                   </select>
                 </div>
@@ -2591,6 +4133,20 @@
                   </div>
                 </div>
 
+                <!-- Motorcycle Selection -->
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-600 mb-1">Motorcycle <span class="text-danger">*</span></label>
+                  <select
+                    id="add-motorcycle-select"
+                    required
+                    class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-[11px] text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors appearance-none cursor-pointer"
+                    onchange="handleLoanMotorcycleSelect(this.value)"
+                  >
+                    <option value="">Select motorcycle</option>
+                  </select>
+                  <p id="selected-motorcycle-summary" class="text-[10px] text-slate-500 mt-1">Select a motorcycle to auto-fill status, type, and price.</p>
+                </div>
+
                 <!-- Loan Amount, Term, Downpayment -->
                 <div class="grid grid-cols-3 gap-2">
                   <div>
@@ -2605,7 +4161,7 @@
                       placeholder="0.00"
                     />
                   </div>
-                  <div>
+                  <div id="loan-term-group">
                     <label class="block text-[10px] font-semibold text-slate-600 mb-1">Term (in months) <span class="text-danger">*</span></label>
                     <input
                       type="number"
@@ -2616,7 +4172,7 @@
                       placeholder="Months"
                     />
                   </div>
-                  <div>
+                  <div id="loan-downpayment-group">
                     <label class="block text-[10px] font-semibold text-slate-600 mb-1">Downpayment <span class="text-danger">*</span></label>
                     <input
                       type="number"
@@ -2809,12 +4365,11 @@
 
                 <!-- Mother's Full Maiden Name -->
                 <div>
-                  <label class="block text-[10px] font-semibold text-slate-600 mb-1">Mother's Full Maiden Name <span class="text-danger">*</span></label>
+                  <label class="block text-[10px] font-semibold text-slate-600 mb-1">Mother's Full Maiden Name</label>
                   <div class="grid grid-cols-3 gap-2">
                     <input
                       type="text"
                       id="add-mother-first"
-                      required
                       class="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[11px] text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors"
                       placeholder="First name"
                     />
@@ -2827,7 +4382,6 @@
                     <input
                       type="text"
                       id="add-mother-last"
-                      required
                       class="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[11px] text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors"
                       placeholder="Last name"
                     />
@@ -3083,7 +4637,6 @@
                                 type="radio"
                                 name="mobile-phone-type"
                                 value="postpaid"
-                                required
                                 class="h-3.5 w-3.5 text-primary focus:ring-primary border-slate-300"
                               />
                               <span class="text-[10px] text-slate-700">Postpaid</span>
@@ -3093,7 +4646,6 @@
                                 type="radio"
                                 name="mobile-phone-type"
                                 value="prepaid"
-                                required
                                 class="h-3.5 w-3.5 text-primary focus:ring-primary border-slate-300"
                               />
                               <span class="text-[10px] text-slate-700">Prepaid</span>
@@ -3279,6 +4831,7 @@
                       <input
                         type="text"
                         id="add-branch-unit"
+                        required
                         class="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[11px] text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors"
                         placeholder="Branch unit"
                       />
@@ -3288,6 +4841,7 @@
                       <input
                         type="text"
                         id="add-account-name"
+                        required
                         class="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[11px] text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors"
                         placeholder="Account name"
                       />
@@ -3297,6 +4851,7 @@
                       <input
                         type="text"
                         id="add-account-no"
+                        required
                         class="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[11px] text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors"
                         placeholder="Account number"
                       />
@@ -3306,6 +4861,7 @@
                       <input
                         type="text"
                         id="add-cif-no"
+                        required
                         class="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[11px] text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors"
                         placeholder="CIF number"
                       />
@@ -3326,6 +4882,7 @@
                         <input
                           type="text"
                           id="add-beneficiary1-name"
+                        required
                           class="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[11px] text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors"
                           placeholder="Full name"
                         />
@@ -3335,6 +4892,7 @@
                         <input
                           type="text"
                           id="add-beneficiary1-address"
+                        required
                           class="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[11px] text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors"
                           placeholder="Complete address"
                         />
@@ -3346,6 +4904,7 @@
                             type="text"
                             id="add-beneficiary1-birth"
                             readonly
+                            required
                             class="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[11px] text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors"
                             placeholder="Select date"
                           />
@@ -3355,6 +4914,7 @@
                           <input
                             type="text"
                             id="add-beneficiary1-birthplace"
+                            required
                             class="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[11px] text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors"
                             placeholder="Place of birth"
                           />
@@ -3365,6 +4925,7 @@
                         <input
                           type="text"
                           id="add-beneficiary1-contact"
+                        required
                           class="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[11px] text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors"
                           placeholder="Contact information"
                         />
@@ -3375,6 +4936,7 @@
                           <input
                             type="text"
                             id="add-beneficiary1-nationality"
+                          required
                             class="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[11px] text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors"
                             placeholder="Citizenship/Nationality"
                           />
@@ -3387,6 +4949,7 @@
                             step="0.01"
                             min="0"
                             max="100"
+                          required
                             class="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[11px] text-slate-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 transition-colors"
                             placeholder="%"
                           />
@@ -4196,9 +5759,9 @@
 
     <!-- View Transaction Modal -->
     <div id="view-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div class="relative w-full max-w-2xl rounded-3xl bg-white shadow-2xl">
+      <div class="relative w-full max-w-4xl rounded-3xl bg-white shadow-2xl max-h-[90vh] flex flex-col">
         <!-- Modal Content -->
-        <div class="p-6">
+        <div class="p-6 flex-1 overflow-y-auto">
           <!-- Close Button -->
           <button
             onclick="closeViewModal()"
@@ -4223,33 +5786,51 @@
           </div>
 
           <!-- Transaction Information -->
-          <div class="grid grid-cols-2 gap-3 mb-4">
-            <div class="rounded-xl border border-slate-200 p-3">
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Personal Details</p>
-              <p class="text-sm font-semibold text-slate-900" id="view-name">-</p>
-              <p class="text-xs text-slate-500 mt-0.5" id="view-phone">-</p>
-            </div>
-            <div class="rounded-xl border border-slate-200 p-3">
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Item</p>
-              <p class="text-sm font-semibold text-slate-900" id="view-item">-</p>
-            </div>
-            <div class="rounded-xl border border-slate-200 p-3">
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Payment</p>
-              <span id="view-payment" class="inline-flex rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">-</span>
-            </div>
-            <div class="rounded-xl border border-slate-200 p-3">
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Downpayment</p>
-              <p class="text-sm font-semibold text-slate-900" id="view-downpayment">-</p>
-            </div>
-            <div class="rounded-xl border border-slate-200 p-3">
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Loan Amount</p>
-              <p class="text-sm font-semibold text-slate-900" id="view-loan-amount">-</p>
-            </div>
-            <div class="rounded-xl border border-slate-200 p-3">
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">Date</p>
-              <p class="text-sm font-semibold text-slate-900" id="view-date">-</p>
-            </div>
+          <div class="grid grid-cols-2 gap-4 mb-6">
+            <section class="rounded-2xl border border-slate-200 p-4">
+              <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">Personal Details</h4>
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <div class="space-y-1">
+                  <p class="text-[10px] font-semibold text-slate-500">Full Name</p>
+                  <p class="text-sm font-semibold text-slate-900" id="view-name">-</p>
+                </div>
+                <div class="space-y-1">
+                  <p class="text-[10px] font-semibold text-slate-500">Contact Number</p>
+                  <p class="text-sm font-semibold text-slate-900" id="view-phone">-</p>
+                </div>
+                <div class="space-y-1">
+                  <p class="text-[10px] font-semibold text-slate-500">Email Address</p>
+                  <p class="text-sm font-semibold text-slate-900 break-words" id="view-email">-</p>
+                </div>
+              </div>
+            </section>
+            <section class="rounded-2xl border border-slate-200 p-4">
+              <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">Transaction Summary</h4>
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <div class="space-y-1 col-span-2">
+                  <p class="text-[10px] font-semibold text-slate-500">Item</p>
+                  <p class="text-sm font-semibold text-slate-900" id="view-item">-</p>
+                </div>
+                <div class="space-y-1">
+                  <p class="text-[10px] font-semibold text-slate-500">Payment</p>
+                  <span id="view-payment" class="inline-flex rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary">-</span>
+                </div>
+                <div class="space-y-1">
+                  <p class="text-[10px] font-semibold text-slate-500">Downpayment</p>
+                  <p class="text-sm font-semibold text-slate-900" id="view-downpayment">-</p>
+                </div>
+                <div class="space-y-1">
+                  <p class="text-[10px] font-semibold text-slate-500">Loan Amount</p>
+                  <p class="text-sm font-semibold text-slate-900" id="view-loan-amount">-</p>
+                </div>
+                <div class="space-y-1">
+                  <p class="text-[10px] font-semibold text-slate-500">Date</p>
+                  <p class="text-sm font-semibold text-slate-900" id="view-date">-</p>
+                </div>
+              </div>
+            </section>
           </div>
+          <div id="view-modal-body" class="space-y-4 mt-6"></div>
         </div>
       </div>
     </div>
@@ -4329,6 +5910,10 @@
                 <span class="ml-2 text-slate-900" id="review-motorcycle-type">-</span>
               </div>
               <div>
+                <span class="font-semibold text-slate-600">Status:</span>
+                <span class="ml-2 text-slate-900" id="review-motorcycle-status">-</span>
+              </div>
+              <div>
                 <span class="font-semibold text-slate-600">Name:</span>
                 <span class="ml-2 text-slate-900" id="review-motorcycle-name">-</span>
               </div>
@@ -4405,6 +5990,10 @@
               <div>
                 <span class="font-semibold text-slate-600">Loan Type:</span>
                 <span class="ml-2 text-slate-900" id="review-loan-type">-</span>
+              </div>
+              <div>
+                <span class="font-semibold text-slate-600">Payment Option:</span>
+                <span class="ml-2 text-slate-900" id="review-loan-payment-type">-</span>
               </div>
               <div>
                 <span class="font-semibold text-slate-600">Loan Amount:</span>
@@ -4871,6 +6460,7 @@
             Back to Form
           </button>
           <button
+            id="review-submit-btn"
             onclick="openConfirmationModal()"
             class="px-6 py-2 rounded-lg bg-primary text-sm font-semibold text-white hover:bg-primary/90 transition-colors"
           >
@@ -4889,8 +6479,8 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
-          <h3 class="text-lg font-bold text-slate-900 text-center mb-2">Confirm Submission</h3>
-          <p class="text-sm text-slate-600 text-center mb-6">
+          <h3 id="confirmation-title" class="text-lg font-bold text-slate-900 text-center mb-2">Confirm Submission</h3>
+          <p id="confirmation-message" class="text-sm text-slate-600 text-center mb-6">
             Are you sure you want to submit this transaction? This action cannot be undone.
           </p>
           <div class="flex items-center gap-3">
@@ -4901,6 +6491,7 @@
               Cancel
             </button>
             <button
+              id="confirmation-action-btn"
               onclick="confirmSubmit()"
               class="flex-1 px-4 py-2.5 rounded-lg bg-primary text-sm font-semibold text-white hover:bg-primary/90 transition-colors"
             >

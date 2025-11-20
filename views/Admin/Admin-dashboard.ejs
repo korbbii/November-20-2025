@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MotorTrade | Admin Dashboard</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -36,6 +37,12 @@
     </script>
 </head>
   <body class="font-inter bg-white text-slate-800 min-h-full">
+    <% 
+      const currentUserName = (typeof user !== 'undefined' && user && user.name && user.name.trim()) ? user.name : 'Caduyac';
+      const currentUserRole = (typeof user !== 'undefined' && user && user.role && user.role.trim())
+        ? user.role.charAt(0).toUpperCase() + user.role.slice(1)
+        : 'Admin';
+    %>
     <div class="min-h-screen bg-white lg:pl-72">
       <%- include('../../components/Admin/Admin-sidebar'); %>
 
@@ -59,29 +66,38 @@
 
       <main class="px-4 py-8 sm:px-6 lg:px-10">
         <header class="hidden items-center justify-between rounded-3xl bg-white px-6 py-5 shadow-card lg:flex">
-          <div class="flex flex-1 items-center">
-            <div>
-              <h1 class="text-2xl font-bold text-slate-900">Welcome back, Caduyac!</h1>
-              <p class="text-sm text-slate-500 mt-0.5">Here's what's happening with your store today</p>
+          <div class="skeleton-loader w-full">
+            <div class="skeleton-circle"></div>
+            <div class="skeleton-content w-full">
+              <div class="skeleton-line skeleton-line-long"></div>
+              <div class="skeleton-line skeleton-line-short"></div>
             </div>
           </div>
-          <div class="flex items-center gap-4">
-            <%- include('../../components/Notification'); %>
-            <button onclick="openCalendarModal()" class="relative rounded-full border border-slate-200 p-2 text-slate-600 hover:text-primary">
-              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span id="calendar-badge" class="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-danger text-[10px] font-semibold text-white">0</span>
-            </button>
-            <div class="flex items-center gap-3 rounded-full border border-slate-200 px-3 py-1.5">
-              <div class="text-right text-sm">
-                <p class="font-semibold text-slate-900">Caduyac</p>
-                <p class="text-xs text-slate-400">Admin</p>
+          <div class="card-content hidden flex w-full items-center justify-between">
+            <div class="flex flex-1 items-center">
+              <div>
+                <h1 class="text-2xl font-bold text-slate-900">Welcome back, <%= currentUserName %>!</h1>
+                <p class="text-sm text-slate-500 mt-0.5">Here's what's happening with your store today</p>
               </div>
-              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-600">
-                <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </div>
+            <div class="flex items-center gap-4">
+              <%- include('../../components/Notification'); %>
+              <button onclick="openCalendarModal()" class="relative rounded-full border border-slate-200 p-2 text-slate-600 hover:text-primary">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
+                <span id="calendar-badge" class="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-danger text-[10px] font-semibold text-white">0</span>
+              </button>
+              <div class="flex items-center gap-3 rounded-full border border-slate-200 px-3 py-1.5">
+                <div class="text-right text-sm">
+                  <p class="font-semibold text-slate-900"><%= currentUserName %></p>
+                  <p class="text-xs text-slate-400"><%= currentUserRole %></p>
+                </div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-600">
+                  <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                </div>
               </div>
             </div>
           </div>
@@ -91,49 +107,81 @@
           <div class="lg:col-span-2 space-y-6">
             <div class="grid gap-6 sm:grid-cols-2">
               <article class="rounded-3xl bg-white p-4 shadow-card">
-                <div class="flex items-center justify-between">
-                  <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Customers</p>
-                  <span class="rounded-full bg-success/10 px-2 py-0.5 text-[10px] font-semibold text-success">+11.01%</span>
+                <!-- Skeleton Loader -->
+                <div class="skeleton-loader">
+                  <div class="skeleton-circle"></div>
+                  <div class="skeleton-content">
+                    <div class="skeleton-line skeleton-line-short"></div>
+                    <div class="skeleton-line skeleton-line-long"></div>
+                  </div>
                 </div>
-                <p class="mt-2 text-3xl font-bold text-slate-900">3,782</p>
-                <p class="mt-1 text-xs text-slate-500">Last 30 days</p>
-                <div class="mt-4 flex flex-wrap gap-3 text-[11px] text-slate-500">
-                  <p class="flex items-center gap-1">
-                    <span class="text-sm font-semibold text-slate-900">+420</span>
-                    <span>vs last week</span>
-                  </p>
-                  <p class="flex items-center gap-1">
-                    <span class="text-sm font-semibold text-slate-900">68%</span>
-                    <span>repeat buyers</span>
-                  </p>
+                <!-- Card Content -->
+                <div class="card-content hidden">
+                  <div class="flex items-center justify-between">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Customers</p>
+                    <span class="rounded-full bg-success/10 px-2 py-0.5 text-[10px] font-semibold text-success">+11.01%</span>
+                  </div>
+                  <p class="mt-2 text-3xl font-bold text-slate-900">3,782</p>
+                  <p class="mt-1 text-xs text-slate-500">Last 30 days</p>
+                  <div class="mt-4 flex flex-wrap gap-3 text-[11px] text-slate-500">
+                    <p class="flex items-center gap-1">
+                      <span class="text-sm font-semibold text-slate-900">+420</span>
+                      <span>vs last week</span>
+                    </p>
+                    <p class="flex items-center gap-1">
+                      <span class="text-sm font-semibold text-slate-900">68%</span>
+                      <span>repeat buyers</span>
+                    </p>
+                  </div>
                 </div>
               </article>
 
               <article class="rounded-3xl bg-white p-4 shadow-card">
-                <div class="flex items-center justify-between">
-                  <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Transactions</p>
-                  <span class="rounded-full bg-danger/10 px-2 py-0.5 text-[10px] font-semibold text-danger">-9.05%</span>
+                <!-- Skeleton Loader -->
+                <div class="skeleton-loader">
+                  <div class="skeleton-circle"></div>
+                  <div class="skeleton-content">
+                    <div class="skeleton-line skeleton-line-short"></div>
+                    <div class="skeleton-line skeleton-line-long"></div>
+                  </div>
                 </div>
-                <p class="mt-2 text-3xl font-bold text-slate-900">5,359</p>
-                <p class="mt-1 text-xs text-slate-500">Month to date</p>
-                <div class="mt-4 flex flex-wrap gap-3 text-[11px] text-slate-500">
-                  <p class="flex items-center gap-1">
-                    <span class="text-sm font-semibold text-slate-900">312</span>
-                    <span>pending</span>
-                  </p>
-                  <p class="flex items-center gap-1">
-                    <span class="text-sm font-semibold text-slate-900">4,712</span>
-                    <span>completed</span>
-                  </p>
-                  <p class="flex items-center gap-1">
-                    <span class="text-sm font-semibold text-slate-900">335</span>
-                    <span>returns</span>
-                  </p>
+                <!-- Card Content -->
+                <div class="card-content hidden">
+                  <div class="flex items-center justify-between">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Transactions</p>
+                    <span class="rounded-full bg-danger/10 px-2 py-0.5 text-[10px] font-semibold text-danger">-9.05%</span>
+                  </div>
+                  <p class="mt-2 text-3xl font-bold text-slate-900">5,359</p>
+                  <p class="mt-1 text-xs text-slate-500">Month to date</p>
+                  <div class="mt-4 flex flex-wrap gap-3 text-[11px] text-slate-500">
+                    <p class="flex items-center gap-1">
+                      <span class="text-sm font-semibold text-slate-900">312</span>
+                      <span>pending</span>
+                    </p>
+                    <p class="flex items-center gap-1">
+                      <span class="text-sm font-semibold text-slate-900">4,712</span>
+                      <span>completed</span>
+                    </p>
+                    <p class="flex items-center gap-1">
+                      <span class="text-sm font-semibold text-slate-900">335</span>
+                      <span>returns</span>
+                    </p>
+                  </div>
                 </div>
               </article>
             </div>
 
             <article class="rounded-3xl bg-white p-4 shadow-card">
+              <!-- Skeleton Loader -->
+              <div class="skeleton-loader">
+                <div class="skeleton-circle"></div>
+                <div class="skeleton-content">
+                  <div class="skeleton-line skeleton-line-short"></div>
+                  <div class="skeleton-line skeleton-line-long"></div>
+                </div>
+              </div>
+              <!-- Card Content -->
+              <div class="card-content hidden">
               <div class="flex flex-wrap items-center justify-between gap-3 mb-1.5">
                 <div>
                   <p class="text-xs font-semibold text-slate-400">Monthly Sales</p>
@@ -179,14 +227,14 @@
                     <!-- Chart bars -->
                     <div class="absolute inset-0 grid grid-cols-12 gap-1">
                       <% const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; 
-                         const barHeights = [58,83,67,63,65,75,33,50,100,75,63,38];
+                         const barHeightClasses = ['h-[58%]','h-[83%]','h-[67%]','h-[63%]','h-[65%]','h-[75%]','h-[33%]','h-[50%]','h-[100%]','h-[75%]','h-[63%]','h-[38%]'];
                       %>
                       <% months.forEach(function(month, index) { 
-                         const barHeightPercent = barHeights[index];
+                         const barClass = barHeightClasses[index];
                       %>
                         <div class="flex w-full flex-col items-center">
                           <div class="w-full h-full flex items-end justify-center">
-                            <div class="rounded-2xl bg-primary" style="width: 35%; height: <%= barHeightPercent %>%"></div>
+                            <div class="rounded-2xl bg-primary w-[35%] <%= barClass %>"></div>
                           </div>
                         </div>
                       <% }) %>
@@ -200,9 +248,20 @@
                   </div>
                 </div>
               </div>
+              </div>
             </article>
 
             <article class="rounded-3xl bg-white p-6 shadow-card">
+              <!-- Skeleton Loader -->
+              <div class="skeleton-loader">
+                <div class="skeleton-circle"></div>
+                <div class="skeleton-content">
+                  <div class="skeleton-line skeleton-line-short"></div>
+                  <div class="skeleton-line skeleton-line-long"></div>
+                </div>
+              </div>
+              <!-- Card Content -->
+              <div class="card-content hidden">
               <div class="flex items-center justify-between mb-6">
                 <h2 class="text-2xl font-bold text-slate-900">Recent Transactions</h2>
                 <button class="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">
@@ -287,11 +346,115 @@
                   </tbody>
                 </table>
               </div>
+              </div>
+            </article>
+
+            <article class="rounded-3xl bg-white p-6 shadow-card">
+              <!-- Skeleton Loader -->
+              <div class="skeleton-loader">
+                <div class="skeleton-circle"></div>
+                <div class="skeleton-content">
+                  <div class="skeleton-line skeleton-line-short"></div>
+                  <div class="skeleton-line skeleton-line-long"></div>
+                </div>
+              </div>
+              <!-- Card Content -->
+              <div class="card-content hidden">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                  <div>
+                    <p class="text-sm font-semibold text-slate-400">Operations</p>
+                    <h2 class="text-2xl font-bold text-slate-900">Pending Tasks & Alerts</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Stay ahead of critical follow-ups</p>
+                  </div>
+                  <button class="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+                    View all
+                  </button>
+                </div>
+                <div class="space-y-3">
+                  <div class="rounded-2xl border border-slate-100 p-3 hover:bg-slate-50 transition-colors">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p class="text-sm font-semibold text-slate-900">Low-stock parts</p>
+                        <p class="text-xs text-slate-500">3 SKUs below reorder point</p>
+                      </div>
+                      <span class="inline-flex items-center rounded-full bg-danger/10 px-3 py-1 text-[11px] font-semibold text-danger">
+                        Restock now
+                      </span>
+                    </div>
+                    <div class="mt-2 flex flex-wrap gap-2 text-[11px] text-slate-500">
+                      <span class="rounded-full bg-slate-100 px-2 py-0.5">Brake Pads</span>
+                      <span class="rounded-full bg-slate-100 px-2 py-0.5">Oil Filter</span>
+                      <span class="rounded-full bg-slate-100 px-2 py-0.5">Spark Plugs</span>
+                    </div>
+                  </div>
+
+                  <div class="rounded-2xl border border-slate-100 p-3 hover:bg-slate-50 transition-colors">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p class="text-sm font-semibold text-slate-900">Outstanding invoices</p>
+                        <p class="text-xs text-slate-500">₱182,500 due this week</p>
+                      </div>
+                      <span class="inline-flex items-center rounded-full bg-amber-100 px-3 py-1 text-[11px] font-semibold text-amber-600">
+                        Follow up
+                      </span>
+                    </div>
+                    <div class="mt-2 flex flex-wrap gap-2 text-[11px] text-slate-500">
+                      <span class="rounded-full bg-slate-100 px-2 py-0.5">Invoice #MT-1021</span>
+                      <span class="rounded-full bg-slate-100 px-2 py-0.5">Invoice #MT-1047</span>
+                      <span class="rounded-full bg-slate-100 px-2 py-0.5">+2 more</span>
+                    </div>
+                  </div>
+
+                  <div class="rounded-2xl border border-slate-100 p-3 hover:bg-slate-50 transition-colors">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p class="text-sm font-semibold text-slate-900">Pending approvals</p>
+                        <p class="text-xs text-slate-500">4 financing applications awaiting review</p>
+                      </div>
+                      <span class="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold text-primary">
+                        Review
+                      </span>
+                    </div>
+                    <div class="mt-2 flex flex-wrap gap-2 text-[11px] text-slate-500">
+                      <span class="rounded-full bg-slate-100 px-2 py-0.5">Carlo M.</span>
+                      <span class="rounded-full bg-slate-100 px-2 py-0.5">Daryl S.</span>
+                      <span class="rounded-full bg-slate-100 px-2 py-0.5">+2 more</span>
+                    </div>
+                  </div>
+
+                  <div class="rounded-2xl border border-slate-100 p-3 hover:bg-slate-50 transition-colors">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p class="text-sm font-semibold text-slate-900">Open service tickets</p>
+                        <p class="text-xs text-slate-500">6 services need status updates</p>
+                      </div>
+                      <span class="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-[11px] font-semibold text-primary">
+                        Update status
+                      </span>
+                    </div>
+                    <div class="mt-2 flex flex-wrap gap-2 text-[11px] text-slate-500">
+                      <span class="rounded-full bg-slate-100 px-2 py-0.5">Pending (2)</span>
+                      <span class="rounded-full bg-slate-100 px-2 py-0.5">Done (3)</span>
+                      <span class="rounded-full bg-slate-100 px-2 py-0.5">Released (1)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </article>
           </div>
 
           <div class="space-y-6">
             <article class="rounded-3xl bg-white shadow-card" style="padding: 32px;">
+              <!-- Skeleton Loader -->
+              <div class="skeleton-loader">
+                <div class="skeleton-circle"></div>
+                <div class="skeleton-content">
+                  <div class="skeleton-line skeleton-line-short"></div>
+                  <div class="skeleton-line skeleton-line-long"></div>
+                </div>
+              </div>
+              <!-- Card Content -->
+              <div class="card-content hidden">
               <div class="flex items-center justify-between">
                 <p class="text-sm font-semibold text-slate-400">Most Sold Motorcycle</p>
                 <button class="text-slate-400">
@@ -355,9 +518,20 @@
                   <p class="text-primary">₱8.0M</p>
                 </div>
               </div>
+              </div>
             </article>
 
             <article class="rounded-3xl bg-white p-6 shadow-card">
+              <!-- Skeleton Loader -->
+              <div class="skeleton-loader">
+                <div class="skeleton-circle"></div>
+                <div class="skeleton-content">
+                  <div class="skeleton-line skeleton-line-short"></div>
+                  <div class="skeleton-line skeleton-line-long"></div>
+                </div>
+              </div>
+              <!-- Card Content -->
+              <div class="card-content hidden">
               <div class="flex items-center justify-between mb-4">
                 <div>
                   <p class="text-sm font-semibold text-slate-400">Customer Tracking</p>
@@ -434,6 +608,39 @@
               <button class="mt-4 w-full rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">
                 View All Customers
               </button>
+              </div>
+            </article>
+
+            <article id="recent-activities-card" class="rounded-3xl bg-white p-6 shadow-card">
+              <!-- Skeleton Loader -->
+              <div class="skeleton-loader">
+                <div class="skeleton-circle"></div>
+                <div class="skeleton-content">
+                  <div class="skeleton-line skeleton-line-short"></div>
+                  <div class="skeleton-line skeleton-line-long"></div>
+                </div>
+              </div>
+              <!-- Card Content -->
+              <div class="card-content hidden">
+                <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+                  <div>
+                    <p class="text-sm font-semibold text-slate-400">System Activity</p>
+                    <h2 class="text-2xl font-bold text-slate-900">Recent Activities</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Latest actions across MotoParts</p>
+                  </div>
+                  <a href="/admin/logs" class="text-xs font-semibold text-primary hover:underline">View logs</a>
+                </div>
+                <div id="recent-activities-list" class="space-y-4" role="list">
+                  <p class="text-sm text-slate-500">Loading recent activity...</p>
+                </div>
+                <div id="recent-activities-pagination" class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+                  <p id="recent-activities-range" class="text-xs font-semibold uppercase tracking-wide text-slate-400">Showing 0 of 0</p>
+                  <div class="flex items-center gap-2">
+                    <button id="recent-activities-prev" class="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-500 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed">Prev</button>
+                    <button id="recent-activities-next" class="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-500 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed">Next</button>
+                  </div>
+                </div>
+              </div>
             </article>
         </section>
       </main>
@@ -482,7 +689,187 @@
         }
       });
     </script>
+    <script>
+      const recentActivitiesList = document.getElementById('recent-activities-list');
+      const recentActivitiesRange = document.getElementById('recent-activities-range');
+      const recentActivitiesPrev = document.getElementById('recent-activities-prev');
+      const recentActivitiesNext = document.getElementById('recent-activities-next');
+
+      const RECENT_ACTIVITIES_FETCH_LIMIT = 20;
+      const RECENT_ACTIVITIES_PAGE_SIZE = 4;
+
+      let recentActivitiesData = [];
+      let recentActivitiesPage = 1;
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadRecentActivities();
+        setupRecentActivitiesPagination();
+      });
+
+      function setupRecentActivitiesPagination() {
+        if (recentActivitiesPrev) {
+          recentActivitiesPrev.addEventListener('click', () => changeRecentActivitiesPage(recentActivitiesPage - 1));
+        }
+        if (recentActivitiesNext) {
+          recentActivitiesNext.addEventListener('click', () => changeRecentActivitiesPage(recentActivitiesPage + 1));
+        }
+      }
+
+      async function loadRecentActivities() {
+        if (!recentActivitiesList) {
+          return;
+        }
+
+        try {
+          const response = await fetch('/api/logs');
+          const result = await response.json();
+
+          if (!result.success) {
+            throw new Error(result.message || 'Failed to fetch recent activities.');
+          }
+
+          const logs = Array.isArray(result.data) ? result.data.slice(0, RECENT_ACTIVITIES_FETCH_LIMIT) : [];
+          recentActivitiesData = logs;
+          recentActivitiesPage = 1;
+          renderRecentActivities();
+        } catch (error) {
+          console.error('Failed to load recent activities:', error);
+          recentActivitiesData = [];
+          recentActivitiesPage = 1;
+          renderRecentActivities();
+        }
+      }
+
+      function changeRecentActivitiesPage(page) {
+        const totalPages = Math.ceil(recentActivitiesData.length / RECENT_ACTIVITIES_PAGE_SIZE);
+        if (page < 1 || page > totalPages) return;
+        recentActivitiesPage = page;
+        renderRecentActivities();
+      }
+
+      function renderRecentActivities() {
+        if (!recentActivitiesList) {
+          return;
+        }
+
+        if (!recentActivitiesData.length) {
+          recentActivitiesList.innerHTML = `
+            <p class="text-sm text-slate-500" role="status">
+              No recent activities yet. Activity will appear here after new actions are recorded.
+            </p>
+          `;
+          updateRecentActivitiesControls(0);
+          return;
+        }
+
+        const startIndex = (recentActivitiesPage - 1) * RECENT_ACTIVITIES_PAGE_SIZE;
+        const paginatedLogs = recentActivitiesData.slice(startIndex, startIndex + RECENT_ACTIVITIES_PAGE_SIZE);
+
+        recentActivitiesList.innerHTML = paginatedLogs
+          .map(log => createActivityItem(log))
+          .join('');
+
+        updateRecentActivitiesControls(recentActivitiesData.length, startIndex, paginatedLogs.length);
+      }
+
+      function updateRecentActivitiesControls(total, startIndex = 0, currentCount = 0) {
+        if (recentActivitiesRange) {
+          if (!total) {
+            recentActivitiesRange.textContent = 'No activities yet';
+          } else {
+            const start = Math.min(total, startIndex + 1);
+            const end = Math.min(total, startIndex + currentCount);
+            recentActivitiesRange.textContent = `Showing ${start}-${end} of ${total}`;
+          }
+        }
+
+        const totalPages = Math.ceil((total || 0) / RECENT_ACTIVITIES_PAGE_SIZE) || 1;
+
+        if (recentActivitiesPrev) {
+          recentActivitiesPrev.disabled = recentActivitiesPage <= 1 || total === 0;
+        }
+        if (recentActivitiesNext) {
+          recentActivitiesNext.disabled = recentActivitiesPage >= totalPages || total === 0;
+        }
+      }
+
+      function createActivityItem(log) {
+        const title = log.title || 'Activity';
+        const description = log.description || 'No description available.';
+        const timestamp = formatActivityTime(log.timestamp);
+        const userName = (log.user && log.user.name) ? log.user.name : 'System';
+        const userRole = (log.user && log.user.role) ? log.user.role.toUpperCase() : 'AUTO';
+        const initials = getInitials(userName);
+
+        return `
+          <div class="flex items-start gap-3 rounded-2xl border border-slate-100 p-3 hover:bg-slate-50 transition-colors">
+            <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary text-sm font-semibold uppercase">
+              ${initials}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-sm font-semibold text-slate-900 truncate">${title}</p>
+                <span class="text-[11px] text-slate-400 whitespace-nowrap">${timestamp}</span>
+              </div>
+              <p class="mt-0.5 text-xs text-slate-500">${description}</p>
+              <p class="mt-1 text-[11px] font-semibold text-slate-400">${userName} · ${userRole}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      function formatActivityTime(dateString) {
+        if (!dateString) {
+          return 'Just now';
+        }
+        const date = new Date(dateString);
+        return date.toLocaleString(undefined, {
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      }
+
+      function getInitials(name = '') {
+        if (!name.trim()) return 'MP';
+        const parts = name.trim().split(/\s+/);
+        const initials = parts.slice(0, 2).map(part => part[0].toUpperCase()).join('');
+        return initials || 'MP';
+      }
+    </script>
     <%- include('../../components/Calendar'); %>
+    
+    <%- include('../../components/Loaders'); %>
+    <script>
+      if (typeof showDashboardSkeletons === 'function') {
+        showDashboardSkeletons();
+      }
+
+      document.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const loginSuccess = urlParams.get('login') === 'success';
+
+        const hideSkeletons = () => {
+          if (typeof hideDashboardSkeletons === 'function') {
+            hideDashboardSkeletons();
+          }
+        };
+
+        setTimeout(hideSkeletons, 1500);
+
+        if (loginSuccess) {
+          setTimeout(() => {
+            if (typeof showSuccessModal === 'function') {
+              showSuccessModal('Login successful!');
+            }
+          }, 100);
+
+          const cleanUrl = window.location.pathname;
+          window.history.replaceState({}, document.title, cleanUrl);
+        }
+      });
+    </script>
 </body>
 </html>
 
